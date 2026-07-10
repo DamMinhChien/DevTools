@@ -6,6 +6,13 @@ export default function HashGenerator() {
   const [input, setInput] = useState("");
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
+  const handleCopy = (key: string, text: string) => {
+    if (!text) return;
+    navigator.clipboard.writeText(text);
+    setCopiedKey(key);
+    setTimeout(() => setCopiedKey(null), 2000);
+  };
+
   const charCount = input.length;
 
   const results = [
@@ -14,13 +21,6 @@ export default function HashGenerator() {
     { key: "SHA-256", value: input ? CryptoJS.SHA256(input).toString() : "" },
     { key: "SHA-512", value: input ? CryptoJS.SHA512(input).toString() : "" },
   ];
-
-  const handleCopy = (key: string, text: string) => {
-    if (!text) return;
-    navigator.clipboard.writeText(text);
-    setCopiedKey(key);
-    setTimeout(() => setCopiedKey(null), 2000);
-  };
 
   const handleClear = () => {
     setInput("");
@@ -87,29 +87,59 @@ export default function HashGenerator() {
 
           {/* Cột phải: Output Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-1 gap-4 auto-rows-max overflow-y-auto no-scrollbar pb-4">
-            {results.map((res) => (
-              <div
-                key={res.key}
-                onClick={() => handleCopy(res.key, res.value)}
-                className="bg-card border border-border rounded-xl p-4 shadow-sm hover:border-primary/50 cursor-pointer transition-all group relative flex flex-col min-h-[5rem]"
-              >
-                <div className="flex justify-between items-start mb-2 shrink-0">
-                  <h3 className="font-mono text-xs text-muted-foreground uppercase tracking-widest font-semibold group-hover:text-primary transition-colors">
-                    {res.key}
-                  </h3>
-                  <span className={`material-symbols-outlined text-sm transition-all ${
-                    copiedKey === res.key ? "text-primary" : "text-muted-foreground opacity-0 group-hover:opacity-100"
-                  }`}>
-                    {copiedKey === res.key ? "check" : "content_copy"}
-                  </span>
+            {results.map((res) => {
+              const lower = res.value;
+              const upper = res.value.toUpperCase();
+              return (
+                <div
+                  key={res.key}
+                  className="bg-card border border-border rounded-xl shadow-sm hover:border-primary/50 transition-all group relative flex flex-col overflow-hidden"
+                >
+                  {/* Header */}
+                  <div className="px-4 py-2 border-b border-border bg-muted/30 flex items-center">
+                    <h3 className="font-mono text-xs text-muted-foreground uppercase tracking-widest font-semibold group-hover:text-primary transition-colors">
+                      {res.key}
+                    </h3>
+                  </div>
+
+                  {/* Lowercase row */}
+                  <div
+                    onClick={() => handleCopy(`${res.key}-lower`, lower)}
+                    className="flex items-center justify-between gap-3 px-4 py-2.5 cursor-pointer hover:bg-muted/40 transition-colors border-b border-border/50"
+                  >
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span className="text-[10px] font-semibold text-muted-foreground/60 uppercase shrink-0">abc</span>
+                      <p className="font-mono text-sm text-foreground break-all">
+                        {lower || <span className="opacity-30">---</span>}
+                      </p>
+                    </div>
+                    <span className={`material-symbols-outlined text-sm shrink-0 transition-all ${
+                      copiedKey === `${res.key}-lower` ? "text-primary" : "text-muted-foreground opacity-0 group-hover:opacity-60"
+                    }`}>
+                      {copiedKey === `${res.key}-lower` ? "check" : "content_copy"}
+                    </span>
+                  </div>
+
+                  {/* Uppercase row */}
+                  <div
+                    onClick={() => handleCopy(`${res.key}-upper`, upper)}
+                    className="flex items-center justify-between gap-3 px-4 py-2.5 cursor-pointer hover:bg-muted/40 transition-colors"
+                  >
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span className="text-[10px] font-semibold text-muted-foreground/60 uppercase shrink-0">ABC</span>
+                      <p className="font-mono text-sm text-foreground/80 break-all tracking-wide">
+                        {upper || <span className="opacity-30">---</span>}
+                      </p>
+                    </div>
+                    <span className={`material-symbols-outlined text-sm shrink-0 transition-all ${
+                      copiedKey === `${res.key}-upper` ? "text-primary" : "text-muted-foreground opacity-0 group-hover:opacity-60"
+                    }`}>
+                      {copiedKey === `${res.key}-upper` ? "check" : "content_copy"}
+                    </span>
+                  </div>
                 </div>
-                <div className="flex-1 overflow-hidden relative">
-                  <p className="font-mono text-sm text-foreground break-all">
-                    {res.value || <span className="opacity-30">---</span>}
-                  </p>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
         </div>
