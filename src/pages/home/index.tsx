@@ -35,17 +35,14 @@ export default function Home() {
               <span className="material-symbols-outlined text-3xl text-primary">person</span>
             </div>
             <div>
-              <h1 className="text-3xl font-bold text-foreground tracking-tight">Chào các đồng râm, tôi là Đàm Minh Chiến 👋</h1>
-              <p className="text-primary font-medium">King Of Vibe Coding</p>
+              <h1 className="text-3xl font-bold text-foreground tracking-tight">Đàm Minh Chiến vibe code ra cái này</h1>
+              <p className="text-primary font-medium">Cung cấp tổng hợp công cụ hữu ích cho lập trình viên</p>
             </div>
           </div>
 
           <div className="text-muted-foreground leading-relaxed space-y-2">
             <p>
               Chào mừng đến với <strong>DevTools</strong>! Đây là nơi tôi tổng hợp và xây dựng các công cụ nhỏ bé nhưng có võ, giúp anh em lập trình viên tiết kiệm thời gian xử lý dữ liệu hàng ngày.
-            </p>
-            <p>
-              Fun fact: Dù mang danh xưng hào nhoáng là <i>King Of Vibe Coding</i>, nhưng thực tại tôi chỉ là một <strong>súc vật intern không lương</strong> đang ngày ngày cày cuốc. 🥲
             </p>
           </div>
 

@@ -17,31 +17,6 @@ export interface Category {
 
 export const toolCategories: Category[] = [
   {
-    id: "network",
-    name: "Mạng & API",
-    icon: "cloud",
-    tools: [
-      {
-        id: "api-tester",
-        name: "Postboy",
-        description: "Gửi HTTP Request, kiểm thử API nhanh chóng ngay trên trình duyệt.",
-        icon: "send",
-        color: "bg-cyan-500",
-        disabled: false,
-        keywords: ["api", "postman", "request", "http", "fetch", "axios", "tester", "test", "postboy"]
-      },
-      {
-        id: "request-builder",
-        name: "Request Builder",
-        description: "Tạo Payload (JSON/Form) và sinh chuỗi ký HMAC.",
-        icon: "api",
-        color: "bg-orange-500",
-        disabled: false,
-        keywords: ["request", "payload", "hmac", "json", "form", "api", "sign"]
-      }
-    ]
-  },
-  {
     id: "formatters",
     name: "Trình Định Dạng",
     icon: "format_paint",
@@ -171,6 +146,31 @@ export const toolCategories: Category[] = [
         color: "bg-purple-500",
         disabled: false,
         keywords: ["regex", "biểu thức", "chính quy", "test", "match"]
+      }
+    ]
+  },
+  {
+    id: "network",
+    name: "Mạng & API",
+    icon: "cloud",
+    tools: [
+      {
+        id: "api-tester",
+        name: "Postboy",
+        description: "Gửi HTTP Request, kiểm thử API nhanh chóng ngay trên trình duyệt.",
+        icon: "send",
+        color: "bg-cyan-500",
+        disabled: false,
+        keywords: ["api", "postman", "request", "http", "fetch", "axios", "tester", "test", "postboy"]
+      },
+      {
+        id: "request-builder",
+        name: "Request Builder",
+        description: "Tạo Payload (JSON/Form) và sinh chuỗi ký HMAC.",
+        icon: "api",
+        color: "bg-orange-500",
+        disabled: false,
+        keywords: ["request", "payload", "hmac", "json", "form", "api", "sign"]
       }
     ]
   }
