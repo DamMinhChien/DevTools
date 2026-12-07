@@ -44,35 +44,22 @@ const jsonLd = [
   <!-- Công cụ tương tác (React island, chỉ chạy trên trình duyệt) -->
   <slot />
 
-  <!-- Nội dung tĩnh để công cụ tìm kiếm có chữ để đọc và liên kết nội bộ -->
-  <section class="max-w-5xl mx-auto mt-12 rounded-3xl border border-border/70 bg-card p-6 md:p-8">
-    <nav class="text-xs text-muted-foreground mb-3" aria-label="Breadcrumb">
-      <a href="/" class="hover:text-primary">Trang chủ</a> / <span>{category.name}</span> /
-      <span class="text-foreground">{tool.name}</span>
-    </nav>
-    <h1 class="text-xl font-bold text-foreground">{tool.name}</h1>
-    <p class="mt-2 text-muted-foreground">{tool.description}</p>
-    <p class="mt-2 text-sm text-muted-foreground">
-      Miễn phí, không cần đăng nhập. Mọi thao tác xử lý ngay trên trình duyệt của bạn, dữ liệu không được gửi lên máy chủ.
-    </p>
-
+  <!-- Nội dung tĩnh cho công cụ tìm kiếm/trình đọc màn hình: ẩn khỏi giao diện vì công cụ đã có tiêu đề riêng -->
+  <section class="sr-only">
+    <h1>{tool.name}</h1>
+    <p>{tool.description}</p>
+    <p>Miễn phí, không cần đăng nhập. Mọi thao tác xử lý ngay trên trình duyệt, dữ liệu không được gửi lên máy chủ.</p>
     {
       related.length > 0 && (
-        <>
-          <h2 class="mt-6 mb-3 text-sm font-semibold text-foreground">Công cụ liên quan</h2>
-          <ul class="flex flex-wrap gap-2">
+        <nav aria-label="Công cụ liên quan">
+          <ul>
             {related.map((t) => (
               <li>
-                <a
-                  href={`/${t.id}`}
-                  class="inline-block rounded-full border border-border bg-muted/50 px-3 py-1.5 text-sm hover:border-primary/50 hover:text-primary transition-colors"
-                >
-                  {t.name}
-                </a>
+                <a href={`/${t.id}`}>{t.name}</a>
               </li>
             ))}
           </ul>
-        </>
+        </nav>
       )
     }
   </section>

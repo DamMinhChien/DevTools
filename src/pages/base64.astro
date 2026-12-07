@@ -1,8 +1,11 @@
 ---
 import ToolLayout from "../layouts/ToolLayout.astro";
+import ToolSkeleton from "../components/ToolSkeleton.astro";
 import Tool from "../views/encoders/base64";
 ---
 
 <ToolLayout id="base64">
-  <Tool client:only="react" />
+  <Tool client:only="react">
+    <ToolSkeleton slot="fallback" />
+  </Tool>
 </ToolLayout>

@@ -173,7 +173,7 @@ export default function TopNav() {
 
           <button
             onClick={() => setContactOpen(true)}
-            className="hidden md:flex items-center gap-1.5 h-10 px-3 2xl:px-4 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-violet-500 to-indigo-500 shadow-md shadow-violet-500/25 hover:opacity-95 transition-opacity"
+            className="hidden md:flex shrink-0 whitespace-nowrap items-center gap-1.5 h-10 px-3 2xl:px-4 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-violet-500 to-indigo-500 shadow-md shadow-violet-500/25 hover:opacity-95 transition-opacity"
           >
             <span className="material-symbols-outlined text-[18px]">mail</span>
             <span className="hidden 2xl:inline">Góp ý</span>

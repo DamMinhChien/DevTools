@@ -98,7 +98,9 @@ const ogImage = new URL("/favicon.svg", Astro.site).href;
     <div class="app-bg flex flex-col h-screen text-foreground font-display overflow-hidden">
       <!-- Giữ chỗ chiều cao thanh nav trong lúc island tải -->
       <div class="h-16 shrink-0">
-        <TopNav client:only="react" />
+        <TopNav client:only="react">
+          <a slot="fallback" href="/" class="flex h-16 items-center gap-2.5 px-4 md:px-8 text-lg font-bold text-foreground">DevTools</a>
+        </TopNav>
       </div>
       <main class="flex-1 min-h-0 overflow-y-auto p-4 md:p-8">
         <slot />
