@@ -7,65 +7,73 @@
     font-size: 115%; /* Tăng cỡ chữ tổng thể lên cho to hơn */
   }
   :root {
-    --background: 210 40% 96%; /* Sightly darker background for better card contrast */
-    --foreground: 222 47% 11%;
- 
+    /* Nền sáng hơi ngả tím, thẻ trắng, màu nhấn tím */
+    --background: 250 45% 98%;
+    --foreground: 240 25% 10%;
+
     --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
- 
+    --card-foreground: 240 25% 10%;
+
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
- 
-    --primary: 221.2 83.2% 53.3%;
-    --primary-foreground: 210 40% 98%;
- 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
- 
-    --muted: 210 40% 91%; /* More distinct muted bg */
-    --muted-foreground: 215.4 16.3% 40%; /* Darker muted text */
- 
-    --accent: 210 40% 93%;
-    --accent-foreground: 222.2 47.4% 11.2%;
- 
+    --popover-foreground: 240 25% 10%;
+
+    --primary: 262 83% 58%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 250 45% 95%;
+    --secondary-foreground: 240 25% 14%;
+
+    --muted: 250 35% 95%;
+    --muted-foreground: 240 8% 42%;
+
+    --accent: 255 70% 95%;
+    --accent-foreground: 262 60% 30%;
+
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
- 
-    --border: 214 32% 88%;
-    --input: 214 32% 88%;
-    --ring: 221.2 83.2% 53.3%;
- 
-    --radius: 1rem; /* More modern radius */
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 250 22% 90%;
+    --input: 250 22% 90%;
+    --ring: 262 83% 58%;
+
+    --radius: 1rem;
+
+    /* Quầng sáng pastel phía sau trang */
+    --glow-a: 258 90% 66% / 0.16;
+    --glow-b: 190 90% 55% / 0.12;
   }
 
   .dark {
-    --background: 222 47% 6%; /* Deeper dark background */
-    --foreground: 210 40% 98%;
- 
-    --card: 222 47% 10%; /* More distinct dark card */
-    --card-foreground: 210 40% 98%;
- 
-    --popover: 222 47% 10%;
-    --popover-foreground: 210 40% 98%;
- 
-    --primary: 217.2 91.2% 59.8%;
-    --primary-foreground: 222.2 47.4% 11.2%;
- 
-    --secondary: 217.2 32.6% 15%;
-    --secondary-foreground: 210 40% 98%;
- 
-    --muted: 217.2 32.6% 15%;
-    --muted-foreground: 215 20.2% 75%;
- 
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
- 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
- 
-    --border: 217.2 32.6% 15%;
-    --input: 217.2 32.6% 15%;
-    --ring: 224.3 76.3% 48%;
+    --background: 240 25% 6.5%;
+    --foreground: 250 40% 98%;
+
+    --card: 240 20% 10.5%;
+    --card-foreground: 250 40% 98%;
+
+    --popover: 240 20% 10.5%;
+    --popover-foreground: 250 40% 98%;
+
+    --primary: 258 90% 68%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 240 15% 15%;
+    --secondary-foreground: 250 40% 98%;
+
+    --muted: 240 15% 16%;
+    --muted-foreground: 240 10% 72%;
+
+    --accent: 255 30% 19%;
+    --accent-foreground: 250 40% 96%;
+
+    --destructive: 0 62.8% 42%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 12% 21%;
+    --input: 240 12% 21%;
+    --ring: 258 90% 68%;
+
+    --glow-a: 258 90% 66% / 0.20;
+    --glow-b: 190 90% 55% / 0.08;
   }
 
   * {
@@ -112,4 +120,27 @@
     outline: none;
     box-shadow: 0 0 0 2px hsl(var(--secondary));
   }
+}
+
+/* Hiệu ứng quét ảnh: dùng CSS transform để chạy trên compositor,
+   không bị đứng khi main thread bận chạy model AI */
+@keyframes media-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(150%);
+  }
+}
+.animate-media-sweep {
+  animation: media-sweep 1.7s ease-in-out infinite;
+}
+
+/* Nền toàn trang: quầng sáng pastel tím + xanh ở phía trên */
+.app-bg {
+  background-color: hsl(var(--background));
+  background-image:
+    radial-gradient(1100px 480px at 50% -8%, hsl(var(--glow-a)), transparent 70%),
+    radial-gradient(800px 380px at 92% 0%, hsl(var(--glow-b)), transparent 65%);
+  background-repeat: no-repeat;
 }

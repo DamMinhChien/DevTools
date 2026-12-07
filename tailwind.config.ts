@@ -3,7 +3,7 @@ import plugin from "tailwindcss/plugin";
 
 export default {
   content: [
-    "./index.html",
+    "./src/**/*.astro",
     "./src/**/*.{ts,tsx,js,jsx}",
   ],
   theme: {

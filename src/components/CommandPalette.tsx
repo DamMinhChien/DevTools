@@ -1,13 +1,13 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useNavigate } from "@tanstack/react-router";
 import { useAppStore } from "../store/useAppStore";
 import { allTools } from "../config/tools";
 import { useHotkeys } from "react-hotkeys-hook";
 
 export default function CommandPalette() {
   const { isSearchOpen, setSearchOpen } = useAppStore();
-  const navigate = useNavigate();
+  // Site nhiều trang (Astro MPA): điều hướng bằng trang tải mới
+  const navigate = ({ to }: { to: string }) => window.location.assign(to);
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);

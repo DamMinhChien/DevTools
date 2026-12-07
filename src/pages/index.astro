@@ -1,0 +1,140 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { ContactButton, HomeSearchButton } from "../components/HomeActions";
+import { toolCategories } from "../config/tools";
+
+const toolCount = toolCategories.reduce((n, c) => n + c.tools.filter((t) => !t.disabled).length, 0);
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "DevTools",
+    url: Astro.site?.href,
+    inLanguage: "vi",
+    description: "Bộ công cụ dành cho Developer chạy ngay trên trình duyệt.",
+    author: { "@type": "Person", name: "Đàm Minh Chiến" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    itemListElement: toolCategories
+      .flatMap((c) => c.tools)
+      .filter((t) => !t.disabled)
+      .map((t, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: t.name,
+        url: new URL(`/${t.id}`, Astro.site).href,
+      })),
+  },
+];
+---
+
+<BaseLayout jsonLd={jsonLd}>
+  <div class="max-w-6xl mx-auto space-y-16 pb-8">
+    <!-- Hero -->
+    <header class="text-center max-w-3xl mx-auto pt-6 md:pt-12 space-y-6">
+      <span
+        class="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary"
+      >
+        <span class="material-symbols-outlined text-[14px]">bolt</span>
+        {toolCount} công cụ · chạy ngay trên trình duyệt
+      </span>
+
+      <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-foreground leading-[1.1]">
+        Công cụ cho dev,{" "}
+        <span class="bg-gradient-to-r from-violet-500 via-indigo-500 to-cyan-500 bg-clip-text text-transparent">
+          gọn và nhanh
+        </span>
+      </h1>
+
+      <p class="text-lg md:text-xl text-muted-foreground">
+        Format code, mã hóa, xóa nền ảnh, test API và nhiều hơn nữa. Không cần đăng nhập, dữ liệu không gửi đi đâu.
+      </p>
+
+      <HomeSearchButton client:only="react" />
+    </header>
+
+    <!-- Nhóm công cụ -->
+    <div class="space-y-14">
+      {
+        toolCategories.map((category) => (
+          <section class="space-y-5" aria-labelledby={`cat-${category.id}`}>
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined">{category.icon}</span>
+              </span>
+              <h2 id={`cat-${category.id}`} class="text-2xl font-bold tracking-tight text-foreground">
+                {category.name}
+              </h2>
+            </div>
+
+            <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {category.tools.map((tool) => (
+                <li>
+                  {tool.disabled ? (
+                    <div class="relative h-full overflow-hidden rounded-2xl border border-border/70 bg-card p-5 opacity-60 cursor-not-allowed">
+                      <span class={`w-12 h-12 rounded-2xl ${tool.color} flex items-center justify-center shadow-lg mb-4`}>
+                        <span class="material-symbols-outlined text-white">{tool.icon}</span>
+                      </span>
+                      <h3 class="font-semibold text-lg text-foreground mb-1">{tool.name}</h3>
+                      <p class="text-sm text-muted-foreground line-clamp-2">{tool.description}</p>
+                      <span class="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-muted text-muted-foreground text-[10px] font-bold uppercase tracking-wider">
+                        Sắp có
+                      </span>
+                    </div>
+                  ) : (
+                    <a
+                      href={`/${tool.id}`}
+                      class="group relative block h-full overflow-hidden rounded-2xl border border-border/70 bg-card p-5 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-2xl hover:shadow-primary/10"
+                    >
+                      <span
+                        class={`w-12 h-12 rounded-2xl ${tool.color} flex items-center justify-center shadow-lg mb-4 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3`}
+                      >
+                        <span class="material-symbols-outlined text-white">{tool.icon}</span>
+                      </span>
+                      <h3 class="font-semibold text-lg text-foreground mb-1">{tool.name}</h3>
+                      <p class="text-sm text-muted-foreground line-clamp-2">{tool.description}</p>
+                      <span class="absolute right-4 top-4 material-symbols-outlined text-[20px] text-muted-foreground/0 group-hover:text-primary transition-colors">
+                        arrow_outward
+                      </span>
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+
+    <!-- Footer -->
+    <footer
+      class="flex flex-col sm:flex-row items-center justify-between gap-4 rounded-3xl border border-border/70 bg-card px-6 py-6 text-sm text-muted-foreground"
+    >
+      <p>
+        <strong class="text-foreground">DevTools</strong> do Đàm Minh Chiến xây dựng. Có góp ý hay lỗi, cứ báo mình nhé.
+      </p>
+      <div class="flex flex-wrap items-center gap-2">
+        <ContactButton client:only="react" />
+        <a
+          href="https://github.com/DamMinhChien"
+          target="_blank"
+          rel="noreferrer"
+          class="px-5 py-2.5 bg-muted text-foreground font-medium rounded-full hover:bg-muted/70 transition-colors border border-border"
+        >
+          GitHub
+        </a>
+        <a
+          href="https://gitlab.com/DamMinhChien"
+          target="_blank"
+          rel="noreferrer"
+          class="px-5 py-2.5 bg-[#FC6D26]/10 text-[#FC6D26] font-medium rounded-full hover:bg-[#FC6D26]/20 transition-colors border border-[#FC6D26]/30"
+        >
+          GitLab
+        </a>
+      </div>
+    </footer>
+  </div>
+</BaseLayout>

@@ -1,4 +1,5 @@
 import { useRef, useEffect } from "react";
+import { SampleButton } from "./SampleButton";
 
 interface TextareaWithStatsProps {
   value: string;
@@ -8,6 +9,7 @@ interface TextareaWithStatsProps {
   label: string;
   labelIcon?: string;
   onClear?: () => void;
+  onSample?: () => void;
   onCopy?: () => void;
   isCopied?: boolean;
   autoFocus?: boolean;
@@ -28,6 +30,7 @@ export function TextareaWithStats({
   label,
   labelIcon,
   onClear,
+  onSample,
   onCopy,
   isCopied = false,
   autoFocus = false,
@@ -68,6 +71,7 @@ export function TextareaWithStats({
           <span className="font-semibold text-sm">{label}</span>
         </div>
         <div className="flex items-center gap-1">
+          {onSample && !readOnly && <SampleButton show={!value} onClick={onSample} />}
           {onClear && !readOnly && (
             <button
               onClick={onClear}

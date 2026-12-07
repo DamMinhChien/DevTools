@@ -1,0 +1,79 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import { allTools, toolCategories } from "../config/tools";
+
+interface Props {
+  /** id công cụ trong src/config/tools.ts, cũng là đường dẫn trang */
+  id: string;
+}
+
+const { id } = Astro.props;
+const tool = allTools.find((t) => t.id === id);
+if (!tool) throw new Error(`Không tìm thấy công cụ "${id}" trong src/config/tools.ts`);
+
+const category = toolCategories.find((c) => c.tools.some((t) => t.id === id))!;
+const related = category.tools.filter((t) => t.id !== id && !t.disabled).slice(0, 6);
+const url = new URL(`/${id}`, Astro.site).href;
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: tool.name,
+    description: tool.description,
+    url,
+    applicationCategory: "DeveloperApplication",
+    operatingSystem: "Any",
+    inLanguage: "vi",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "VND" },
+    author: { "@type": "Person", name: "Đàm Minh Chiến" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Trang chủ", item: new URL("/", Astro.site).href },
+      { "@type": "ListItem", position: 2, name: category.name },
+      { "@type": "ListItem", position: 3, name: tool.name, item: url },
+    ],
+  },
+];
+---
+
+<BaseLayout title={tool.name} description={tool.description} keywords={tool.keywords} jsonLd={jsonLd}>
+  <!-- Công cụ tương tác (React island, chỉ chạy trên trình duyệt) -->
+  <slot />
+
+  <!-- Nội dung tĩnh để công cụ tìm kiếm có chữ để đọc và liên kết nội bộ -->
+  <section class="max-w-5xl mx-auto mt-12 rounded-3xl border border-border/70 bg-card p-6 md:p-8">
+    <nav class="text-xs text-muted-foreground mb-3" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-primary">Trang chủ</a> / <span>{category.name}</span> /
+      <span class="text-foreground">{tool.name}</span>
+    </nav>
+    <h1 class="text-xl font-bold text-foreground">{tool.name}</h1>
+    <p class="mt-2 text-muted-foreground">{tool.description}</p>
+    <p class="mt-2 text-sm text-muted-foreground">
+      Miễn phí, không cần đăng nhập. Mọi thao tác xử lý ngay trên trình duyệt của bạn, dữ liệu không được gửi lên máy chủ.
+    </p>
+
+    {
+      related.length > 0 && (
+        <>
+          <h2 class="mt-6 mb-3 text-sm font-semibold text-foreground">Công cụ liên quan</h2>
+          <ul class="flex flex-wrap gap-2">
+            {related.map((t) => (
+              <li>
+                <a
+                  href={`/${t.id}`}
+                  class="inline-block rounded-full border border-border bg-muted/50 px-3 py-1.5 text-sm hover:border-primary/50 hover:text-primary transition-colors"
+                >
+                  {t.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </>
+      )
+    }
+  </section>
+</BaseLayout>

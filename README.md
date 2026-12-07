@@ -4,11 +4,11 @@
 - [https://devtoools.tech](https://devtoools.tech)
 - [https://dev-tools-chi-one.vercel.app](https://dev-tools-chi-one.vercel.app/)
 
-Dự án này là một ứng dụng Single Page Application (SPA) được xây dựng bằng React và TypeScript, sử dụng Vite làm công cụ build. Mục đích chính của dự án là cung cấp một bộ khung (template) tinh gọn để bạn có thể tự xây dựng và quản lý các công cụ (tools) hỗ trợ công việc cá nhân.
+Dự án này là một website tĩnh (SSG) xây dựng bằng Astro, các công cụ tương tác là React island (TypeScript). Mục đích chính của dự án là cung cấp một bộ khung (template) tinh gọn để bạn có thể tự xây dựng và quản lý các công cụ (tools) hỗ trợ công việc cá nhân.
 
 ## Các công nghệ cốt lõi
 
-- **Vite + React + TypeScript**: Cung cấp môi trường phát triển cực nhanh và kiểm tra kiểu dữ liệu tĩnh mạnh mẽ.
+- **Astro (SSG) + React + TypeScript**: Mỗi công cụ là một trang HTML tĩnh (`src/pages/*.astro`) có meta SEO, canonical, JSON-LD và sitemap; phần tương tác là React island (`client:only`).
 - **Tailwind CSS**: Framework CSS tiện ích giúp thiết kế giao diện linh hoạt và nhanh chóng.
 - **Shadcn UI**: Bộ component UI đẹp mắt, có khả năng tùy biến cao, được xây dựng trên nền tảng Radix UI và Tailwind CSS.
 - **Biome**: Công cụ thay thế toàn diện cho ESLint và Prettier, giúp lint và format code với tốc độ cực nhanh.

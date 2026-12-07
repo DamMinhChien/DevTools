@@ -1,0 +1,110 @@
+---
+import "../index.css";
+import Overlays from "../components/Overlays";
+import TopNav from "../components/TopNav";
+
+interface Props {
+  title?: string;
+  description?: string;
+  keywords?: string[];
+  /** Dữ liệu có cấu trúc (JSON-LD) của trang */
+  jsonLd?: Record<string, unknown>[];
+}
+
+const SITE_NAME = "DevTools";
+const DEFAULT_DESCRIPTION =
+  "DevTools - Bộ công cụ dành cho Developer: format code, mã hóa/giải mã, hash, JWT, UUID, API Tester, Regex Tester, xóa nền ảnh và nhiều tiện ích khác chạy ngay trên trình duyệt.";
+const DEFAULT_KEYWORDS = ["devtools", "công cụ lập trình viên", "format code", "json", "base64", "hash", "uuid", "api tester"];
+
+const {
+  title,
+  description = DEFAULT_DESCRIPTION,
+  keywords = DEFAULT_KEYWORDS,
+  jsonLd = [],
+} = Astro.props;
+
+const fullTitle = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} - Công cụ cho dev, gọn và nhanh`;
+// `site` được cấu hình trong astro.config.mjs
+// (build.format "file" cho pathname dạng /base64.html nên cần bỏ đuôi để canonical là /base64)
+const cleanPath = Astro.url.pathname.replace(/(\/index)?\.html$/, "").replace(/\/$/, "");
+const canonical = new URL(cleanPath || "/", Astro.site).href;
+const ogImage = new URL("/favicon.svg", Astro.site).href;
+---
+
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords.join(", ")} />
+    <meta name="author" content="Đàm Minh Chiến" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <meta name="theme-color" content="#faf9ff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d0d14" media="(prefers-color-scheme: dark)" />
+
+    {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Áp theme sớm (đọc từ zustand persist) để tránh nháy sáng/tối khi tải trang -->
+    <script is:inline>
+      (function () {
+        var theme = "light";
+        try {
+          var raw = localStorage.getItem("devtools-storage");
+          if (raw) theme = (JSON.parse(raw).state || {}).theme || "light";
+        } catch (e) {}
+        if (theme === "system") {
+          theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.classList.remove("light", "dark");
+        document.documentElement.classList.add(theme);
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="app-bg flex flex-col h-screen text-foreground font-display overflow-hidden">
+      <!-- Giữ chỗ chiều cao thanh nav trong lúc island tải -->
+      <div class="h-16 shrink-0">
+        <TopNav client:only="react" />
+      </div>
+      <main class="flex-1 min-h-0 overflow-y-auto p-4 md:p-8">
+        <slot />
+      </main>
+    </div>
+
+    <Overlays client:only="react" />
+  </body>
+</html>

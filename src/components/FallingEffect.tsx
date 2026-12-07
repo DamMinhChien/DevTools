@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, useCallback } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
 // Lấy danh sách icon từ env, fallback về lá mùa thu
-const RAW_EMOJIS = import.meta.env.VITE_FALLING_EMOJIS || "🍂,🍁,🍄";
+const RAW_EMOJIS = import.meta.env.PUBLIC_FALLING_EMOJIS || "🍂,🍁,🍄";
 const EMOJIS: string[] = RAW_EMOJIS.split(",").map((e: string) => e.trim()).filter(Boolean);
 
 const SPAWN_INTERVAL_MS = 800; // Tốc độ sinh icon (ms)

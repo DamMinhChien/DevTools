@@ -5,7 +5,7 @@ import { useHotkeys } from "react-hotkeys-hook";
 export default function ContactModal() {
   const { isContactOpen, setContactOpen } = useAppStore();
 
-  const email = import.meta.env.VITE_CONTACT_EMAIL || "damminhchien220204@gmail.com";
+  const email = import.meta.env.PUBLIC_CONTACT_EMAIL || "damminhchien220204@gmail.com";
   const subject = encodeURIComponent("[DevTools] Góp ý tính năng / Báo lỗi");
   const body = encodeURIComponent("Xin chào Admin,\n\nTôi muốn báo lỗi hoặc góp ý về tính năng...\n\n[Vui lòng nhập mô tả chi tiết tại đây]");
 
