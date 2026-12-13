@@ -1,0 +1,11 @@
+---
+import ToolLayout from "../layouts/ToolLayout.astro";
+import ToolSkeleton from "../components/ToolSkeleton.astro";
+import Tool from "../views/media/image-to-svg";
+---
+
+<ToolLayout id="image-to-svg">
+  <Tool client:only="react">
+    <ToolSkeleton slot="fallback" />
+  </Tool>
+</ToolLayout>

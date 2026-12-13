@@ -168,6 +168,15 @@ export const toolCategories: Category[] = [
         keywords: ["image", "ảnh", "hình", "jpg", "jpeg", "png", "webp", "bmp", "ico", "convert", "chuyển đổi"]
       },
       {
+        id: "image-to-svg",
+        name: "Image to SVG",
+        description: "Chuyển ảnh JPG, PNG, WebP sang SVG vector thật sự bằng VTracer, chạy ngay trên trình duyệt.",
+        icon: "polyline",
+        color: "bg-amber-500",
+        disabled: false,
+        keywords: ["svg", "vector", "vectorize", "trace", "image", "ảnh", "png", "jpg", "logo", "icon", "chuyển đổi", "vtracer"]
+      },
+      {
         id: "remove-background",
         name: "Remove Background",
         description: "Xóa nền ảnh bằng AI chạy ngay trên trình duyệt, không upload ảnh.",

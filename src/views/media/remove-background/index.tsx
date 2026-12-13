@@ -6,6 +6,7 @@ import { ImageCard } from "../../../components/media/ImageCard";
 import { ProcessingModal } from "../../../components/media/ProcessingModal";
 import { DemoCompare } from "../../../components/media/DemoCompare";
 import { ComparePreview } from "../../../components/media/ComparePreview";
+import { installModelCache } from "../../../lib/model-cache";
 import { GradientText, RingSpinner, SweepImage, checkerStyle } from "../../../components/media/SweepImage";
 
 type Model = "isnet_quint8" | "isnet_fp16" | "isnet";
@@ -134,6 +135,7 @@ export default function RemoveBackground() {
     setPhase("download");
     let removeBackground: typeof import("@imgly/background-removal").removeBackground;
     try {
+      installModelCache(); // model được lưu bền vững trong Cache Storage, lần sau không phải tải lại
       ({ removeBackground } = await import("@imgly/background-removal"));
     } catch {
       for (const it of itemsRef.current)
@@ -154,8 +156,6 @@ export default function RemoveBackground() {
         const cutout = await removeBackground(it.file, {
           model,
           output: { format: "image/png" },
-          // Dùng bản đã cache của trình duyệt, không kiểm tra lại với CDN
-          fetchArgs: { cache: "force-cache" },
           progress: (key, current, total) => {
             if (key.startsWith("fetch")) {
               fetchState.current[key] = { c: current, t: total };
