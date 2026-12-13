@@ -5,6 +5,7 @@ import ReactJson from "react-json-view";
 import CryptoJS from "crypto-js";
 import "@aejkatappaja/phantom-ui";
 import { useAppStore } from "../../../store/useAppStore";
+import { useTranslation } from "../../../i18n/react";
 
 function parseJwt(token: string) {
   if (!token) return null;
@@ -31,7 +32,7 @@ function base64url(source: CryptoJS.lib.WordArray) {
   return encodedSource;
 }
 
-function encodeJwt(header: string, payload: string, secret: string) {
+function encodeJwt(header: string, payload: string, secret: string): string | null {
   try {
     // Validate JSON first
     JSON.parse(header);
@@ -51,11 +52,12 @@ function encodeJwt(header: string, payload: string, secret: string) {
 
     return encodedHeader + "." + encodedPayload + "." + encodedSignature;
   } catch(e) {
-    return "Lỗi: JSON không hợp lệ!";
+    return null;
   }
 }
 
 export default function JwtDecoder() {
+  const { t } = useTranslation("jwt");
   const [mode, setMode] = usePersistentState<"encode" | "decode">("jwt.mode", "decode");
   
   // Decode state
@@ -81,10 +83,10 @@ export default function JwtDecoder() {
             <div className="flex items-center gap-1.5 text-secondary-foreground font-semibold mb-1">
               <span className="material-symbols-outlined text-sm">lock_open</span>
               <span className="text-xs uppercase tracking-widest text-muted-foreground">
-                Encode & Crypto
+                {t("category")}
               </span>
             </div>
-            <h2 className="text-2xl font-bold text-primary">JWT Encoder/Decoder</h2>
+            <h2 className="text-2xl font-bold text-primary">{t("title")}</h2>
           </div>
           <OptionPicker value={mode} onChange={setMode} options={[{ value: "decode", label: "Decode" }, { value: "encode", label: "Encode" }]} />
         </header>
@@ -110,13 +112,13 @@ export default function JwtDecoder() {
                     <span className="material-symbols-outlined text-[16px]">
                       delete_sweep
                     </span>
-                    Xóa
+                    {t("clear")}
                   </button>
                 </div>
                 
                 <textarea
                   className="w-full flex-1 p-4 font-mono text-base bg-transparent border-none focus:ring-0 resize-none transition-all text-foreground outline-none break-all"
-                  placeholder="Dán token bắt đầu bằng 'eyJ...' vào đây..."
+                  placeholder={t("placeholder")}
                   value={decodeInput}
                   onChange={(e) => setDecodeInput(e.target.value)}
                   autoFocus
@@ -179,7 +181,7 @@ export default function JwtDecoder() {
                   ) : !parsed ? (
                     <span className="text-destructive font-semibold flex items-center gap-2 text-sm">
                       <span className="material-symbols-outlined">error</span>
-                      Token không hợp lệ! Vui lòng kiểm tra lại.
+                      {t("invalidToken")}
                     </span>
                   ) : (
                     <>
@@ -226,7 +228,7 @@ export default function JwtDecoder() {
                 </div>
               </div>
             ) : (
-              <div className={`bg-card border rounded-xl flex flex-col h-full shadow-sm transition-colors ${encodedToken.startsWith("Lỗi") ? "border-destructive/50" : "border-border"}`}>
+              <div className={`bg-card border rounded-xl flex flex-col h-full shadow-sm transition-colors ${encodedToken === null ? "border-destructive/50" : "border-border"}`}>
                 <div className="px-4 py-3 border-b border-border flex items-center justify-between bg-muted/30 shrink-0">
                   <div className="flex items-center gap-2 text-foreground">
                     <span className="material-symbols-outlined text-muted-foreground text-sm">
@@ -235,19 +237,19 @@ export default function JwtDecoder() {
                     <span className="font-semibold text-sm">Encoded JWT</span>
                   </div>
                   <button
-                    onClick={() => navigator.clipboard.writeText(encodedToken)}
+                    onClick={() => encodedToken && navigator.clipboard.writeText(encodedToken)}
                     className="px-2 py-1 text-xs font-medium text-primary hover:bg-primary/10 rounded transition-colors flex items-center gap-1"
                   >
                     <span className="material-symbols-outlined text-[16px]">content_copy</span>
-                    Sao chép
+                    {t("copy")}
                   </button>
                 </div>
                 
                 <div className="flex-1 p-4 overflow-y-auto font-mono text-base break-all bg-background/50">
-                  {encodedToken.startsWith("Lỗi") ? (
+                  {encodedToken === null ? (
                     <span className="text-destructive font-semibold flex items-center gap-2">
                       <span className="material-symbols-outlined">error</span>
-                      {encodedToken}
+                      {t("invalidJson")}
                     </span>
                   ) : (
                     <div className="leading-relaxed">

@@ -1,0 +1,9 @@
+{
+  "category": "Encode & Crypto",
+  "title": "JWT Encoder/Decoder",
+  "clear": "Clear",
+  "placeholder": "Paste a token starting with 'eyJ...' here...",
+  "invalidToken": "Invalid token! Please check it again.",
+  "copy": "Copy",
+  "invalidJson": "Invalid JSON!"
+}

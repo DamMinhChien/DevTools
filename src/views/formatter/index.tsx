@@ -14,6 +14,7 @@ import parserYaml from "prettier/plugins/yaml";
 import parserGraphql from "prettier/plugins/graphql";
 import parserJava from "prettier-plugin-java";
 import { format as sqlFormat } from "sql-formatter";
+import { useTranslation } from "../../i18n/react";
 
 // ─── Smart indenter cho ngôn ngữ không có prettier plugin ─────────────────────
 // Dành cho C#, Go, Rust, C/C++, Swift, Kotlin (curly-brace langs)
@@ -253,6 +254,7 @@ interface ParsedError {
 }
 
 export default function CodeFormatter() {
+  const { t } = useTranslation("formatter");
   const [mode, setMode] = useState<"paste" | "upload">("paste");
   const [lang, setLang] = usePersistentState<string>("formatter.lang", "json");
   const [input, setInput] = usePersistentState("formatter.input", "");
@@ -265,7 +267,7 @@ export default function CodeFormatter() {
 
   // Parse error message từ prettier để lấy line/col
   const parsePrettierError = useCallback((err: unknown, code: string): ParsedError => {
-    const raw = err instanceof Error ? err.message : "Lỗi không xác định";
+    const raw = err instanceof Error ? err.message : t("errors.unknown");
 
     // Prettier thường format: "SyntaxError: Unexpected token X (line:col)"
     const locMatch = raw.match(/(\d+):(\d+)/);
@@ -279,16 +281,15 @@ export default function CodeFormatter() {
       snippet = lines[line - 1]?.trim();
     }
 
-    // Headline tiếng Việt
-    let headline = "Không thể format — kiểm tra lại cú pháp";
-    if (raw.includes("Unexpected token")) headline = "Token không hợp lệ";
-    else if (raw.includes("Unexpected end")) headline = "Thiếu ký tự đóng (dấu }, ], \" ...)";
-    else if (raw.includes("Unexpected identifier")) headline = "Tên biến/từ khóa không hợp lệ";
-    else if (raw.includes("is not defined")) headline = "Biến chưa được định nghĩa";
-    else if (raw.includes("missing")) headline = "Thiếu ký tự bắt buộc";
+    let headline = t("errors.generic");
+    if (raw.includes("Unexpected token")) headline = t("errors.unexpectedToken");
+    else if (raw.includes("Unexpected end")) headline = t("errors.unexpectedEnd");
+    else if (raw.includes("Unexpected identifier")) headline = t("errors.unexpectedIdentifier");
+    else if (raw.includes("is not defined")) headline = t("errors.notDefined");
+    else if (raw.includes("missing")) headline = t("errors.missing");
 
     return { headline, detail: raw, line, col, snippet };
-  }, []);
+  }, [t]);
 
   // ── Format logic ─────────────────────────────────────────────────────────────
   const handleFormat = useCallback(async (code: string, langKey: string) => {
@@ -299,7 +300,7 @@ export default function CodeFormatter() {
     const cfg = LANG_CONFIGS[langKey];
     if (!cfg) {
       setStatus("error");
-      setParseError({ headline: "Ngôn ngữ không được hỗ trợ", detail: "" });
+      setParseError({ headline: t("errors.unsupportedLang"), detail: "" });
       return;
     }
 
@@ -322,7 +323,7 @@ export default function CodeFormatter() {
       } else if (cfg.engine === "smart-python") {
         result = smartIndentPython(code);
       } else {
-        throw new Error("Engine không xác định");
+        throw new Error(t("errors.unknownEngine"));
       }
 
       setOutput(result);
@@ -332,7 +333,7 @@ export default function CodeFormatter() {
       setParseError(parsePrettierError(err, code));
       setOutput("");
     }
-  }, [parsePrettierError]);
+  }, [parsePrettierError, t]);
 
   // ── File upload ───────────────────────────────────────────────────────────────
   const handleFileUpload = useCallback(
@@ -385,7 +386,7 @@ export default function CodeFormatter() {
           Code Formatter
         </h1>
         <p className="text-muted-foreground text-lg">
-          Format và làm đẹp code: dán trực tiếp hoặc tải file lên.
+          {t("subtitle")}
         </p>
       </header>
 
@@ -404,7 +405,7 @@ export default function CodeFormatter() {
             <span className="material-symbols-outlined text-base">
               {m === "paste" ? "content_paste" : "upload_file"}
             </span>
-            {m === "paste" ? "Dán code" : "Tải file lên"}
+            {m === "paste" ? t("tabPaste") : t("tabUpload")}
           </button>
         ))}
       </div>
@@ -428,7 +429,7 @@ export default function CodeFormatter() {
                     : "border-border text-muted-foreground hover:border-primary/30"
                 }`}
               >
-                <option value="" disabled>-- Chọn --</option>
+                <option value="" disabled>{t("choose")}</option>
                 {keys.map((key) => {
                   const c = LANG_CONFIGS[key];
                   if (!c) return null;
@@ -461,10 +462,10 @@ export default function CodeFormatter() {
               cloud_upload
             </span>
             <p className="mt-3 text-lg font-medium text-muted-foreground group-hover:text-foreground transition-colors">
-              Kéo thả file vào đây hoặc click để chọn
+              {t("dropHint")}
             </p>
             <p className="text-sm text-muted-foreground/70 mt-1">
-              Hỗ trợ: .js, .ts, .tsx, .json, .html, .css, .scss, .md
+              {t("supported")}
             </p>
             <input
               ref={fileRef}
@@ -503,13 +504,13 @@ export default function CodeFormatter() {
                   className="text-xs text-muted-foreground hover:text-destructive transition-colors flex items-center gap-1"
                 >
                   <span className="material-symbols-outlined text-sm">delete</span>
-                  Xóa
+                  {t("clear")}
                 </button>
               </div>
               <CodeEditor
                 value={input}
                 onChange={setInput}
-                placeholder={`Dán ${cfg?.label ?? ""} vào đây...`}
+                placeholder={t("placeholder", { lang: cfg?.label ?? "" })}
                 errorLine={status === "error" ? parseError?.line : undefined}
                 className="h-80 border-border focus-within:ring-2 focus-within:ring-primary/30"
               />
@@ -527,12 +528,12 @@ export default function CodeFormatter() {
                     >
                       progress_activity
                     </motion.span>
-                    Đang format...
+                    {t("formatting")}
                   </>
                 ) : (
                   <>
                     <span className="material-symbols-outlined text-base">auto_fix_high</span>
-                    Format
+                    {t("format")}
                   </>
                 )}
               </button>
@@ -546,12 +547,12 @@ export default function CodeFormatter() {
                   <span className="text-sm font-medium text-muted-foreground">Output</span>
                   {status === "success" && (
                     <span className="text-xs bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded-full font-medium">
-                      ✓ Đã format
+                      {t("formatted")}
                     </span>
                   )}
                   {status === "error" && (
                     <span className="text-xs bg-destructive/10 text-destructive px-2 py-0.5 rounded-full font-medium">
-                      ✗ Lỗi cú pháp
+                      {t("syntaxError")}
                     </span>
                   )}
                 </div>
@@ -563,7 +564,7 @@ export default function CodeFormatter() {
                   <span className="material-symbols-outlined text-sm">
                     {copied ? "check" : "content_copy"}
                   </span>
-                  {copied ? "Đã copy!" : "Copy"}
+                  {copied ? t("copied") : t("copy")}
                 </button>
               </div>
 
@@ -584,7 +585,7 @@ export default function CodeFormatter() {
                     {parseError.line !== undefined && (
                       <div className="flex items-center gap-2 flex-wrap">
                         <span className="text-xs bg-destructive/10 text-destructive font-mono px-2 py-1 rounded-md border border-destructive/20">
-                          Dòng {parseError.line}{parseError.col !== undefined ? `, Cột ${parseError.col}` : ""}
+                          {parseError.col !== undefined ? t("lineCol", { line: parseError.line, col: parseError.col }) : t("line", { line: parseError.line })}
                         </span>
                         {parseError.snippet && (
                           <code className="text-xs bg-muted text-muted-foreground font-mono px-2 py-1 rounded-md border border-border truncate max-w-[260px]">
@@ -597,7 +598,7 @@ export default function CodeFormatter() {
                     {/* Raw detail (collapsible) */}
                     <details className="text-xs">
                       <summary className="cursor-pointer text-muted-foreground hover:text-foreground select-none">
-                        Chi tiết lỗi gốc
+                        {t("rawDetail")}
                       </summary>
                       <pre className="mt-2 font-mono text-destructive/80 whitespace-pre-wrap break-all bg-destructive/5 rounded-md p-2 border border-destructive/20">
                         {parseError.detail}
@@ -621,7 +622,7 @@ export default function CodeFormatter() {
                   <div className="h-full rounded-xl border border-dashed border-border flex items-center justify-center">
                     <div className="text-center text-muted-foreground/50">
                       <span className="material-symbols-outlined text-4xl">format_align_left</span>
-                      <p className="text-sm mt-2">Output sẽ hiện ở đây</p>
+                      <p className="text-sm mt-2">{t("outputEmpty")}</p>
                     </div>
                   </div>
                 )}

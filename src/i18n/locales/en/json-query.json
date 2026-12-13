@@ -1,0 +1,4 @@
+{
+  "description": "Automatic two-way conversion. Arrays become repeated query keys (e.g. tags=1&tags=2).",
+  "queryPlaceholder": "Enter a query string (e.g. a=1&b=2)..."
+}

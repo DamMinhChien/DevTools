@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { checkerStyle } from "./SweepImage";
+import { useTranslation } from "../../i18n/react";
 
 /** Nhân vật minh họa (vẽ bằng SVG, không dùng ảnh bản quyền) */
 function Subject() {
@@ -61,6 +62,7 @@ function Scene() {
  * ranh giới quét qua lại liên tục như demo của Canva.
  */
 export function DemoCompare() {
+  const { t } = useTranslation("media");
   return (
     <div
       className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-border shadow-xl"
@@ -98,10 +100,10 @@ export function DemoCompare() {
       </motion.div>
 
       <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/55 text-white text-xs font-semibold backdrop-blur">
-        Gốc
+        {t("original")}
       </span>
       <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/55 text-white text-xs font-semibold backdrop-blur">
-        Đã xóa nền
+        {t("demoRemoved")}
       </span>
     </div>
   );

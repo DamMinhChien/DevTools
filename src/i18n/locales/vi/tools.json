@@ -1,0 +1,83 @@
+{
+  "categories": {
+    "format-convert": "Format & Convert",
+    "encoders": "Encode & Crypto",
+    "text": "Text & Dev Utils",
+    "media": "Media",
+    "network": "Network & API"
+  },
+  "tools": {
+    "code-formatter": {
+      "name": "Code Formatter",
+      "description": "Format và làm đẹp code JSON, JS, TS, HTML, CSS, Markdown. Hỗ trợ dán code hoặc tải file."
+    },
+    "json-query-converter": {
+      "name": "JSON ↔ Query String",
+      "description": "Convert 2 chiều giữa JSON và URL Query String."
+    },
+    "timestamp-converter": {
+      "name": "Unix Timestamp",
+      "description": "Convert qua lại giữa Unix Timestamp và ngày giờ."
+    },
+    "case-converter": {
+      "name": "Case Converter",
+      "description": "Convert text sang camelCase, snake_case, kebab-case, v.v."
+    },
+    "base64": {
+      "name": "Base64 Encoder",
+      "description": "Encode và decode chuỗi Base64 dễ dàng."
+    },
+    "url-encoder": {
+      "name": "URL Encoder",
+      "description": "Encode và decode chuỗi URL (encodeURIComponent)."
+    },
+    "jwt": {
+      "name": "JWT Decoder",
+      "description": "Decode JWT để xem header và payload."
+    },
+    "hash-generator": {
+      "name": "Hash Generator",
+      "description": "Tạo hash MD5, SHA, HMAC, bcrypt, Argon2 tức thì."
+    },
+    "aes": {
+      "name": "AES Encrypt/Decrypt",
+      "description": "Encrypt và decrypt AES (GCM, CBC, CTR) với key 128/192/256 bit."
+    },
+    "rsa": {
+      "name": "RSA Key Pair",
+      "description": "Generate RSA key pair, encrypt/decrypt, sign và verify signature."
+    },
+    "diff-checker": {
+      "name": "Diff Checker",
+      "description": "So sánh 2 đoạn text và tìm điểm khác biệt (diff)."
+    },
+    "regex-tester": {
+      "name": "Regex Tester",
+      "description": "Test và debug Regular Expressions (regex) trực tiếp."
+    },
+    "uuid-generator": {
+      "name": "UUID Generator",
+      "description": "Generate UUID v4 và v7 ngẫu nhiên với nhiều format."
+    },
+    "image-converter": {
+      "name": "Image Converter",
+      "description": "Chuyển đổi ảnh JPG, PNG, WebP, BMP, ICO ngay trên trình duyệt, hỗ trợ nhiều file."
+    },
+    "image-to-svg": {
+      "name": "Image to SVG",
+      "description": "Chuyển ảnh JPG, PNG, WebP sang SVG vector thật sự bằng VTracer, chạy ngay trên trình duyệt."
+    },
+    "remove-background": {
+      "name": "Remove Background",
+      "description": "Xóa nền ảnh bằng AI chạy ngay trên trình duyệt, không upload ảnh."
+    },
+    "api-tester": {
+      "name": "Postboy",
+      "description": "Gửi HTTP request và test API ngay trên trình duyệt."
+    },
+    "request-builder": {
+      "name": "Request Builder",
+      "description": "Build payload (JSON/Form) và generate HMAC signature."
+    }
+  }
+}

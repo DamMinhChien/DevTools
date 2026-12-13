@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { useTranslation } from "../../i18n/react";
 
 export const checkerStyle = {
   backgroundImage: "conic-gradient(#8882 25%, transparent 0 50%, #8882 0 75%, transparent 0)",
@@ -59,6 +60,7 @@ export function SweepImage({
   onClick,
   className = "",
 }: Props) {
+  const { t } = useTranslation("media");
   const [wipe] = useState(processing);
   const [wiped, setWiped] = useState(false);
   const displayResult = done && showResult && !!resultUrl;
@@ -85,7 +87,7 @@ export function SweepImage({
       {done && onClick && (
         <span className="absolute bottom-2 right-2 px-2.5 py-1 rounded-full bg-black/60 text-white text-xs font-semibold backdrop-blur flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
           <span className="material-symbols-outlined !text-[14px]">compare</span>
-          Bấm để so sánh
+          {t("clickToCompare")}
         </span>
       )}
 

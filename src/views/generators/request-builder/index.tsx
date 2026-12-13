@@ -6,6 +6,7 @@ import hmacMD5 from "crypto-js/hmac-md5";
 import CodeEditor from "../../../components/CodeEditor";
 import { SimpleTooltip } from "../../../components/ui/tooltip";
 import "@aejkatappaja/phantom-ui";
+import { useTranslation } from "../../../i18n/react";
 
 interface Param {
   id: string;
@@ -15,6 +16,7 @@ interface Param {
 }
 
 export default function RequestBuilder() {
+  const { t } = useTranslation("request-builder");
   const [params, setParams] = useState<Param[]>([
     { id: uuidv4(), key: "", value: "", enabled: true }
   ]);
@@ -135,9 +137,9 @@ export default function RequestBuilder() {
       }
       return hash.toString(); // Hex string
     } catch (e) {
-      return "Lỗi khi sinh HMAC";
+      return t("hmacError");
     }
-  }, [activeParams, secretKey, hmacAlgo]);
+  }, [activeParams, secretKey, hmacAlgo, t]);
 
   const handleCopy = (text: string) => {
     if (text) navigator.clipboard.writeText(text);
@@ -165,7 +167,7 @@ export default function RequestBuilder() {
               <div className="px-4 py-3 border-b border-border bg-muted/30 flex justify-between items-center shrink-0">
                 <span className="font-semibold text-sm text-foreground flex items-center gap-2">
                   <span className="material-symbols-outlined text-[18px]">list_alt</span>
-                  Dữ liệu (Params / Body)
+                  {t("dataTitle")}
                 </span>
                 <div className="flex gap-2 items-center">
                   <div className="flex bg-muted/50 rounded-md p-0.5 border border-border">
@@ -173,7 +175,7 @@ export default function RequestBuilder() {
                       onClick={() => handleModeChange("form")}
                       className={`px-3 py-1 text-xs font-semibold rounded-sm transition-all ${inputMode === "form" ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"}`}
                     >
-                      Bảng (Form)
+                      {t("formMode")}
                     </button>
                     <button
                       onClick={() => handleModeChange("raw")}
@@ -188,7 +190,7 @@ export default function RequestBuilder() {
                       className="px-3 py-1 bg-primary text-primary-foreground text-xs font-semibold rounded hover:bg-primary/90 transition-colors flex items-center gap-1"
                     >
                       <span className="material-symbols-outlined text-[14px]">add</span>
-                      Thêm
+                      {t("add")}
                     </button>
                   )}
                 </div>
@@ -232,7 +234,7 @@ export default function RequestBuilder() {
                 <div className="flex-1 relative p-1">
                   <textarea
                     className="w-full h-full p-3 font-mono text-sm bg-transparent border-none outline-none resize-none text-foreground"
-                    placeholder="Paste JSON vào đây..."
+                    placeholder={t("rawPlaceholder")}
                     value={rawJson}
                     onChange={e => setRawJson(e.target.value)}
                   />
@@ -244,7 +246,7 @@ export default function RequestBuilder() {
             <div className="bg-card border border-border rounded-xl shadow-sm p-4 space-y-3">
               <h3 className="font-semibold text-sm text-foreground flex items-center gap-2 mb-2">
                 <span className="material-symbols-outlined text-[18px]">vpn_key</span>
-                Cấu hình HMAC Signature
+                {t("hmacConfig")}
               </h3>
               
               <div className="flex gap-4 items-end">
@@ -254,12 +256,12 @@ export default function RequestBuilder() {
                     type="password" 
                     value={secretKey}
                     onChange={e => setSecretKey(e.target.value)}
-                    placeholder="Nhập Secret Key..."
+                    placeholder={t("secretPlaceholder")}
                     className="w-full bg-muted/50 border border-border rounded-lg px-3 py-2 text-sm text-foreground outline-none focus:border-primary/50"
                   />
                 </div>
                 <div className="w-32 space-y-1.5">
-                  <label className="text-xs font-medium text-muted-foreground">Thuật toán</label>
+                  <label className="text-xs font-medium text-muted-foreground">{t("algorithm")}</label>
                   <select 
                     value={hmacAlgo}
                     onChange={e => setHmacAlgo(e.target.value as any)}
@@ -272,7 +274,7 @@ export default function RequestBuilder() {
                 </div>
               </div>
               <p className="text-xs text-muted-foreground italic">
-                * Note: Thuật toán đang áp dụng: Sắp xếp key theo bảng chữ cái, bỏ qua value rỗng, nối chuỗi bằng "&" và băm với Secret Key.
+                {t("algoNote")}
               </p>
             </div>
           </div>
@@ -284,7 +286,7 @@ export default function RequestBuilder() {
               <div className="px-4 py-3 border-b border-border bg-muted/30 flex justify-between items-center shrink-0">
                 <span className="font-semibold text-sm text-foreground flex items-center gap-2">
                   <span className="material-symbols-outlined text-[18px]">output</span>
-                  Kết quả Payload
+                  {t("payloadResult")}
                 </span>
                 <div className="flex gap-2 items-center">
                   <select 
@@ -295,7 +297,7 @@ export default function RequestBuilder() {
                     <option value="json">application/json</option>
                     <option value="form">x-www-form-urlencoded</option>
                   </select>
-                  <SimpleTooltip content="Copy payload" side="top">
+                  <SimpleTooltip content={t("copyPayload")} side="top">
                     <button 
                       onClick={() => handleCopy(generatedPayload)}
                       className="text-muted-foreground hover:text-primary transition-colors flex items-center p-1"
@@ -324,14 +326,14 @@ export default function RequestBuilder() {
                 <button 
                   onClick={() => handleCopy(hmacSignature)}
                   className="text-muted-foreground hover:text-primary transition-colors flex items-center p-1"
-                  title="Copy signature"
+                  title={t("copySignature")}
                 >
                   <span className="material-symbols-outlined text-[16px]">content_copy</span>
                 </button>
               </div>
               <div className="p-4 flex-1 flex items-center justify-center bg-muted/10">
                 {!secretKey ? (
-                  <span className="text-muted-foreground text-sm italic">Vui lòng nhập Secret Key để sinh chữ ký...</span>
+                  <span className="text-muted-foreground text-sm italic">{t("enterSecret")}</span>
                 ) : (
                   <span className="font-mono text-lg text-primary break-all text-center">
                     {hmacSignature || "---"}

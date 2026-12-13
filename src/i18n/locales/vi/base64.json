@@ -1,0 +1,14 @@
+{
+  "category": "Encode & Crypto",
+  "title": "Base64 Encoder",
+  "input": "Đầu vào ({{type}})",
+  "output": "Kết quả ({{type}})",
+  "text": "Text",
+  "clear": "Xóa",
+  "sampleEncode": "Xin chào DevTools!",
+  "placeholderEncode": "Dán text cần encode vào đây...",
+  "placeholderDecode": "Dán text cần decode vào đây...",
+  "copied": "Đã chép",
+  "copy": "Sao chép",
+  "invalid": "Dữ liệu đầu vào không hợp lệ!"
+}

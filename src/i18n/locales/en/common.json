@@ -1,0 +1,56 @@
+{
+  "site": {
+    "title": "DevTools - Fast, lightweight tools for developers",
+    "description": "DevTools - A toolbox for developers: code formatter, encode/decode, hash, JWT, UUID, API tester, regex tester, background remover and more, all running right in your browser.",
+    "keywords": "devtools, developer tools, code formatter, json, base64, hash, uuid, api tester",
+    "author": "Đàm Minh Chiến",
+    "tagline": "A developer toolbox that runs right in your browser."
+  },
+  "nav": {
+    "home": "Home",
+    "searchTools": "Search tools...",
+    "search": "Search",
+    "fallingEffect": "Falling effect",
+    "fallingOn": "Turn on falling effect",
+    "fallingOff": "Turn off falling effect",
+    "themeTooltip": "Light/Dark mode",
+    "themeLabel": "Toggle light/dark theme",
+    "feedback": "Feedback",
+    "sendFeedback": "Send feedback",
+    "menu": "Menu",
+    "language": "Language",
+    "switchTo": "Switch to {{language}}"
+  },
+  "palette": {
+    "placeholder": "What tool are you looking for? (e.g. base64, hash...)",
+    "empty": "No tools match \"{{query}}\".",
+    "comingSoon": "Coming soon"
+  },
+  "contact": {
+    "title": "Send Feedback / Report a Bug",
+    "desc": "Pick the email app you'd like to use to send your message. The form will be pre-filled for you.",
+    "gmail": {
+      "title": "Gmail (Browser)",
+      "desc": "Opens Google's compose tab directly"
+    },
+    "outlook": {
+      "title": "Outlook (Browser)",
+      "desc": "Opens Microsoft's compose tab directly"
+    },
+    "default": {
+      "title": "Default App",
+      "desc": "Opens Apple Mail, Mail (Windows), etc."
+    },
+    "mailSubject": "[DevTools] Feature feedback / Bug report",
+    "mailBody": "Hello Admin,\n\nI'd like to report a bug or share feedback about a feature...\n\n[Please describe it in detail here]",
+    "close": "Close"
+  },
+  "skeleton": {
+    "loading": "Loading tool"
+  },
+  "toolPage": {
+    "freeNote": "Free, no sign-in needed. Everything is processed in your browser and your data is never sent to a server.",
+    "related": "Related tools",
+    "price": "USD"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "tabLabel": "Compare {{n}}",
+  "modeChars": "Chars",
+  "modeWords": "Words",
+  "modeLines": "Lines",
+  "addTab": "Add new compare tab",
+  "clear": "Clear",
+  "originalPlaceholder": "Paste the original text here...",
+  "modifiedPlaceholder": "Paste the modified text here...",
+  "chars": "{{count}} characters",
+  "removed": "{{count}} removed",
+  "added": "{{count}} added",
+  "copyResult": "Copy result"
+}

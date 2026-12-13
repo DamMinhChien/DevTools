@@ -1,17 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
 import { usePersistentState } from "../../../hooks/usePersistentState";
 import "@aejkatappaja/phantom-ui";
+import { useTranslation } from "../../../i18n/react";
 
 type Unit = "s" | "ms" | "us" | "ns";
 type UnitSetting = "auto" | Unit;
 type InputZone = "local" | "utc";
 
-const UNIT_LABEL: Record<Unit, string> = {
-  s: "giây (s)",
-  ms: "mili giây (ms)",
-  us: "micro giây (µs)",
-  ns: "nano giây (ns)",
-};
+const UNITS: Unit[] = ["s", "ms", "us", "ns"];
 const UNIT_DIV: Record<Unit, bigint> = { s: 1n, ms: 1000n, us: 1000000n, ns: 1000000000n };
 const MAX_MS = 8.64e15;
 
@@ -73,18 +69,20 @@ function parseHumanDate(str: string, zone: InputZone): number | null {
   return Number.isNaN(t) ? null : t;
 }
 
-function formatInZone(ms: number, timeZone: string) {
-  return new Intl.DateTimeFormat("vi-VN", {
+const intlLocale = (lang: string) => (lang === "vi" ? "vi-VN" : "en-US");
+
+function formatInZone(ms: number, timeZone: string, lang: string) {
+  return new Intl.DateTimeFormat(intlLocale(lang), {
     dateStyle: "full",
     timeStyle: "long",
     timeZone,
   }).format(new Date(ms));
 }
 
-function relativeTime(ms: number, now: number) {
+function relativeTime(ms: number, now: number, lang: string) {
   const diff = ms - now;
   const abs = Math.abs(diff);
-  const rtf = new Intl.RelativeTimeFormat("vi", { numeric: "auto" });
+  const rtf = new Intl.RelativeTimeFormat(lang, { numeric: "auto" });
   const steps: [Intl.RelativeTimeFormatUnit, number][] = [
     ["year", 365 * 86400000],
     ["month", 30 * 86400000],
@@ -108,12 +106,13 @@ const toLocalInput = (ms: number) => {
 };
 
 function CopyBtn({ text }: { text: string }) {
+  const { t } = useTranslation("timestamp");
   const [ok, setOk] = useState(false);
   return (
     <button
       type="button"
       disabled={!text}
-      title="Copy"
+      title={t("copy")}
       onClick={() => {
         navigator.clipboard.writeText(text);
         setOk(true);
@@ -146,6 +145,9 @@ const inputCls =
   "bg-muted/50 border border-border rounded-lg px-3 py-2 text-sm outline-none focus:border-primary/50 text-foreground transition-colors";
 
 export default function TimestampConverter() {
+  const { t, i18n } = useTranslation("timestamp");
+  const lang = i18n.language;
+  const unitLabel = (u: Unit) => t(`unit.${u}`);
   const [now, setNow] = useState(() => Date.now());
   const [tsInput, setTsInput] = useState(() => String(Math.floor(Date.now() / 1000)));
   const [unitSetting, setUnitSetting] = usePersistentState<UnitSetting>("ts.unit", "auto");
@@ -190,7 +192,7 @@ export default function TimestampConverter() {
         <div className="bg-primary/10 border border-primary/20 rounded-xl p-5 flex flex-wrap items-center justify-between gap-4">
           <div>
             <div className="text-xs font-semibold text-primary uppercase tracking-wider mb-1">
-              Unix timestamp hiện tại
+              {t("currentTimestamp")}
             </div>
             <div className="flex items-center gap-3">
               <span className="font-mono text-3xl font-bold text-foreground">{nowSec}</span>
@@ -211,7 +213,7 @@ export default function TimestampConverter() {
           <div className="bg-card border border-border rounded-xl p-5 shadow-sm space-y-4">
             <h3 className="font-semibold text-foreground flex items-center gap-2">
               <span className="material-symbols-outlined text-primary text-xl">123</span>
-              Timestamp sang Ngày giờ
+              {t("tsToDate")}
             </h3>
 
             <div className="flex gap-2">
@@ -220,7 +222,7 @@ export default function TimestampConverter() {
                 inputMode="decimal"
                 value={tsInput}
                 onChange={(e) => setTsInput(e.target.value)}
-                placeholder="Nhập timestamp (vd: 1718290000)"
+                placeholder={t("tsPlaceholder")}
                 className={`${inputCls} flex-1 min-w-0 font-mono`}
               />
               <button
@@ -233,22 +235,22 @@ export default function TimestampConverter() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <label className="text-xs text-muted-foreground flex flex-col gap-1">
-                Đơn vị
+                {t("unitLabel")}
                 <select
                   value={unitSetting}
                   onChange={(e) => setUnitSetting(e.target.value as UnitSetting)}
                   className={inputCls}
                 >
-                  <option value="auto">Tự nhận diện</option>
-                  {(Object.keys(UNIT_LABEL) as Unit[]).map((u) => (
+                  <option value="auto">{t("autoDetect")}</option>
+                  {UNITS.map((u) => (
                     <option key={u} value={u}>
-                      {UNIT_LABEL[u]}
+                      {unitLabel(u)}
                     </option>
                   ))}
                 </select>
               </label>
               <label className="text-xs text-muted-foreground flex flex-col gap-1">
-                Múi giờ hiển thị
+                {t("displayTimeZone")}
                 <select
                   value={timeZone}
                   onChange={(e) => setTimeZone(e.target.value)}
@@ -256,7 +258,7 @@ export default function TimestampConverter() {
                 >
                   {TIMEZONES.map((tz) => (
                     <option key={tz} value={tz}>
-                      {tz === LOCAL_TZ ? `${tz} (máy bạn)` : tz}
+                      {tz === LOCAL_TZ ? t("yourMachineSuffix", { tz }) : tz}
                     </option>
                   ))}
                 </select>
@@ -266,23 +268,23 @@ export default function TimestampConverter() {
             {tsInput.trim() && (
               <p className="text-xs text-muted-foreground">
                 {validTs
-                  ? `Đang hiểu là ${UNIT_LABEL[unit]}${unitSetting === "auto" ? " (tự nhận diện)" : ""}`
-                  : "Timestamp không hợp lệ hoặc ngoài phạm vi"}
+                  ? t("interpretedAs", { unit: unitLabel(unit), auto: unitSetting === "auto" ? t("autoSuffix") : "" })
+                  : t("invalidTimestamp")}
               </p>
             )}
 
             <div className="space-y-3">
               <ResultRow
-                label={`Giờ theo múi giờ ${timeZone}`}
-                value={validTs ? formatInZone(ms, timeZone) : ""}
+                label={t("timeInZone", { tz: timeZone })}
+                value={validTs ? formatInZone(ms, timeZone, lang) : ""}
               />
               {timeZone !== LOCAL_TZ && (
-                <ResultRow label="Giờ máy bạn" value={validTs ? formatInZone(ms, LOCAL_TZ) : ""} />
+                <ResultRow label={t("yourLocalTime")} value={validTs ? formatInZone(ms, LOCAL_TZ, lang) : ""} />
               )}
               <ResultRow label="UTC (GMT)" value={validTs ? new Date(ms).toUTCString() : ""} />
               <ResultRow label="ISO 8601" value={validTs ? new Date(ms).toISOString() : ""} mono />
-              <ResultRow label="Tương đối" value={validTs ? relativeTime(ms, now) : ""} />
-              <ResultRow label="Mili giây" value={validTs ? String(ms) : ""} mono />
+              <ResultRow label={t("relative")} value={validTs ? relativeTime(ms, now, lang) : ""} />
+              <ResultRow label={t("milliseconds")} value={validTs ? String(ms) : ""} mono />
             </div>
           </div>
 
@@ -290,7 +292,7 @@ export default function TimestampConverter() {
           <div className="bg-card border border-border rounded-xl p-5 shadow-sm space-y-4">
             <h3 className="font-semibold text-foreground flex items-center gap-2">
               <span className="material-symbols-outlined text-primary text-xl">calendar_month</span>
-              Ngày giờ sang Timestamp
+              {t("dateToTs")}
             </h3>
 
             <div className="flex gap-2">
@@ -298,7 +300,7 @@ export default function TimestampConverter() {
                 type="text"
                 value={dateInput}
                 onChange={(e) => setDateInput(e.target.value)}
-                placeholder="YYYY-MM-DD HH:mm:ss  hoặc  ISO 8601"
+                placeholder={t("datePlaceholder")}
                 className={`${inputCls} flex-1 min-w-0 font-mono`}
               />
               <button
@@ -311,13 +313,13 @@ export default function TimestampConverter() {
 
             <div className="flex items-center gap-3 flex-wrap">
               <label className="text-xs text-muted-foreground flex items-center gap-2">
-                Nhập theo
+                {t("inputAs")}
                 <select
                   value={inputZone}
                   onChange={(e) => setInputZone(e.target.value as InputZone)}
                   className={inputCls}
                 >
-                  <option value="local">Giờ máy ({LOCAL_TZ})</option>
+                  <option value="local">{t("localTimeOption", { tz: LOCAL_TZ })}</option>
                   <option value="utc">UTC (GMT)</option>
                 </select>
               </label>
@@ -328,13 +330,13 @@ export default function TimestampConverter() {
                   if (e.target.value) setDateInput(e.target.value.replace("T", " "));
                 }}
                 className={`${inputCls} font-mono`}
-                title="Chọn bằng lịch"
+                title={t("pickFromCalendar")}
               />
             </div>
 
             {dateInput.trim() && dateMs === null && (
               <p className="text-xs text-destructive">
-                Không đọc được ngày giờ. Dùng dạng YYYY-MM-DD HH:mm:ss hoặc ISO 8601 (vd 2024-06-13T10:00:00Z).
+                {t("dateParseError")}
               </p>
             )}
 
@@ -342,7 +344,7 @@ export default function TimestampConverter() {
               <div className="bg-primary/10 border border-primary/20 rounded-lg p-4 flex items-center justify-between gap-3">
                 <div>
                   <div className="text-xs font-semibold text-primary mb-1 uppercase tracking-wider">
-                    Unix Timestamp (giây)
+                    {t("unixSeconds")}
                   </div>
                   <div className="font-mono text-2xl font-bold text-foreground">
                     {dateMs !== null ? Math.floor(dateMs / 1000) : "---"}
@@ -350,9 +352,9 @@ export default function TimestampConverter() {
                 </div>
                 <CopyBtn text={dateMs !== null ? String(Math.floor(dateMs / 1000)) : ""} />
               </div>
-              <ResultRow label="Mili giây" value={dateMs !== null ? String(dateMs) : ""} mono />
+              <ResultRow label={t("milliseconds")} value={dateMs !== null ? String(dateMs) : ""} mono />
               <ResultRow label="ISO 8601 (UTC)" value={dateMs !== null ? new Date(dateMs).toISOString() : ""} mono />
-              <ResultRow label="Tương đối" value={dateMs !== null ? relativeTime(dateMs, now) : ""} />
+              <ResultRow label={t("relative")} value={dateMs !== null ? relativeTime(dateMs, now, lang) : ""} />
             </div>
           </div>
         </div>

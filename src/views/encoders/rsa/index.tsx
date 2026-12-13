@@ -1,14 +1,10 @@
 import { useState } from "react";
+import { useTranslation } from "../../../i18n/react";
 
 type Op = "encrypt" | "decrypt" | "sign" | "verify";
 type SignAlgo = "RSASSA-PKCS1-v1_5" | "RSA-PSS";
 
-const OPS: { id: Op; label: string }[] = [
-  { id: "encrypt", label: "Encrypt (public key)" },
-  { id: "decrypt", label: "Decrypt (private key)" },
-  { id: "sign", label: "Sign (private key)" },
-  { id: "verify", label: "Verify (public key)" },
-];
+const OPS: Op[] = ["encrypt", "decrypt", "sign", "verify"];
 
 const toB64 = (b: ArrayBuffer) => btoa(String.fromCharCode(...new Uint8Array(b)));
 const fromB64 = (s: string) => Uint8Array.from(atob(s.replace(/\s+/g, "")), (c) => c.charCodeAt(0));
@@ -23,6 +19,7 @@ const field =
   "w-full bg-background border border-border rounded-lg px-3 py-2 text-xs font-mono outline-none focus:border-primary/50";
 
 export default function RsaTool() {
+  const { t } = useTranslation("rsa");
   const [bits, setBits] = useState(2048);
   const [publicPem, setPublicPem] = useState("");
   const [privatePem, setPrivatePem] = useState("");
@@ -77,7 +74,7 @@ export default function RsaTool() {
       const signParams =
         signAlgo === "RSA-PSS" ? { name: "RSA-PSS", saltLength: 32 } : { name: "RSASSA-PKCS1-v1_5" };
       const imp = (pem: string, fmt: "spki" | "pkcs8", name: string, usage: KeyUsage[]) => {
-        if (!pem.trim()) throw new Error("Chưa có key — hãy tạo hoặc dán PEM vào ô key");
+        if (!pem.trim()) throw new Error(t("errors.noKey"));
         return crypto.subtle.importKey(fmt, fromPem(pem), { name, hash: "SHA-256" }, false, usage);
       };
 
@@ -99,7 +96,7 @@ export default function RsaTool() {
     } catch (e) {
       setError(
         e instanceof DOMException
-          ? "Thao tác thất bại: key không hợp lệ, dữ liệu sai hoặc quá dài (RSA-OAEP 2048 bit tối đa ~190 byte)"
+          ? t("errors.operationFailed")
           : e instanceof Error
             ? e.message
             : String(e)
@@ -116,7 +113,7 @@ export default function RsaTool() {
           disabled={!value}
           className="text-xs text-muted-foreground hover:text-primary disabled:opacity-40"
         >
-          {copied === id ? "Đã copy!" : "Copy"}
+          {copied === id ? t("copied") : t("copy")}
         </button>
       </div>
       <textarea
@@ -137,19 +134,18 @@ export default function RsaTool() {
         <div className="flex items-center gap-1.5 font-semibold mb-1">
           <span className="material-symbols-outlined text-sm">key</span>
           <span className="text-xs uppercase tracking-widest text-muted-foreground">
-            Encode & Crypto
+            {t("category")}
           </span>
         </div>
-        <h2 className="text-2xl font-bold text-primary">RSA Key Pair</h2>
+        <h2 className="text-2xl font-bold text-primary">{t("title")}</h2>
         <p className="text-sm text-muted-foreground mt-1">
-          Generate RSA key pair (PEM), encrypt/decrypt (OAEP SHA-256), sign và verify signature. Chạy hoàn toàn
-          trên trình duyệt.
+          {t("description")}
         </p>
       </header>
 
       <div className="bg-card border border-border rounded-xl shadow-sm p-4 flex items-center gap-3 flex-wrap">
         <label className="text-xs text-muted-foreground flex items-center gap-2">
-          Độ dài key
+          {t("keyLength")}
           <select
             className={`${field} w-28`}
             value={bits}
@@ -157,7 +153,7 @@ export default function RsaTool() {
           >
             {[2048, 3072, 4096].map((b) => (
               <option key={b} value={b}>
-                {b} bit
+                {t("bit", { count: b })}
               </option>
             ))}
           </select>
@@ -167,36 +163,36 @@ export default function RsaTool() {
           disabled={generating}
           className="px-3 py-1.5 text-xs font-medium rounded-lg bg-primary text-primary-foreground disabled:opacity-40"
         >
-          {generating ? "Đang tạo..." : "Generate key pair"}
+          {generating ? t("generating") : t("generate")}
         </button>
         <span className="text-xs text-muted-foreground">
-          Hoặc dán PEM của bạn vào (public: SPKI, private: PKCS#8).
+          {t("pasteHint")}
         </span>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        {keyBox("pub", "Public key", publicPem, setPublicPem)}
-        {keyBox("priv", "Private key", privatePem, setPrivatePem)}
+        {keyBox("pub", t("publicKey"), publicPem, setPublicPem)}
+        {keyBox("priv", t("privateKey"), privatePem, setPrivatePem)}
       </div>
 
       <div className="bg-card border border-border rounded-xl shadow-sm">
         <div className="flex items-center gap-1 px-4 border-b border-border bg-muted/30 rounded-t-xl flex-wrap">
           {OPS.map((o) => (
             <button
-              key={o.id}
+              key={o}
               onClick={() => {
-                setOp(o.id);
+                setOp(o);
                 setOutput("");
                 setStatus(null);
                 setError("");
               }}
               className={`py-3 px-2 text-sm font-semibold border-b-2 transition-colors ${
-                op === o.id
+                op === o
                   ? "border-primary text-primary"
                   : "border-transparent text-muted-foreground hover:text-foreground"
               }`}
             >
-              {o.label}
+              {t(`ops.${o}`)}
             </button>
           ))}
         </div>
@@ -220,14 +216,14 @@ export default function RsaTool() {
             className={`${field} min-h-[100px] resize-y`}
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder={op === "decrypt" ? "Ciphertext (Base64)..." : "Văn bản / thông điệp..."}
+            placeholder={op === "decrypt" ? t("ciphertextPlaceholder") : t("messagePlaceholder")}
           />
           {op === "verify" && (
             <textarea
               className={`${field} min-h-[70px] resize-y`}
               value={signature}
               onChange={(e) => setSignature(e.target.value)}
-              placeholder="Signature (Base64)..."
+              placeholder={t("signaturePlaceholder")}
             />
           )}
 
@@ -236,13 +232,13 @@ export default function RsaTool() {
               onClick={run}
               className="px-4 py-1.5 text-xs font-medium rounded-lg bg-primary text-primary-foreground"
             >
-              {OPS.find((o) => o.id === op)?.label.split(" (")[0]}
+              {t(`opButton.${op}`)}
             </button>
             {status && (
               <span
                 className={`text-sm font-semibold ${status === "ok" ? "text-emerald-500" : "text-destructive"}`}
               >
-                {status === "ok" ? "✓ Signature hợp lệ" : "✗ Signature KHÔNG hợp lệ"}
+                {status === "ok" ? t("signatureValid") : t("signatureInvalid")}
               </span>
             )}
           </div>
@@ -252,13 +248,13 @@ export default function RsaTool() {
           {op !== "verify" && (
             <div className="border border-border rounded-lg">
               <div className="px-3 py-1.5 border-b border-border bg-muted/30 flex items-center justify-between rounded-t-lg">
-                <span className="text-xs font-semibold">Kết quả</span>
+                <span className="text-xs font-semibold">{t("result")}</span>
                 <button
                   onClick={() => copy("out", output)}
                   disabled={!output}
                   className="text-xs text-muted-foreground hover:text-primary disabled:opacity-40"
                 >
-                  {copied === "out" ? "Đã copy!" : "Copy"}
+                  {copied === "out" ? t("copied") : t("copy")}
                 </button>
               </div>
               <pre className="p-3 font-mono text-xs whitespace-pre-wrap break-all min-h-[60px]">

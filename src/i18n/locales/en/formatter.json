@@ -1,0 +1,31 @@
+{
+  "subtitle": "Format and beautify code: paste it directly or upload a file.",
+  "tabPaste": "Paste code",
+  "tabUpload": "Upload file",
+  "choose": "-- Select --",
+  "clear": "Clear",
+  "placeholder": "Paste {{lang}} here...",
+  "formatting": "Formatting...",
+  "format": "Format",
+  "formatted": "✓ Formatted",
+  "syntaxError": "✗ Syntax error",
+  "copied": "Copied!",
+  "copy": "Copy",
+  "line": "Line {{line}}",
+  "lineCol": "Line {{line}}, Col {{col}}",
+  "rawDetail": "Original error details",
+  "outputEmpty": "Output will appear here",
+  "dropHint": "Drag and drop a file here or click to choose",
+  "supported": "Supported: .js, .ts, .tsx, .json, .html, .css, .scss, .md",
+  "errors": {
+    "unknown": "Unknown error",
+    "generic": "Unable to format — check your syntax",
+    "unexpectedToken": "Invalid token",
+    "unexpectedEnd": "Missing closing character (}, ], \" ...)",
+    "unexpectedIdentifier": "Invalid identifier/keyword",
+    "notDefined": "Variable is not defined",
+    "missing": "Missing required character",
+    "unsupportedLang": "Language not supported",
+    "unknownEngine": "Unknown engine"
+  }
+}

@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { motion } from "framer-motion";
+import { useTranslation } from "../../i18n/react";
 
 export type ImageStatus = "pending" | "processing" | "done" | "error";
 
@@ -25,11 +26,11 @@ const checker = {
   backgroundSize: "16px 16px",
 };
 
-const BADGE: Record<ImageStatus, { icon: string; text: string; cls: string }> = {
-  pending: { icon: "schedule", text: "Chờ xử lý", cls: "bg-background/90 text-muted-foreground" },
-  processing: { icon: "autorenew", text: "Đang xử lý", cls: "bg-primary text-primary-foreground" },
-  done: { icon: "check_circle", text: "Hoàn tất", cls: "bg-emerald-500 text-white" },
-  error: { icon: "error", text: "Lỗi", cls: "bg-destructive text-destructive-foreground" },
+const BADGE: Record<ImageStatus, { icon: string; cls: string }> = {
+  pending: { icon: "schedule", cls: "bg-background/90 text-muted-foreground" },
+  processing: { icon: "autorenew", cls: "bg-primary text-primary-foreground" },
+  done: { icon: "check_circle", cls: "bg-emerald-500 text-white" },
+  error: { icon: "error", cls: "bg-destructive text-destructive-foreground" },
 };
 
 export function ImageCard({
@@ -46,6 +47,7 @@ export function ImageCard({
   removeDisabled,
   onPreview,
 }: Props) {
+  const { t } = useTranslation("media");
   const [showOriginal, setShowOriginal] = useState(false);
   const showResult = status === "done" && resultUrl && !showOriginal;
   const badge = BADGE[status];
@@ -81,7 +83,7 @@ export function ImageCard({
           <span className={`material-symbols-outlined !text-[14px] ${status === "processing" ? "animate-spin" : ""}`}>
             {badge.icon}
           </span>
-          {badge.text}
+          {t(`status.${status}`)}
         </span>
 
         {/* Nút xóa */}
@@ -91,7 +93,7 @@ export function ImageCard({
             onRemove();
           }}
           disabled={removeDisabled}
-          aria-label="Xóa ảnh"
+          aria-label={t("removeImage")}
           className="absolute top-2 right-2 w-7 h-7 rounded-full bg-background/90 text-muted-foreground hover:text-destructive shadow flex items-center justify-center opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 transition-opacity disabled:hidden"
         >
           <span className="material-symbols-outlined !text-[18px]">close</span>
@@ -118,7 +120,7 @@ export function ImageCard({
             className="absolute bottom-2 left-2 px-2 py-1 rounded-full bg-background/90 text-[11px] font-semibold text-foreground shadow flex items-center gap-1 select-none touch-none"
           >
             <span className="material-symbols-outlined !text-[14px]">compare</span>
-            {showOriginal ? "Ảnh gốc" : "Giữ để xem ảnh gốc"}
+            {showOriginal ? t("originalImage") : t("holdToCompare")}
           </button>
         )}
       </div>

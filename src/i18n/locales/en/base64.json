@@ -1,0 +1,14 @@
+{
+  "category": "Encode & Crypto",
+  "title": "Base64 Encoder",
+  "input": "Input ({{type}})",
+  "output": "Result ({{type}})",
+  "text": "Text",
+  "clear": "Clear",
+  "sampleEncode": "Hello DevTools!",
+  "placeholderEncode": "Paste the text to encode here...",
+  "placeholderDecode": "Paste the text to decode here...",
+  "copied": "Copied",
+  "copy": "Copy",
+  "invalid": "Invalid input data!"
+}

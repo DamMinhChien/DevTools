@@ -1,0 +1,12 @@
+{
+  "category": "Encode & Crypto",
+  "title": "URL Encoder / Decoder",
+  "inputPlain": "Đầu vào (Text thường)",
+  "inputEncoded": "Đầu vào (URL Encoded)",
+  "sample": "https://example.com/tìm kiếm?q=xin chào&lang=vi",
+  "placeholderEncode": "Nhập text cần mã hóa thành URL an toàn...",
+  "placeholderDecode": "Nhập URL (hoặc text đã encode) cần decode...",
+  "result": "Kết quả",
+  "resultPlaceholder": "Kết quả sẽ hiển thị ở đây...",
+  "invalid": "Dữ liệu đầu vào không hợp lệ!"
+}

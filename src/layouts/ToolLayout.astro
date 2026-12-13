@@ -1,6 +1,8 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
-import { allTools, toolCategories } from "../config/tools";
+import { getToolCategories } from "../config/tools";
+import { getT } from "../i18n/server";
+import { localeFromPath, localePath, localeTags } from "../i18n/config";
 
 interface Props {
   /** id công cụ trong src/config/tools.ts, cũng là đường dẫn trang */
@@ -8,12 +10,15 @@ interface Props {
 }
 
 const { id } = Astro.props;
-const tool = allTools.find((t) => t.id === id);
+const locale = localeFromPath(Astro.url.pathname);
+const t = getT(locale, "common");
+const toolCategories = getToolCategories(getT(locale, "tools"));
+const tool = toolCategories.flatMap((c) => c.tools).find((x) => x.id === id);
 if (!tool) throw new Error(`Không tìm thấy công cụ "${id}" trong src/config/tools.ts`);
 
-const category = toolCategories.find((c) => c.tools.some((t) => t.id === id))!;
-const related = category.tools.filter((t) => t.id !== id && !t.disabled).slice(0, 6);
-const url = new URL(`/${id}`, Astro.site).href;
+const category = toolCategories.find((c) => c.tools.some((x) => x.id === id))!;
+const related = category.tools.filter((x) => x.id !== id && !x.disabled).slice(0, 6);
+const url = new URL(localePath(locale, `/${id}`), Astro.site).href;
 
 const jsonLd = [
   {
@@ -24,15 +29,15 @@ const jsonLd = [
     url,
     applicationCategory: "DeveloperApplication",
     operatingSystem: "Any",
-    inLanguage: "vi",
-    offers: { "@type": "Offer", price: "0", priceCurrency: "VND" },
-    author: { "@type": "Person", name: "Đàm Minh Chiến" },
+    inLanguage: localeTags[locale].bcp47,
+    offers: { "@type": "Offer", price: "0", priceCurrency: t("toolPage.price") },
+    author: { "@type": "Person", name: t("site.author") },
   },
   {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Trang chủ", item: new URL("/", Astro.site).href },
+      { "@type": "ListItem", position: 1, name: t("nav.home"), item: new URL(localePath(locale, "/"), Astro.site).href },
       { "@type": "ListItem", position: 2, name: category.name },
       { "@type": "ListItem", position: 3, name: tool.name, item: url },
     ],
@@ -48,14 +53,14 @@ const jsonLd = [
   <section class="sr-only">
     <h1>{tool.name}</h1>
     <p>{tool.description}</p>
-    <p>Miễn phí, không cần đăng nhập. Mọi thao tác xử lý ngay trên trình duyệt, dữ liệu không được gửi lên máy chủ.</p>
+    <p>{t("toolPage.freeNote")}</p>
     {
       related.length > 0 && (
-        <nav aria-label="Công cụ liên quan">
+        <nav aria-label={t("toolPage.related")}>
           <ul>
-            {related.map((t) => (
+            {related.map((r) => (
               <li>
-                <a href={`/${t.id}`}>{t.name}</a>
+                <a href={localePath(locale, `/${r.id}`)}>{r.name}</a>
               </li>
             ))}
           </ul>

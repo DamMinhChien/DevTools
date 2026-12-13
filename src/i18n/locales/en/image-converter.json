@@ -1,0 +1,31 @@
+{
+  "privacy": "Runs 100% in your browser. Images are never uploaded.",
+  "convertTo": "Convert to",
+  "quality": "Quality",
+  "bgColor": "Background color (for transparent images)",
+  "icoNote": "ICO is automatically scaled down to 256×256 max.",
+  "converting": "Converting...",
+  "convertN": "Convert {{count}} images to {{format}}",
+  "zipping": "Zipping...",
+  "downloadAllCount": "Download all (.zip, {{count}} images)",
+  "downloadAllShort": "Download all (.zip, {{count}})",
+  "clearAll": "Clear all",
+  "convertingTo": "Converting to {{format}}...",
+  "convertingProgress": "Converting to {{format}}... ({{index}}/{{total}})",
+  "convertToFormat": "Convert to {{format}}",
+  "get": "Get",
+  "downloadExt": "Download {{ext}}",
+  "close": "Close",
+  "formats": {
+    "png": "Lossless, transparent background",
+    "jpeg": "Optimal file size",
+    "webp": "Modern, high compression",
+    "bmp": "Uncompressed",
+    "ico": "Favicon"
+  },
+  "errors": {
+    "load": "Could not read the image (unsupported format?)",
+    "export": "Your browser cannot export {{mime}}",
+    "unknown": "Unknown error"
+  }
+}

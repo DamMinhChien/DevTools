@@ -1,5 +1,6 @@
 import { useRef, useEffect } from "react";
 import { SampleButton } from "./SampleButton";
+import { useTranslation } from "../i18n/react";
 
 interface TextareaWithStatsProps {
   value: string;
@@ -38,6 +39,7 @@ export function TextareaWithStats({
   autoResize = false,
   minRows = 6,
 }: TextareaWithStatsProps) {
+  const { t } = useTranslation("shared");
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   // Auto-resize logic
@@ -76,12 +78,12 @@ export function TextareaWithStats({
             <button
               onClick={onClear}
               className="px-2 py-1 text-xs font-medium text-muted-foreground hover:text-destructive transition-colors flex items-center gap-1"
-              title="Xóa nội dung"
+              title={t("clearContent")}
             >
               <span className="material-symbols-outlined text-[16px]">
                 delete_sweep
               </span>
-              Xóa
+              {t("clear")}
             </button>
           )}
           {onCopy && readOnly && (
@@ -93,7 +95,7 @@ export function TextareaWithStats({
               <span className="material-symbols-outlined text-[16px]">
                 {isCopied ? "check" : "content_copy"}
               </span>
-              {isCopied ? "Đã copy!" : "Copy"}
+              {isCopied ? t("copied") : t("copy")}
             </button>
           )}
         </div>
@@ -124,7 +126,7 @@ export function TextareaWithStats({
       {/* Footer Stats */}
       <div className="px-4 py-2 border-t border-border bg-muted/10 flex justify-between items-center shrink-0 rounded-b-xl">
         <div className="flex gap-4 text-xs text-muted-foreground">
-          <span>{value.length} ký tự</span>
+          <span>{t("chars", { count: value.length })}</span>
           <span>{byteSize} bytes</span>
         </div>
         {readOnly && value && !error && (

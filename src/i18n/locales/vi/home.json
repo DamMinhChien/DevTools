@@ -1,0 +1,10 @@
+{
+  "badge": "{{count}} công cụ · chạy ngay trên trình duyệt",
+  "title1": "Công cụ cho dev,",
+  "title2": "gọn và nhanh",
+  "desc": "Format code, mã hóa, xóa nền ảnh, test API và nhiều hơn nữa. Không cần đăng nhập, dữ liệu không gửi đi đâu.",
+  "searchButton": "Tìm công cụ (JSON, hash, base64, xóa nền...)",
+  "comingSoon": "Sắp có",
+  "footerBefore": "do Đàm Minh Chiến xây dựng. Có góp ý hay lỗi, cứ báo mình nhé.",
+  "feedbackButton": "Góp ý / Báo lỗi"
+}

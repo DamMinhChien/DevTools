@@ -2,8 +2,10 @@ import { useState, useEffect } from "react";
 import { usePersistentState } from "../../../hooks/usePersistentState";
 import CodeEditor from "../../../components/CodeEditor";
 import { SimpleTooltip } from "../../../components/ui/tooltip";
+import { useTranslation } from "../../../i18n/react";
 
 export default function JsonQueryConverter() {
+  const { t } = useTranslation("json-query");
   const [jsonValue, setJsonValue] = usePersistentState("jsonquery.json", "{\n  \"page\": \"1\",\n  \"limit\": \"10\",\n  \"tags\": [\n    \"news\",\n    \"sports\"\n  ]\n}");
   const [queryValue, setQueryValue] = usePersistentState("jsonquery.query", "page=1&limit=10&tags=news&tags=sports");
   const [lastEdited, setLastEdited] = useState<"json" | "query">("json");
@@ -96,7 +98,7 @@ export default function JsonQueryConverter() {
           </div>
           <h2 className="text-3xl font-bold text-primary">JSON ↔ Query String</h2>
           <p className="text-muted-foreground mt-1">
-            Chuyển đổi 2 chiều tự động. Mảng sẽ tự động biến thành các query trùng key (vd: tags=1&tags=2).
+            {t("description")}
           </p>
         </div>
       </header>
@@ -187,7 +189,7 @@ export default function JsonQueryConverter() {
             <textarea
               value={queryValue}
               onChange={(e) => handleQueryChange(e.target.value)}
-              placeholder="Nhập Query String (vd: a=1&b=2)..."
+              placeholder={t("queryPlaceholder")}
               className="w-full h-full bg-transparent resize-none outline-none font-mono text-sm text-foreground placeholder:text-muted-foreground/50 leading-relaxed"
               spellCheck={false}
             />

@@ -4,6 +4,7 @@ import CryptoJS from "crypto-js";
 import bcrypt from "bcryptjs";
 import { argon2id } from "hash-wasm";
 import "@aejkatappaja/phantom-ui";
+import { useTranslation } from "../../../i18n/react";
 
 const SHA_VARIANTS: Record<string, (s: string) => string> = {
   "SHA-1": (s) => CryptoJS.SHA1(s).toString(),
@@ -22,6 +23,7 @@ const inputCls =
   "bg-background border border-border rounded-lg px-3 py-1.5 text-sm font-mono outline-none focus:border-primary/50";
 
 export default function HashGenerator() {
+  const { t } = useTranslation("hash-generator");
   const [input, setInput] = useState("");
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
@@ -112,7 +114,7 @@ export default function HashGenerator() {
           </span>
         )}
         <p className="font-mono text-sm text-foreground break-all">
-          {value || <span className="text-muted-foreground/70 italic font-sans">Nhập văn bản để xem kết quả</span>}
+          {value || <span className="text-muted-foreground/70 italic font-sans">{t("emptyResult")}</span>}
         </p>
       </div>
       <span
@@ -145,13 +147,13 @@ export default function HashGenerator() {
             <div className="flex items-center gap-1.5 text-secondary-foreground font-semibold mb-1">
               <span className="material-symbols-outlined text-sm">tag</span>
               <span className="text-xs uppercase tracking-widest text-muted-foreground">
-                Encode & Crypto
+                {t("category")}
               </span>
             </div>
-            <h2 className="text-2xl font-bold text-primary">Hash Generator</h2>
+            <h2 className="text-2xl font-bold text-primary">{t("title")}</h2>
           </div>
           <p className="text-sm text-muted-foreground hidden md:block max-w-md text-right">
-            Tạo hash từ văn bản: MD5, SHA, HMAC, bcrypt và Argon2.
+            {t("description")}
           </p>
         </header>
 
@@ -161,7 +163,7 @@ export default function HashGenerator() {
             <div className="px-4 py-3 border-b border-border flex items-center justify-between bg-muted/30 shrink-0">
               <div className="flex items-center gap-2 text-foreground">
                 <span className="material-symbols-outlined text-muted-foreground text-sm">keyboard</span>
-                <span className="font-semibold text-sm">Văn bản đầu vào</span>
+                <span className="font-semibold text-sm">{t("inputTitle")}</span>
               </div>
               <div className="flex items-center gap-1">
               <SampleButton show={!input} onClick={() => setInput("Hello, DevTools!")} />
@@ -170,20 +172,20 @@ export default function HashGenerator() {
                 className="px-2 py-1 text-xs font-medium text-muted-foreground hover:text-destructive transition-colors flex items-center gap-1"
               >
                 <span className="material-symbols-outlined text-[16px]">delete_sweep</span>
-                Xóa
+                {t("clear")}
               </button>
               </div>
             </div>
             <textarea
               className="w-full p-4 font-mono text-base bg-transparent border-none focus:ring-0 resize-none text-foreground outline-none min-h-[120px]"
-              placeholder="Gõ văn bản cần hash vào đây..."
+              placeholder={t("placeholder")}
               value={input}
               onChange={(e) => setInput(e.target.value)}
               autoFocus
               rows={4}
             />
             <div className="px-4 py-2 border-t border-border bg-muted/10 flex items-center shrink-0">
-              <span className="text-xs text-muted-foreground">{input.length} ký tự</span>
+              <span className="text-xs text-muted-foreground">{t("chars", { count: input.length })}</span>
             </div>
           </div>
 
@@ -240,7 +242,7 @@ export default function HashGenerator() {
               <input
                 value={hmacKey}
                 onChange={(e) => setHmacKey(e.target.value)}
-                placeholder="Secret key..."
+                placeholder={t("secretKey")}
                 className={`${inputCls} w-full`}
               />
             </div>
@@ -278,7 +280,7 @@ export default function HashGenerator() {
                   disabled={!input || pwBusy !== null}
                   className="ml-auto px-3 py-1.5 text-xs font-medium rounded-lg bg-primary text-primary-foreground disabled:opacity-40"
                 >
-                  {pwBusy === "bcrypt" ? "Đang tính..." : "Tạo hash"}
+                  {pwBusy === "bcrypt" ? t("calculating") : t("generate")}
                 </button>
               </div>
               <CopyRow id="bcrypt" value={pwResults.bcrypt ?? ""} />
@@ -329,7 +331,7 @@ export default function HashGenerator() {
                   disabled={!input || pwBusy !== null}
                   className="ml-auto px-3 py-1.5 text-xs font-medium rounded-lg bg-primary text-primary-foreground disabled:opacity-40"
                 >
-                  {pwBusy === "argon2" ? "Đang tính..." : "Tạo hash"}
+                  {pwBusy === "argon2" ? t("calculating") : t("generate")}
                 </button>
               </div>
               <CopyRow id="argon2" value={pwResults.argon2 ?? ""} />
@@ -338,8 +340,7 @@ export default function HashGenerator() {
 
           {pwError && <p className="text-xs text-destructive">{pwError}</p>}
           <p className="text-xs text-muted-foreground">
-            bcrypt và Argon2 tự sinh salt ngẫu nhiên nên mỗi lần bấm sẽ ra kết quả khác nhau. Cost/memory
-            càng cao thì càng chậm.
+            {t("note")}
           </p>
         </div>
       </div>

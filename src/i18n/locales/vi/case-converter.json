@@ -1,0 +1,9 @@
+{
+  "category": "Format & Convert",
+  "subtitle": "Gõ văn bản để tự động chuyển đổi sang các định dạng code",
+  "inputLabel": "Văn bản đầu vào",
+  "clear": "Xóa",
+  "placeholder": "Dán hoặc gõ văn bản của bạn vào đây...",
+  "chars": "{{count}} ký tự",
+  "words": "{{count}} từ"
+}

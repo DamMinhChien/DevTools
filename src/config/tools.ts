@@ -1,11 +1,24 @@
-export interface Tool {
+import type { T } from "../i18n/server";
+
+/** Dữ liệu tool không phụ thuộc ngôn ngữ. Tên/mô tả nằm ở src/i18n/locales/<lng>/tools.json */
+export interface ToolDef {
   id: string;
-  name: string;
-  description: string;
   icon: string;
   color: string;
   disabled: boolean;
+  /** Từ khóa tìm kiếm, gộp cả tiếng Việt lẫn tiếng Anh nên dùng chung cho mọi ngôn ngữ */
   keywords?: string[];
+}
+
+export interface CategoryDef {
+  id: string;
+  icon: string;
+  tools: ToolDef[];
+}
+
+export interface Tool extends ToolDef {
+  name: string;
+  description: string;
 }
 
 export interface Category {
@@ -15,16 +28,13 @@ export interface Category {
   tools: Tool[];
 }
 
-export const toolCategories: Category[] = [
+export const toolDefs: CategoryDef[] = [
   {
     id: "format-convert",
-    name: "Format & Convert",
     icon: "sync_alt",
     tools: [
       {
         id: "code-formatter",
-        name: "Code Formatter",
-        description: "Format và làm đẹp code JSON, JS, TS, HTML, CSS, Markdown. Hỗ trợ dán code hoặc tải file.",
         icon: "format_align_left",
         color: "bg-violet-500",
         disabled: false,
@@ -32,8 +42,6 @@ export const toolCategories: Category[] = [
       },
       {
         id: "json-query-converter",
-        name: "JSON ↔ Query String",
-        description: "Convert 2 chiều giữa JSON và URL Query String.",
         icon: "transform",
         color: "bg-teal-500",
         disabled: false,
@@ -41,8 +49,6 @@ export const toolCategories: Category[] = [
       },
       {
         id: "timestamp-converter",
-        name: "Unix Timestamp",
-        description: "Convert qua lại giữa Unix Timestamp và ngày giờ.",
         icon: "schedule",
         color: "bg-rose-500",
         disabled: false,
@@ -50,8 +56,6 @@ export const toolCategories: Category[] = [
       },
       {
         id: "case-converter",
-        name: "Case Converter",
-        description: "Convert text sang camelCase, snake_case, kebab-case, v.v.",
         icon: "text_fields",
         color: "bg-blue-500",
         disabled: false,
@@ -61,13 +65,10 @@ export const toolCategories: Category[] = [
   },
   {
     id: "encoders",
-    name: "Encode & Crypto",
     icon: "lock",
     tools: [
       {
         id: "base64",
-        name: "Base64 Encoder",
-        description: "Encode và decode chuỗi Base64 dễ dàng.",
         icon: "data_object",
         color: "bg-emerald-500",
         disabled: false,
@@ -75,8 +76,6 @@ export const toolCategories: Category[] = [
       },
       {
         id: "url-encoder",
-        name: "URL Encoder",
-        description: "Encode và decode chuỗi URL (encodeURIComponent).",
         icon: "link",
         color: "bg-sky-500",
         disabled: false,
@@ -84,8 +83,6 @@ export const toolCategories: Category[] = [
       },
       {
         id: "jwt",
-        name: "JWT Decoder",
-        description: "Decode JWT để xem header và payload.",
         icon: "lock_open",
         color: "bg-purple-500",
         disabled: false,
@@ -93,8 +90,6 @@ export const toolCategories: Category[] = [
       },
       {
         id: "hash-generator",
-        name: "Hash Generator",
-        description: "Tạo hash MD5, SHA, HMAC, bcrypt, Argon2 tức thì.",
         icon: "tag",
         color: "bg-pink-500",
         disabled: false,
@@ -102,8 +97,6 @@ export const toolCategories: Category[] = [
       },
       {
         id: "aes",
-        name: "AES Encrypt/Decrypt",
-        description: "Encrypt và decrypt AES (GCM, CBC, CTR) với key 128/192/256 bit.",
         icon: "lock",
         color: "bg-amber-500",
         disabled: false,
@@ -111,8 +104,6 @@ export const toolCategories: Category[] = [
       },
       {
         id: "rsa",
-        name: "RSA Key Pair",
-        description: "Generate RSA key pair, encrypt/decrypt, sign và verify signature.",
         icon: "key",
         color: "bg-teal-500",
         disabled: false,
@@ -122,13 +113,10 @@ export const toolCategories: Category[] = [
   },
   {
     id: "text",
-    name: "Text & Dev Utils",
     icon: "subject",
     tools: [
       {
         id: "diff-checker",
-        name: "Diff Checker",
-        description: "So sánh 2 đoạn text và tìm điểm khác biệt (diff).",
         icon: "difference",
         color: "bg-indigo-500",
         disabled: false,
@@ -136,8 +124,6 @@ export const toolCategories: Category[] = [
       },
       {
         id: "regex-tester",
-        name: "Regex Tester",
-        description: "Test và debug Regular Expressions (regex) trực tiếp.",
         icon: "regular_expression",
         color: "bg-purple-500",
         disabled: false,
@@ -145,8 +131,6 @@ export const toolCategories: Category[] = [
       },
       {
         id: "uuid-generator",
-        name: "UUID Generator",
-        description: "Generate UUID v4 và v7 ngẫu nhiên với nhiều format.",
         icon: "fingerprint",
         color: "bg-teal-500",
         disabled: false,
@@ -155,13 +139,10 @@ export const toolCategories: Category[] = [
   },
   {
     id: "media",
-    name: "Media",
     icon: "image",
     tools: [
       {
         id: "image-converter",
-        name: "Image Converter",
-        description: "Chuyển đổi ảnh JPG, PNG, WebP, BMP, ICO ngay trên trình duyệt, hỗ trợ nhiều file.",
         icon: "image",
         color: "bg-fuchsia-500",
         disabled: false,
@@ -169,8 +150,6 @@ export const toolCategories: Category[] = [
       },
       {
         id: "image-to-svg",
-        name: "Image to SVG",
-        description: "Chuyển ảnh JPG, PNG, WebP sang SVG vector thật sự bằng VTracer, chạy ngay trên trình duyệt.",
         icon: "polyline",
         color: "bg-amber-500",
         disabled: false,
@@ -178,8 +157,6 @@ export const toolCategories: Category[] = [
       },
       {
         id: "remove-background",
-        name: "Remove Background",
-        description: "Xóa nền ảnh bằng AI chạy ngay trên trình duyệt, không upload ảnh.",
         icon: "auto_fix_high",
         color: "bg-rose-500",
         disabled: false,
@@ -189,13 +166,10 @@ export const toolCategories: Category[] = [
   },
   {
     id: "network",
-    name: "Network & API",
     icon: "cloud",
     tools: [
       {
         id: "api-tester",
-        name: "Postboy",
-        description: "Gửi HTTP request và test API ngay trên trình duyệt.",
         icon: "send",
         color: "bg-cyan-500",
         disabled: false,
@@ -203,8 +177,6 @@ export const toolCategories: Category[] = [
       },
       {
         id: "request-builder",
-        name: "Request Builder",
-        description: "Build payload (JSON/Form) và generate HMAC signature.",
         icon: "api",
         color: "bg-orange-500",
         disabled: false,
@@ -214,4 +186,18 @@ export const toolCategories: Category[] = [
   }
 ];
 
-export const allTools = toolCategories.flatMap(c => c.tools);
+/** Danh sách nhóm + tool đã dịch. `t` lấy từ getT(locale, "tools") hoặc useTranslation("tools") */
+export function getToolCategories(t: T): Category[] {
+  return toolDefs.map((c) => ({
+    id: c.id,
+    icon: c.icon,
+    name: t(`categories.${c.id}`),
+    tools: c.tools.map((tool) => ({
+      ...tool,
+      name: t(`tools.${tool.id}.name`),
+      description: t(`tools.${tool.id}.description`),
+    })),
+  }));
+}
+
+export const allToolDefs = toolDefs.flatMap((c) => c.tools);

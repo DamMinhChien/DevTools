@@ -1,0 +1,35 @@
+{
+  "close": "Close",
+  "download": "Download",
+  "original": "Original",
+  "result": "Result",
+  "demoRemoved": "Background removed",
+  "compareTitle": "Before / after comparison",
+  "compareAria": "Compare before and after",
+  "compareHint": "Drag the handle left/right to compare",
+  "clickToCompare": "Click to compare",
+  "removeImage": "Remove image",
+  "originalImage": "Original image",
+  "holdToCompare": "Hold to view original",
+  "status": {
+    "pending": "Pending",
+    "processing": "Processing",
+    "done": "Done",
+    "error": "Error"
+  },
+  "picker": {
+    "tooLarge": "{{file}}: exceeds {{mb}}MB",
+    "invalidType": "{{file}}: unsupported format",
+    "invalid": "invalid",
+    "limit": "You can add up to {{max}} images; {{skipped}} skipped.",
+    "limits": "max {{mb}}MB/image · max {{max}} images",
+    "moreErrors": "…and {{count}} more errors",
+    "rejected": "This file is not supported",
+    "dropActive": "Drop images here",
+    "dropHere": "Drag & drop images here",
+    "or": "or",
+    "clickToSelect": "click to choose files",
+    "dropToAdd": "Drop to add",
+    "addImage": "Add images"
+  }
+}

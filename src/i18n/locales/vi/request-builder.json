@@ -1,0 +1,15 @@
+{
+  "hmacError": "Lỗi khi sinh HMAC",
+  "dataTitle": "Dữ liệu (Params / Body)",
+  "formMode": "Bảng (Form)",
+  "add": "Thêm",
+  "rawPlaceholder": "Paste JSON vào đây...",
+  "hmacConfig": "Cấu hình HMAC Signature",
+  "secretPlaceholder": "Nhập Secret Key...",
+  "algorithm": "Thuật toán",
+  "algoNote": "* Note: Thuật toán đang áp dụng: Sắp xếp key theo bảng chữ cái, bỏ qua value rỗng, nối chuỗi bằng \"&\" và băm với Secret Key.",
+  "payloadResult": "Kết quả Payload",
+  "copyPayload": "Copy payload",
+  "copySignature": "Copy signature",
+  "enterSecret": "Vui lòng nhập Secret Key để sinh chữ ký..."
+}

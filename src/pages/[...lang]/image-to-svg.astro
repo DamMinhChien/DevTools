@@ -1,7 +1,10 @@
 ---
-import ToolLayout from "../layouts/ToolLayout.astro";
-import ToolSkeleton from "../components/ToolSkeleton.astro";
-import Tool from "../views/media/image-to-svg";
+import ToolLayout from "../../layouts/ToolLayout.astro";
+import ToolSkeleton from "../../components/ToolSkeleton.astro";
+import Tool from "../../views/media/image-to-svg";
+import { localeStaticPaths } from "../../i18n/config";
+
+export const getStaticPaths = localeStaticPaths;
 ---
 
 <ToolLayout id="image-to-svg">

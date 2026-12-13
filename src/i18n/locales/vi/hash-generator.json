@@ -1,0 +1,14 @@
+{
+  "category": "Encode & Crypto",
+  "title": "Hash Generator",
+  "description": "Tạo hash từ văn bản: MD5, SHA, HMAC, bcrypt và Argon2.",
+  "emptyResult": "Nhập văn bản để xem kết quả",
+  "inputTitle": "Văn bản đầu vào",
+  "clear": "Xóa",
+  "placeholder": "Gõ văn bản cần hash vào đây...",
+  "chars": "{{count}} ký tự",
+  "secretKey": "Secret key...",
+  "calculating": "Đang tính...",
+  "generate": "Tạo hash",
+  "note": "bcrypt và Argon2 tự sinh salt ngẫu nhiên nên mỗi lần bấm sẽ ra kết quả khác nhau. Cost/memory càng cao thì càng chậm."
+}

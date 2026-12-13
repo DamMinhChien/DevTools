@@ -1,0 +1,4 @@
+{
+  "description": "Chuyển đổi 2 chiều tự động. Mảng sẽ tự động biến thành các query trùng key (vd: tags=1&tags=2).",
+  "queryPlaceholder": "Nhập Query String (vd: a=1&b=2)..."
+}

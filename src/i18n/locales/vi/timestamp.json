@@ -1,0 +1,30 @@
+{
+  "copy": "Copy",
+  "unit": {
+    "s": "giây (s)",
+    "ms": "mili giây (ms)",
+    "us": "micro giây (µs)",
+    "ns": "nano giây (ns)"
+  },
+  "currentTimestamp": "Unix timestamp hiện tại",
+  "tsToDate": "Timestamp sang Ngày giờ",
+  "tsPlaceholder": "Nhập timestamp (vd: 1718290000)",
+  "unitLabel": "Đơn vị",
+  "autoDetect": "Tự nhận diện",
+  "displayTimeZone": "Múi giờ hiển thị",
+  "yourMachineSuffix": "{{tz}} (máy bạn)",
+  "interpretedAs": "Đang hiểu là {{unit}}{{auto}}",
+  "autoSuffix": " (tự nhận diện)",
+  "invalidTimestamp": "Timestamp không hợp lệ hoặc ngoài phạm vi",
+  "timeInZone": "Giờ theo múi giờ {{tz}}",
+  "yourLocalTime": "Giờ máy bạn",
+  "relative": "Tương đối",
+  "milliseconds": "Mili giây",
+  "dateToTs": "Ngày giờ sang Timestamp",
+  "datePlaceholder": "YYYY-MM-DD HH:mm:ss  hoặc  ISO 8601",
+  "inputAs": "Nhập theo",
+  "localTimeOption": "Giờ máy ({{tz}})",
+  "pickFromCalendar": "Chọn bằng lịch",
+  "dateParseError": "Không đọc được ngày giờ. Dùng dạng YYYY-MM-DD HH:mm:ss hoặc ISO 8601 (vd 2024-06-13T10:00:00Z).",
+  "unixSeconds": "Unix Timestamp (giây)"
+}

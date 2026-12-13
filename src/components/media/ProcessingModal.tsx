@@ -1,6 +1,7 @@
 import { useEffect, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
+import { useTranslation } from "../../i18n/react";
 
 interface Props {
   open: boolean;
@@ -16,6 +17,7 @@ interface Props {
 
 /** Modal bo góc lớn kiểu Canva: tiêu đề, ảnh ở giữa, thanh trạng thái gradient ở dưới */
 export function ProcessingModal({ open, title, onClose, children, footer, widthClass = "max-w-3xl", zClass = "z-[100]" }: Props) {
+  const { t } = useTranslation("media");
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -47,7 +49,7 @@ export function ProcessingModal({ open, title, onClose, children, footer, widthC
               <h3 className="font-semibold">{title}</h3>
               <button
                 onClick={onClose}
-                aria-label="Đóng"
+                aria-label={t("close")}
                 className="absolute right-4 top-4 w-8 h-8 rounded-full flex items-center justify-center text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
               >
                 <span className="material-symbols-outlined text-[20px]">close</span>

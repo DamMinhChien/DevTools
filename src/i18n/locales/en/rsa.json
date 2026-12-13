@@ -1,0 +1,37 @@
+{
+  "category": "Encode & Crypto",
+  "title": "RSA Key Pair",
+  "description": "Generate an RSA key pair (PEM), encrypt/decrypt (OAEP SHA-256), sign and verify signatures. Runs entirely in your browser.",
+  "keyLength": "Key length",
+  "bit": "{{count}} bit",
+  "generating": "Generating...",
+  "generate": "Generate key pair",
+  "pasteHint": "Or paste your own PEM (public: SPKI, private: PKCS#8).",
+  "publicKey": "Public key",
+  "privateKey": "Private key",
+  "copied": "Copied!",
+  "copy": "Copy",
+  "ops": {
+    "encrypt": "Encrypt (public key)",
+    "decrypt": "Decrypt (private key)",
+    "sign": "Sign (private key)",
+    "verify": "Verify (public key)"
+  },
+  "opButton": {
+    "encrypt": "Encrypt",
+    "decrypt": "Decrypt",
+    "sign": "Sign",
+    "verify": "Verify"
+  },
+  "signingAlgorithm": "Signing algorithm",
+  "ciphertextPlaceholder": "Ciphertext (Base64)...",
+  "messagePlaceholder": "Text / message...",
+  "signaturePlaceholder": "Signature (Base64)...",
+  "signatureValid": "✓ Signature is valid",
+  "signatureInvalid": "✗ Signature is NOT valid",
+  "result": "Result",
+  "errors": {
+    "noKey": "No key yet — generate one or paste a PEM into the key box",
+    "operationFailed": "Operation failed: invalid key, wrong data, or data too long (RSA-OAEP 2048 bit allows at most ~190 bytes)"
+  }
+}

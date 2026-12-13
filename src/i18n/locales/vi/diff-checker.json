@@ -1,0 +1,14 @@
+{
+  "tabLabel": "So sánh {{n}}",
+  "modeChars": "Ký tự",
+  "modeWords": "Từ",
+  "modeLines": "Dòng",
+  "addTab": "Thêm tab so sánh mới",
+  "clear": "Xóa",
+  "originalPlaceholder": "Dán văn bản gốc (Original) vào đây...",
+  "modifiedPlaceholder": "Dán văn bản đã sửa (Modified) vào đây...",
+  "chars": "{{count}} ký tự",
+  "removed": "{{count}} đã xóa",
+  "added": "{{count}} đã thêm",
+  "copyResult": "Copy kết quả"
+}

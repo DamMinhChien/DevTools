@@ -1,0 +1,31 @@
+{
+  "privacy": "Xử lý 100% trên trình duyệt, ảnh không được upload đi đâu.",
+  "convertTo": "Chuyển sang",
+  "quality": "Chất lượng",
+  "bgColor": "Màu nền (cho ảnh trong suốt)",
+  "icoNote": "ICO tự thu nhỏ về tối đa 256×256.",
+  "converting": "Đang chuyển đổi...",
+  "convertN": "Chuyển {{count}} ảnh sang {{format}}",
+  "zipping": "Đang nén zip...",
+  "downloadAllCount": "Tải tất cả (.zip, {{count}} ảnh)",
+  "downloadAllShort": "Tải tất cả (.zip, {{count}})",
+  "clearAll": "Xóa tất cả",
+  "convertingTo": "Đang chuyển sang {{format}}...",
+  "convertingProgress": "Đang chuyển sang {{format}}... ({{index}}/{{total}})",
+  "convertToFormat": "Chuyển sang {{format}}",
+  "get": "Tải",
+  "downloadExt": "Tải xuống {{ext}}",
+  "close": "Đóng",
+  "formats": {
+    "png": "Lossless, nền trong suốt",
+    "jpeg": "Kích thước tối ưu",
+    "webp": "Thế hệ mới, nén cao",
+    "bmp": "Không nén",
+    "ico": "Favicon"
+  },
+  "errors": {
+    "load": "Không đọc được ảnh (định dạng không được hỗ trợ?)",
+    "export": "Trình duyệt không hỗ trợ xuất {{mime}}",
+    "unknown": "Lỗi không xác định"
+  }
+}

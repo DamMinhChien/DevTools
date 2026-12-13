@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { SampleButton } from "../../../components/SampleButton";
 import { usePersistentState } from "../../../hooks/usePersistentState";
+import { useTranslation } from "../../../i18n/react";
 import "@aejkatappaja/phantom-ui";
 
 const toCamelCase = (str: string) => {
@@ -33,6 +34,7 @@ const toPascalCase = (str: string) => {
 };
 
 export default function TextCaseConverter() {
+  const { t } = useTranslation("case-converter");
   const [isLoading] = useState(false);
   const [input, setInput] = usePersistentState("case.input", "");
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
@@ -69,13 +71,13 @@ export default function TextCaseConverter() {
             <div className="flex items-center gap-1.5 text-secondary-foreground font-semibold mb-1">
               <span className="material-symbols-outlined text-sm">subject</span>
               <span className="text-xs uppercase tracking-widest text-muted-foreground">
-                Format & Convert
+                {t("category")}
               </span>
             </div>
             <h2 className="text-2xl font-bold text-primary">Case Converter</h2>
           </div>
           <p className="text-sm text-muted-foreground hidden md:block max-w-md text-right">
-            Gõ văn bản để tự động chuyển đổi sang các định dạng code
+            {t("subtitle")}
           </p>
         </header>
 
@@ -90,7 +92,7 @@ export default function TextCaseConverter() {
                   <span className="material-symbols-outlined text-muted-foreground text-sm">
                     keyboard
                   </span>
-                  <span className="font-semibold text-sm">Văn bản đầu vào</span>
+                  <span className="font-semibold text-sm">{t("inputLabel")}</span>
                 </div>
                 <div className="flex items-center gap-1">
                 <SampleButton show={!input} onClick={() => setInput("hello world from dev tools")} />
@@ -101,14 +103,14 @@ export default function TextCaseConverter() {
                   <span className="material-symbols-outlined text-[16px]">
                     delete_sweep
                   </span>
-                  Xóa
+                  {t("clear")}
                 </button>
                 </div>
               </div>
 
               <textarea
                 className="w-full flex-1 min-h-[150px] lg:min-h-0 p-4 font-mono text-base bg-transparent border-none focus:ring-0 resize-none transition-all text-foreground outline-none"
-                placeholder="Dán hoặc gõ văn bản của bạn vào đây..."
+                placeholder={t("placeholder")}
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 autoFocus
@@ -116,8 +118,8 @@ export default function TextCaseConverter() {
 
               <div className="px-4 py-2 border-t border-border bg-muted/10 flex justify-between items-center shrink-0">
                 <div className="flex gap-4 text-xs text-muted-foreground">
-                  <span>{charCount} ký tự</span>
-                  <span>{wordCount} từ</span>
+                  <span>{t("chars", { count: charCount })}</span>
+                  <span>{t("words", { count: wordCount })}</span>
                 </div>
               </div>
             </div>

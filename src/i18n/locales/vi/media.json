@@ -1,0 +1,35 @@
+{
+  "close": "Đóng",
+  "download": "Tải xuống",
+  "original": "Gốc",
+  "result": "Kết quả",
+  "demoRemoved": "Đã xóa nền",
+  "compareTitle": "So sánh trước / sau",
+  "compareAria": "So sánh trước và sau",
+  "compareHint": "Kéo thanh ở giữa sang trái/phải để so sánh",
+  "clickToCompare": "Bấm để so sánh",
+  "removeImage": "Xóa ảnh",
+  "originalImage": "Ảnh gốc",
+  "holdToCompare": "Giữ để xem ảnh gốc",
+  "status": {
+    "pending": "Chờ xử lý",
+    "processing": "Đang xử lý",
+    "done": "Hoàn tất",
+    "error": "Lỗi"
+  },
+  "picker": {
+    "tooLarge": "{{file}}: vượt quá {{mb}}MB",
+    "invalidType": "{{file}}: định dạng không được hỗ trợ",
+    "invalid": "không hợp lệ",
+    "limit": "Chỉ thêm được tối đa {{max}} ảnh, đã bỏ qua {{skipped}} ảnh.",
+    "limits": "tối đa {{mb}}MB/ảnh · tối đa {{max}} ảnh",
+    "moreErrors": "…và {{count}} lỗi khác",
+    "rejected": "File này không được hỗ trợ",
+    "dropActive": "Thả ảnh vào đây",
+    "dropHere": "Kéo thả ảnh vào đây",
+    "or": "hoặc",
+    "clickToSelect": "bấm để chọn file",
+    "dropToAdd": "Thả để thêm",
+    "addImage": "Thêm ảnh"
+  }
+}

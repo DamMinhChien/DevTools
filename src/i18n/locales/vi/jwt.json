@@ -1,0 +1,9 @@
+{
+  "category": "Encode & Crypto",
+  "title": "JWT Encoder/Decoder",
+  "clear": "Xóa",
+  "placeholder": "Dán token bắt đầu bằng 'eyJ...' vào đây...",
+  "invalidToken": "Token không hợp lệ! Vui lòng kiểm tra lại.",
+  "copy": "Sao chép",
+  "invalidJson": "JSON không hợp lệ!"
+}

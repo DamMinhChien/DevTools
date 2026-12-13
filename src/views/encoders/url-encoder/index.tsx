@@ -3,8 +3,10 @@ import { OptionPicker } from "../../../components/OptionPicker";
 import { usePersistentState } from "../../../hooks/usePersistentState";
 import { TextareaWithStats } from "@/components/TextareaWithStats";
 import "@aejkatappaja/phantom-ui";
+import { useTranslation } from "../../../i18n/react";
 
 export default function UrlEncoder() {
+  const { t } = useTranslation("url-encoder");
   const [isLoading] = useState(false);
   const [mode, setMode] = usePersistentState<"encode" | "decode">("url.mode", "encode");
   const [input, setInput] = usePersistentState("url.input", "");
@@ -26,9 +28,9 @@ export default function UrlEncoder() {
       }
     } catch (e) {
       setOutput("");
-      setError("Dữ liệu đầu vào không hợp lệ!");
+      setError(t("invalid"));
     }
-  }, [input, mode]);
+  }, [input, mode, t]);
 
   const handleCopy = () => {
     if (!output) return;
@@ -46,10 +48,10 @@ export default function UrlEncoder() {
             <div className="flex items-center gap-1.5 text-secondary-foreground font-semibold mb-1">
               <span className="material-symbols-outlined text-sm">link</span>
               <span className="text-xs uppercase tracking-widest text-muted-foreground">
-                Encode &amp; Crypto
+                {t("category")}
               </span>
             </div>
-            <h2 className="text-2xl font-bold text-primary">URL Encoder / Decoder</h2>
+            <h2 className="text-2xl font-bold text-primary">{t("title")}</h2>
           </div>
           <OptionPicker value={mode} onChange={setMode} options={[{ value: "encode", label: "Encode" }, { value: "decode", label: "Decode" }]} />
         </header>
@@ -57,7 +59,7 @@ export default function UrlEncoder() {
         {/* Layout 2 Cột */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 flex-1 min-h-0">
           <TextareaWithStats
-            label={`Đầu vào (${mode === "encode" ? "Text thường" : "URL Encoded"})`}
+            label={t(mode === "encode" ? "inputPlain" : "inputEncoded")}
             labelIcon="input"
             value={input}
             onChange={setInput}
@@ -65,25 +67,25 @@ export default function UrlEncoder() {
             onSample={() =>
               setInput(
                 mode === "encode"
-                  ? "https://example.com/tìm kiếm?q=xin chào&lang=vi"
-                  : encodeURIComponent("https://example.com/tìm kiếm?q=xin chào&lang=vi")
+                  ? t("sample")
+                  : encodeURIComponent(t("sample"))
               )
             }
             placeholder={
               mode === "encode"
-                ? "Nhập text cần mã hóa thành URL an toàn..."
-                : "Nhập URL (hoặc text đã encode) cần decode..."
+                ? t("placeholderEncode")
+                : t("placeholderDecode")
             }
             autoFocus
           />
 
           <TextareaWithStats
-            label="Kết quả"
+            label={t("result")}
             value={output}
             readOnly
             onCopy={handleCopy}
             isCopied={isCopied}
-            placeholder="Kết quả sẽ hiển thị ở đây..."
+            placeholder={t("resultPlaceholder")}
             error={error}
           />
         </div>

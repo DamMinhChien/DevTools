@@ -1,0 +1,27 @@
+{
+  "category": "Encode & Crypto",
+  "title": "AES Encrypt / Decrypt",
+  "description": "Symmetric AES encryption right in your browser (Web Crypto). GCM already includes the auth tag at the end of the ciphertext.",
+  "mode": "Mode",
+  "gcmRecommended": "AES-GCM (recommended)",
+  "keyLength": "Key length",
+  "bit": "{{count}} bit",
+  "keyHex": "Key (hex)",
+  "random": "Generate random",
+  "counterIv": "Counter / IV (hex)",
+  "iv": "IV (hex)",
+  "ciphertextFormat": "Ciphertext format",
+  "input": "Input (plaintext / ciphertext)",
+  "placeholder": "Enter plaintext to encrypt, or ciphertext to decrypt...",
+  "sample": "My secret message",
+  "clear": "Clear",
+  "result": "Result",
+  "copied": "Copied!",
+  "copy": "Copy",
+  "errors": {
+    "invalidHex": "Invalid hex",
+    "keyLength": "Key must be {{chars}} hex characters ({{bits}} bit)",
+    "ivLength": "IV must be {{chars}} hex characters ({{bytes}} bytes)",
+    "decryptFailed": "Decrypt failed: wrong key/IV/mode or the data was modified"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "privacy": "AI chạy ngay trên trình duyệt, ảnh không được upload đi đâu.",
+  "model": "Model",
+  "zipping": "Đang nén zip...",
+  "downloadAll": "Tải tất cả (.zip, {{count}})",
+  "clearAll": "Xóa tất cả",
+  "startingAi": "Đang khởi động AI...",
+  "loadingModel": "Đang tải model AI...",
+  "removing": "AI đang tách nền...",
+  "modalTitle": "Xóa nền",
+  "downloadingModel": "Đang tải model AI (chỉ lần đầu){{progress}}...",
+  "removingProgress": "Đang xóa nền... ({{index}}/{{total}})",
+  "retry": "Thử lại",
+  "close": "Đóng",
+  "addBg": "Thêm nền",
+  "downloadPng": "Tải xuống PNG",
+  "bg": {
+    "transparent": "Trong suốt",
+    "white": "Trắng",
+    "black": "Đen",
+    "pick": "Chọn màu"
+  },
+  "hero": {
+    "title": "Xóa nền ảnh",
+    "titleAccent": "trong vài giây",
+    "subtitle": "AI tách chủ thể khỏi nền ngay trên trình duyệt. Ảnh không được upload đi đâu, dùng miễn phí, không cần đăng nhập.",
+    "rejected": "File này không được hỗ trợ",
+    "dropActive": "Thả ảnh vào đây",
+    "dropOr": "Kéo thả ảnh vào đây hoặc",
+    "upload": "Tải ảnh lên",
+    "limits": "tối đa {{mb}}MB/ảnh · tối đa {{max}} ảnh",
+    "quality": "Chất lượng"
+  },
+  "models": {
+    "isnet_quint8": { "label": "Nhanh", "hint": "Model nhỏ nhất (~40MB), hợp ảnh đơn giản" },
+    "isnet_fp16": { "label": "Cân bằng", "hint": "~80MB, chất lượng tốt (khuyên dùng)" },
+    "isnet": { "label": "Chất lượng cao", "hint": "~160MB, chi tiết tóc/viền tốt nhất, chậm hơn" }
+  },
+  "errors": {
+    "export": "Không xuất được ảnh",
+    "loadLib": "Không tải được thư viện AI",
+    "failed": "Xử lý thất bại (kiểm tra kết nối để tải model)"
+  }
+}

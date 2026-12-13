@@ -1,0 +1,44 @@
+{
+  "privacy": "AI runs right in your browser. Images are never uploaded.",
+  "model": "Model",
+  "zipping": "Zipping...",
+  "downloadAll": "Download all (.zip, {{count}})",
+  "clearAll": "Clear all",
+  "startingAi": "Starting AI...",
+  "loadingModel": "Loading AI model...",
+  "removing": "AI is removing the background...",
+  "modalTitle": "Remove background",
+  "downloadingModel": "Downloading AI model (first time only){{progress}}...",
+  "removingProgress": "Removing background... ({{index}}/{{total}})",
+  "retry": "Retry",
+  "close": "Close",
+  "addBg": "Add background",
+  "downloadPng": "Download PNG",
+  "bg": {
+    "transparent": "Transparent",
+    "white": "White",
+    "black": "Black",
+    "pick": "Pick a color"
+  },
+  "hero": {
+    "title": "Remove image backgrounds",
+    "titleAccent": "in seconds",
+    "subtitle": "AI separates the subject from the background right in your browser. Images are never uploaded. Free, no sign-in required.",
+    "rejected": "This file is not supported",
+    "dropActive": "Drop images here",
+    "dropOr": "Drag & drop images here or",
+    "upload": "Upload images",
+    "limits": "max {{mb}}MB/image · max {{max}} images",
+    "quality": "Quality"
+  },
+  "models": {
+    "isnet_quint8": { "label": "Fast", "hint": "Smallest model (~40MB), good for simple images" },
+    "isnet_fp16": { "label": "Balanced", "hint": "~80MB, good quality (recommended)" },
+    "isnet": { "label": "High quality", "hint": "~160MB, best hair/edge detail, slower" }
+  },
+  "errors": {
+    "export": "Could not export the image",
+    "loadLib": "Could not load the AI library",
+    "failed": "Processing failed (check your connection to download the model)"
+  }
+}

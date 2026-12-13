@@ -1,0 +1,27 @@
+{
+  "category": "Encode & Crypto",
+  "title": "AES Encrypt / Decrypt",
+  "description": "Symmetric encryption AES ngay trên trình duyệt (Web Crypto). GCM đã gồm auth tag ở cuối ciphertext.",
+  "mode": "Mode",
+  "gcmRecommended": "AES-GCM (khuyến nghị)",
+  "keyLength": "Độ dài key",
+  "bit": "{{count}} bit",
+  "keyHex": "Key (hex)",
+  "random": "Sinh ngẫu nhiên",
+  "counterIv": "Counter / IV (hex)",
+  "iv": "IV (hex)",
+  "ciphertextFormat": "Định dạng ciphertext",
+  "input": "Đầu vào (plaintext / ciphertext)",
+  "placeholder": "Nhập plaintext cần encrypt, hoặc ciphertext cần decrypt...",
+  "sample": "Thông điệp bí mật của tôi",
+  "clear": "Xóa",
+  "result": "Kết quả",
+  "copied": "Đã copy!",
+  "copy": "Copy",
+  "errors": {
+    "invalidHex": "Hex không hợp lệ",
+    "keyLength": "Key phải dài {{chars}} ký tự hex ({{bits}} bit)",
+    "ivLength": "IV phải dài {{chars}} ký tự hex ({{bytes}} byte)",
+    "decryptFailed": "Decrypt thất bại: sai key/IV/mode hoặc dữ liệu bị thay đổi"
+  }
+}

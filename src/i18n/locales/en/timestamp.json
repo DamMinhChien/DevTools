@@ -1,0 +1,30 @@
+{
+  "copy": "Copy",
+  "unit": {
+    "s": "seconds (s)",
+    "ms": "milliseconds (ms)",
+    "us": "microseconds (µs)",
+    "ns": "nanoseconds (ns)"
+  },
+  "currentTimestamp": "Current Unix timestamp",
+  "tsToDate": "Timestamp to Date",
+  "tsPlaceholder": "Enter timestamp (e.g. 1718290000)",
+  "unitLabel": "Unit",
+  "autoDetect": "Auto-detect",
+  "displayTimeZone": "Display time zone",
+  "yourMachineSuffix": "{{tz}} (your device)",
+  "interpretedAs": "Interpreted as {{unit}}{{auto}}",
+  "autoSuffix": " (auto-detected)",
+  "invalidTimestamp": "Invalid timestamp or out of range",
+  "timeInZone": "Time in {{tz}}",
+  "yourLocalTime": "Your local time",
+  "relative": "Relative",
+  "milliseconds": "Milliseconds",
+  "dateToTs": "Date to Timestamp",
+  "datePlaceholder": "YYYY-MM-DD HH:mm:ss  or  ISO 8601",
+  "inputAs": "Input as",
+  "localTimeOption": "Local time ({{tz}})",
+  "pickFromCalendar": "Pick from calendar",
+  "dateParseError": "Could not parse the date. Use YYYY-MM-DD HH:mm:ss or ISO 8601 (e.g. 2024-06-13T10:00:00Z).",
+  "unixSeconds": "Unix Timestamp (seconds)"
+}

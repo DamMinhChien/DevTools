@@ -1,0 +1,14 @@
+{
+  "title": "UUID Generator",
+  "description": "Sinh tự động UUID phiên bản 4 (Random) và phiên bản 7 (Time-based).",
+  "version": "Phiên bản",
+  "quantity": "Số lượng",
+  "generate": "Sinh",
+  "result": "Kết quả",
+  "formats": {
+    "standard": "Chuẩn (Có gạch nối)",
+    "upper": "In hoa (UPPERCASE)",
+    "noDash": "Không gạch nối",
+    "braces": "Trong ngoặc nhọn"
+  }
+}

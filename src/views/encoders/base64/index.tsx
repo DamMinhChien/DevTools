@@ -3,8 +3,10 @@ import { OptionPicker } from "../../../components/OptionPicker";
 import { SampleButton } from "../../../components/SampleButton";
 import { usePersistentState } from "../../../hooks/usePersistentState";
 import "@aejkatappaja/phantom-ui";
+import { useTranslation } from "../../../i18n/react";
 
 export default function Base64Converter() {
+  const { t } = useTranslation("base64");
   const [isLoading] = useState(false);
   const [mode, setMode] = usePersistentState<"encode" | "decode">("base64.mode", "encode");
   const [input, setInput] = usePersistentState("base64.input", "");
@@ -27,9 +29,9 @@ export default function Base64Converter() {
       }
     } catch (e) {
       setOutput("");
-      setError("Dữ liệu đầu vào không hợp lệ!");
+      setError(t("invalid"));
     }
-  }, [input, mode]);
+  }, [input, mode, t]);
 
   const handleCopy = () => {
     if (!output) return;
@@ -51,10 +53,10 @@ export default function Base64Converter() {
             <div className="flex items-center gap-1.5 text-secondary-foreground font-semibold mb-1">
               <span className="material-symbols-outlined text-sm">data_object</span>
               <span className="text-xs uppercase tracking-widest text-muted-foreground">
-                Encode & Crypto
+                {t("category")}
               </span>
             </div>
-            <h2 className="text-2xl font-bold text-primary">Base64 Encoder</h2>
+            <h2 className="text-2xl font-bold text-primary">{t("title")}</h2>
           </div>
           <OptionPicker value={mode} onChange={setMode} options={[{ value: "encode", label: "Encode" }, { value: "decode", label: "Decode" }]} />
         </header>
@@ -70,12 +72,12 @@ export default function Base64Converter() {
                   <span className="material-symbols-outlined text-muted-foreground text-sm">
                     input
                   </span>
-                  <span className="font-semibold text-sm">Đầu vào ({mode === "encode" ? "Text" : "Base64"})</span>
+                  <span className="font-semibold text-sm">{t("input", { type: mode === "encode" ? t("text") : "Base64" })}</span>
                 </div>
                 <div className="flex items-center gap-1">
                 <SampleButton
                   show={!input}
-                  onClick={() => setInput(mode === "encode" ? "Xin chào DevTools!" : "WGluIGNow6BvIERldlRvb2xzIQ==")}
+                  onClick={() => setInput(mode === "encode" ? t("sampleEncode") : "WGluIGNow6BvIERldlRvb2xzIQ==")}
                 />
                 <button
                   onClick={handleClear}
@@ -84,14 +86,14 @@ export default function Base64Converter() {
                   <span className="material-symbols-outlined text-[16px]">
                     delete_sweep
                   </span>
-                  Xóa
+                  {t("clear")}
                 </button>
                 </div>
               </div>
               
               <textarea
                 className="w-full flex-1 min-h-[150px] lg:min-h-0 p-4 font-mono text-base bg-transparent border-none focus:ring-0 resize-none transition-all text-foreground outline-none"
-                placeholder={`Dán text cần ${mode === "encode" ? "encode" : "decode"} vào đây...`}
+                placeholder={t(mode === "encode" ? "placeholderEncode" : "placeholderDecode")}
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 autoFocus
@@ -107,7 +109,7 @@ export default function Base64Converter() {
                   <span className="material-symbols-outlined text-muted-foreground text-sm">
                     output
                   </span>
-                  <span className="font-semibold text-sm">Kết quả ({mode === "encode" ? "Base64" : "Text"})</span>
+                  <span className="font-semibold text-sm">{t("output", { type: mode === "encode" ? "Base64" : t("text") })}</span>
                 </div>
                 <button
                   onClick={handleCopy}
@@ -116,7 +118,7 @@ export default function Base64Converter() {
                   <span className="material-symbols-outlined text-[16px]">
                     {isCopied ? "check" : "content_copy"}
                   </span>
-                  {isCopied ? "Đã chép" : "Sao chép"}
+                  {isCopied ? t("copied") : t("copy")}
                 </button>
               </div>
               

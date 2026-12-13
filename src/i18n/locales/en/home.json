@@ -1,0 +1,10 @@
+{
+  "badge": "{{count}} tools · run right in your browser",
+  "title1": "Tools for devs,",
+  "title2": "lean and fast",
+  "desc": "Format code, encrypt, remove image backgrounds, test APIs and more. No sign-in, and your data never leaves your device.",
+  "searchButton": "Search tools (JSON, hash, base64, remove background...)",
+  "comingSoon": "Coming soon",
+  "footerBefore": "is built by Đàm Minh Chiến. Found a bug or have an idea? Let me know.",
+  "feedbackButton": "Feedback / Report a bug"
+}

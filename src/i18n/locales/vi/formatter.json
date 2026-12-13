@@ -1,0 +1,31 @@
+{
+  "subtitle": "Format và làm đẹp code: dán trực tiếp hoặc tải file lên.",
+  "tabPaste": "Dán code",
+  "tabUpload": "Tải file lên",
+  "choose": "-- Chọn --",
+  "clear": "Xóa",
+  "placeholder": "Dán {{lang}} vào đây...",
+  "formatting": "Đang format...",
+  "format": "Format",
+  "formatted": "✓ Đã format",
+  "syntaxError": "✗ Lỗi cú pháp",
+  "copied": "Đã copy!",
+  "copy": "Copy",
+  "line": "Dòng {{line}}",
+  "lineCol": "Dòng {{line}}, Cột {{col}}",
+  "rawDetail": "Chi tiết lỗi gốc",
+  "outputEmpty": "Output sẽ hiện ở đây",
+  "dropHint": "Kéo thả file vào đây hoặc click để chọn",
+  "supported": "Hỗ trợ: .js, .ts, .tsx, .json, .html, .css, .scss, .md",
+  "errors": {
+    "unknown": "Lỗi không xác định",
+    "generic": "Không thể format — kiểm tra lại cú pháp",
+    "unexpectedToken": "Token không hợp lệ",
+    "unexpectedEnd": "Thiếu ký tự đóng (dấu }, ], \" ...)",
+    "unexpectedIdentifier": "Tên biến/từ khóa không hợp lệ",
+    "notDefined": "Biến chưa được định nghĩa",
+    "missing": "Thiếu ký tự bắt buộc",
+    "unsupportedLang": "Ngôn ngữ không được hỗ trợ",
+    "unknownEngine": "Engine không xác định"
+  }
+}

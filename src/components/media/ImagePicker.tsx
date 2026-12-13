@@ -1,6 +1,7 @@
 import { useCallback, useState, type ReactNode } from "react";
 import { useDropzone, type Accept, type FileRejection } from "react-dropzone";
 import { AnimatePresence, motion } from "framer-motion";
+import { useTranslation } from "../../i18n/react";
 
 interface Props {
   accept: Accept;
@@ -22,28 +23,27 @@ interface Props {
   className?: string;
 }
 
-const REASON: Record<string, (f: string, mb: number) => string> = {
-  "file-too-large": (f, mb) => `${f}: vượt quá ${mb}MB`,
-  "file-invalid-type": (f) => `${f}: định dạng không được hỗ trợ`,
-};
-
 export function ImagePicker({ accept, maxSizeMB, maxFiles, count, onFiles, formatsLabel, children, layout = "grid", renderEmpty, className = "" }: Props) {
+  const { t } = useTranslation("media");
   const [errors, setErrors] = useState<string[]>([]);
 
   const onDrop = useCallback(
     (accepted: File[], rejected: FileRejection[]) => {
       const msgs = rejected.map((r) => {
         const code = r.errors[0]?.code ?? "";
-        return (REASON[code]?.(r.file.name, maxSizeMB)) ?? `${r.file.name}: ${r.errors[0]?.message ?? "không hợp lệ"}`;
+        const file = r.file.name;
+        if (code === "file-too-large") return t("picker.tooLarge", { file, mb: maxSizeMB });
+        if (code === "file-invalid-type") return t("picker.invalidType", { file });
+        return `${file}: ${r.errors[0]?.message ?? t("picker.invalid")}`;
       });
       const room = Math.max(0, maxFiles - count);
       if (accepted.length > room) {
-        msgs.push(`Chỉ thêm được tối đa ${maxFiles} ảnh, đã bỏ qua ${accepted.length - room} ảnh.`);
+        msgs.push(t("picker.limit", { max: maxFiles, skipped: accepted.length - room }));
       }
       setErrors(msgs);
       if (room > 0 && accepted.length) onFiles(accepted.slice(0, room));
     },
-    [count, maxFiles, maxSizeMB, onFiles],
+    [count, maxFiles, maxSizeMB, onFiles, t],
   );
 
   const { getRootProps, getInputProps, isDragActive, isDragReject, open } = useDropzone({
@@ -61,7 +61,7 @@ export function ImagePicker({ accept, maxSizeMB, maxFiles, count, onFiles, forma
 
   const limits = (
     <p className="text-xs text-muted-foreground">
-      {formatsLabel} · tối đa {maxSizeMB}MB/ảnh · tối đa {maxFiles} ảnh
+      {formatsLabel} · {t("picker.limits", { mb: maxSizeMB, max: maxFiles })}
     </p>
   );
 
@@ -83,9 +83,9 @@ export function ImagePicker({ accept, maxSizeMB, maxFiles, count, onFiles, forma
                 {errors.slice(0, 5).map((m) => (
                   <li key={m}>{m}</li>
                 ))}
-                {errors.length > 5 && <li>…và {errors.length - 5} lỗi khác</li>}
+                {errors.length > 5 && <li>{t("picker.moreErrors", { count: errors.length - 5 })}</li>}
               </ul>
-              <button onClick={() => setErrors([])} aria-label="Đóng" className="hover:opacity-70">
+              <button onClick={() => setErrors([])} aria-label={t("close")} className="hover:opacity-70">
                 <span className="material-symbols-outlined text-[18px]">close</span>
               </button>
             </div>
@@ -146,10 +146,10 @@ export function ImagePicker({ accept, maxSizeMB, maxFiles, count, onFiles, forma
 
           <div className="relative">
             <p className="text-lg font-bold text-foreground">
-              {isDragReject ? "File này không được hỗ trợ" : active ? "Thả ảnh vào đây" : "Kéo thả ảnh vào đây"}
+              {isDragReject ? t("picker.rejected") : active ? t("picker.dropActive") : t("picker.dropHere")}
             </p>
             <p className="text-sm text-muted-foreground mt-1">
-              hoặc <span className="text-primary font-semibold underline underline-offset-2">bấm để chọn file</span>
+              {t("picker.or")} <span className="text-primary font-semibold underline underline-offset-2">{t("picker.clickToSelect")}</span>
             </p>
           </div>
           <div className="relative">{limits}</div>
@@ -185,7 +185,7 @@ export function ImagePicker({ accept, maxSizeMB, maxFiles, count, onFiles, forma
                 >
                   {isDragReject ? "block" : "add"}
                 </motion.span>
-                <span className="text-sm font-semibold">{active ? "Thả để thêm" : "Thêm ảnh"}</span>
+                <span className="text-sm font-semibold">{active ? t("picker.dropToAdd") : t("picker.addImage")}</span>
                 {limits}
               </motion.button>
             )}

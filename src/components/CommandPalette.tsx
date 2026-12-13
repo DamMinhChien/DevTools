@@ -1,11 +1,17 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAppStore } from "../store/useAppStore";
-import { allTools } from "../config/tools";
+import { useMemo } from "react";
+import { getToolCategories } from "../config/tools";
+import { useTranslation, currentLocale } from "../i18n/react";
+import { localePath } from "../i18n/config";
 import { useHotkeys } from "react-hotkeys-hook";
 
 export default function CommandPalette() {
   const { isSearchOpen, setSearchOpen } = useAppStore();
+  const { t } = useTranslation("common");
+  const { t: tt } = useTranslation("tools");
+  const allTools = useMemo(() => getToolCategories(tt).flatMap((c) => c.tools), [tt]);
   // Site nhiều trang (Astro MPA): điều hướng bằng trang tải mới
   const navigate = ({ to }: { to: string }) => window.location.assign(to);
   const [query, setQuery] = useState("");
@@ -53,7 +59,7 @@ export default function CommandPalette() {
       e.preventDefault();
       const selectedTool = filteredTools[selectedIndex];
       if (selectedTool && !selectedTool.disabled) {
-        navigate({ to: `/${selectedTool.id}` });
+        navigate({ to: localePath(currentLocale(), `/${selectedTool.id}`) });
         setSearchOpen(false);
       }
     }
@@ -87,7 +93,7 @@ export default function CommandPalette() {
                 <input
                   ref={inputRef}
                   type="text"
-                  placeholder="Bạn muốn tìm công cụ gì? (VD: base64, hash...)"
+                  placeholder={t("palette.placeholder")}
                   className="w-full bg-transparent py-4 outline-none text-foreground text-lg placeholder:text-muted-foreground"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
@@ -105,7 +111,7 @@ export default function CommandPalette() {
               <div className="max-h-[60vh] overflow-y-auto p-2">
                 {filteredTools.length === 0 ? (
                   <div className="py-14 text-center text-muted-foreground">
-                    Không tìm thấy công cụ nào phù hợp với "{query}".
+                    {t("palette.empty", { query })}
                   </div>
                 ) : (
                   <div className="space-y-1">
@@ -115,7 +121,7 @@ export default function CommandPalette() {
                         onMouseEnter={() => setSelectedIndex(index)}
                         onClick={() => {
                           if (!tool.disabled) {
-                            navigate({ to: `/${tool.id}` });
+                            navigate({ to: localePath(currentLocale(), `/${tool.id}`) });
                             setSearchOpen(false);
                           }
                         }}
@@ -152,7 +158,7 @@ export default function CommandPalette() {
                           <span className={`text-[10px] uppercase font-bold px-2 py-1 rounded-full ${
                             selectedIndex === index ? "bg-white/20 text-white" : "bg-muted text-muted-foreground border border-border"
                           }`}>
-                            Sắp có
+                            {t("palette.comingSoon")}
                           </span>
                         )}
                         {selectedIndex === index && !tool.disabled && (

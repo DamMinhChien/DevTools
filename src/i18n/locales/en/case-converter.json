@@ -1,0 +1,9 @@
+{
+  "category": "Format & Convert",
+  "subtitle": "Type text to instantly convert it to code formats",
+  "inputLabel": "Input text",
+  "clear": "Clear",
+  "placeholder": "Paste or type your text here...",
+  "chars": "{{count}} characters",
+  "words": "{{count}} words"
+}

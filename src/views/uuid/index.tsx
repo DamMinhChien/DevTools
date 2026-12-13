@@ -1,16 +1,18 @@
 import { useState, useCallback } from "react";
 import { v4 as uuidv4, v7 as uuidv7 } from "uuid";
+import { useTranslation } from "../../i18n/react";
 
 type UuidVersion = "v4" | "v7";
 
 export default function UuidGenerator() {
+  const { t } = useTranslation("uuid");
   const [version, setVersion] = useState<UuidVersion>("v4");
   const [quantity, setQuantity] = useState<number>(1);
   const [outputs, setOutputs] = useState([
-    { key: "Chuẩn (Có gạch nối)", value: "" },
-    { key: "In hoa (UPPERCASE)", value: "" },
-    { key: "Không gạch nối", value: "" },
-    { key: "Trong ngoặc nhọn", value: "" }
+    { key: "standard", value: "" },
+    { key: "upper", value: "" },
+    { key: "noDash", value: "" },
+    { key: "braces", value: "" }
   ]);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
@@ -27,10 +29,10 @@ export default function UuidGenerator() {
       brc.push(`{${rawUuid}}`);
     }
     setOutputs([
-      { key: "Chuẩn (Có gạch nối)", value: std.join("\n") },
-      { key: "In hoa (UPPERCASE)", value: upp.join("\n") },
-      { key: "Không gạch nối", value: nod.join("\n") },
-      { key: "Trong ngoặc nhọn", value: brc.join("\n") }
+      { key: "standard", value: std.join("\n") },
+      { key: "upper", value: upp.join("\n") },
+      { key: "noDash", value: nod.join("\n") },
+      { key: "braces", value: brc.join("\n") }
     ]);
   }, [version, quantity]);
 
@@ -50,7 +52,7 @@ export default function UuidGenerator() {
           UUID Generator
         </h1>
         <p className="text-muted-foreground text-lg">
-          Sinh tự động UUID phiên bản 4 (Random) và phiên bản 7 (Time-based).
+          {t("description")}
         </p>
       </header>
 
@@ -58,7 +60,7 @@ export default function UuidGenerator() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-card p-4 rounded-xl border border-border">
         {/* Version */}
         <div className="flex flex-col gap-2">
-          <label className="text-sm font-semibold text-muted-foreground">Phiên bản</label>
+          <label className="text-sm font-semibold text-muted-foreground">{t("version")}</label>
           <select
             value={version}
             onChange={(e) => setVersion(e.target.value as UuidVersion)}
@@ -71,7 +73,7 @@ export default function UuidGenerator() {
 
         {/* Quantity */}
         <div className="flex flex-col gap-2">
-          <label className="text-sm font-semibold text-muted-foreground">Số lượng</label>
+          <label className="text-sm font-semibold text-muted-foreground">{t("quantity")}</label>
           <div className="flex items-center gap-2">
             <input
               type="number"
@@ -89,7 +91,7 @@ export default function UuidGenerator() {
               className="px-4 py-2 bg-primary text-primary-foreground font-semibold rounded-lg hover:bg-primary/90 transition-colors flex items-center gap-1 whitespace-nowrap"
             >
               <span className="material-symbols-outlined text-sm">autorenew</span>
-              Sinh
+              {t("generate")}
             </button>
           </div>
         </div>
@@ -100,7 +102,7 @@ export default function UuidGenerator() {
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-semibold text-muted-foreground flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
-            Kết quả
+            {t("result")}
           </h2>
         </div>
 
@@ -113,7 +115,7 @@ export default function UuidGenerator() {
             >
               <div className="flex justify-between items-start mb-2 shrink-0">
                 <h3 className="font-mono text-xs text-muted-foreground uppercase tracking-widest font-semibold group-hover:text-primary transition-colors">
-                  {res.key}
+                  {t(`formats.${res.key}`)}
                 </h3>
                 <span className={`material-symbols-outlined text-sm transition-all ${
                   copiedKey === res.key ? "text-primary" : "text-muted-foreground opacity-0 group-hover:opacity-100"

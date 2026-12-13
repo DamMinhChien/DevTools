@@ -1,0 +1,15 @@
+{
+  "clearAll": "Xóa tất cả",
+  "regexTitle": "Biểu thức chính quy (Regular Expression)",
+  "patternPlaceholder": "Nhập pattern ở đây... (vd: \\d+)",
+  "testStringTitle": "Chuỗi cần test (Test String)",
+  "testStringPlaceholder": "Nhập chuỗi văn bản cần kiểm tra...",
+  "resultsTitle": "Kết quả Match",
+  "matchCount": "{{count}} matches",
+  "enterValidRegex": "Vui lòng nhập Biểu thức Regex hợp lệ.",
+  "noMatches": "Không tìm thấy kết quả nào phù hợp (No matches found).",
+  "matchN": "Match {{n}}",
+  "index": "Index: {{index}}",
+  "captureGroups": "Capture Groups:",
+  "groupN": "Group {{n}}:"
+}

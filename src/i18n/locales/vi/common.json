@@ -1,0 +1,56 @@
+{
+  "site": {
+    "title": "DevTools - Công cụ cho dev, gọn và nhanh",
+    "description": "DevTools - Bộ công cụ dành cho Developer: format code, mã hóa/giải mã, hash, JWT, UUID, API Tester, Regex Tester, xóa nền ảnh và nhiều tiện ích khác chạy ngay trên trình duyệt.",
+    "keywords": "devtools, công cụ lập trình viên, format code, json, base64, hash, uuid, api tester",
+    "author": "Đàm Minh Chiến",
+    "tagline": "Bộ công cụ dành cho Developer chạy ngay trên trình duyệt."
+  },
+  "nav": {
+    "home": "Trang chủ",
+    "searchTools": "Tìm công cụ...",
+    "search": "Tìm kiếm",
+    "fallingEffect": "Hiệu ứng rơi",
+    "fallingOn": "Bật hiệu ứng rơi",
+    "fallingOff": "Tắt hiệu ứng rơi",
+    "themeTooltip": "Chế độ Sáng/Tối",
+    "themeLabel": "Đổi giao diện sáng tối",
+    "feedback": "Góp ý",
+    "sendFeedback": "Gửi góp ý",
+    "menu": "Menu",
+    "language": "Ngôn ngữ",
+    "switchTo": "Chuyển sang {{language}}"
+  },
+  "palette": {
+    "placeholder": "Bạn muốn tìm công cụ gì? (VD: base64, hash...)",
+    "empty": "Không tìm thấy công cụ nào phù hợp với \"{{query}}\".",
+    "comingSoon": "Sắp có"
+  },
+  "contact": {
+    "title": "Gửi Góp ý / Báo lỗi",
+    "desc": "Chọn ứng dụng Email mà bạn muốn sử dụng để gửi phản hồi. Biểu mẫu sẽ được điền sẵn nội dung.",
+    "gmail": {
+      "title": "Gmail (Trình duyệt)",
+      "desc": "Mở trực tiếp tab soạn mail của Google"
+    },
+    "outlook": {
+      "title": "Outlook (Trình duyệt)",
+      "desc": "Mở trực tiếp tab soạn mail của Microsoft"
+    },
+    "default": {
+      "title": "Ứng dụng Mặc định",
+      "desc": "Mở Apple Mail, Mail (Windows), v.v..."
+    },
+    "mailSubject": "[DevTools] Góp ý tính năng / Báo lỗi",
+    "mailBody": "Xin chào Admin,\n\nTôi muốn báo lỗi hoặc góp ý về tính năng...\n\n[Vui lòng nhập mô tả chi tiết tại đây]",
+    "close": "Đóng"
+  },
+  "skeleton": {
+    "loading": "Đang tải công cụ"
+  },
+  "toolPage": {
+    "freeNote": "Miễn phí, không cần đăng nhập. Mọi thao tác xử lý ngay trên trình duyệt, dữ liệu không được gửi lên máy chủ.",
+    "related": "Công cụ liên quan",
+    "price": "VND"
+  }
+}

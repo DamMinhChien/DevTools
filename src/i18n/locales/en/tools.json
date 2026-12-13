@@ -1,0 +1,29 @@
+{
+  "categories": {
+    "format-convert": "Format & Convert",
+    "encoders": "Encode & Crypto",
+    "text": "Text & Dev Utils",
+    "media": "Media",
+    "network": "Network & API"
+  },
+  "tools": {
+    "code-formatter": { "name": "Code Formatter", "description": "Format and beautify JSON, JS, TS, HTML, CSS and Markdown. Paste code or upload a file." },
+    "json-query-converter": { "name": "JSON ↔ Query String", "description": "Convert both ways between JSON and URL query strings." },
+    "timestamp-converter": { "name": "Unix Timestamp", "description": "Convert between Unix timestamps and human-readable dates." },
+    "case-converter": { "name": "Case Converter", "description": "Convert text to camelCase, snake_case, kebab-case and more." },
+    "base64": { "name": "Base64 Encoder", "description": "Encode and decode Base64 strings with ease." },
+    "url-encoder": { "name": "URL Encoder", "description": "Encode and decode URL strings (encodeURIComponent)." },
+    "jwt": { "name": "JWT Decoder", "description": "Decode a JWT to inspect its header and payload." },
+    "hash-generator": { "name": "Hash Generator", "description": "Generate MD5, SHA, HMAC, bcrypt and Argon2 hashes instantly." },
+    "aes": { "name": "AES Encrypt/Decrypt", "description": "AES encryption and decryption (GCM, CBC, CTR) with 128/192/256-bit keys." },
+    "rsa": { "name": "RSA Key Pair", "description": "Generate RSA key pairs, encrypt/decrypt, sign and verify signatures." },
+    "diff-checker": { "name": "Diff Checker", "description": "Compare two texts and spot the differences." },
+    "regex-tester": { "name": "Regex Tester", "description": "Test and debug regular expressions live." },
+    "uuid-generator": { "name": "UUID Generator", "description": "Generate random UUID v4 and v7 in multiple formats." },
+    "image-converter": { "name": "Image Converter", "description": "Convert JPG, PNG, WebP, BMP and ICO images right in your browser, with batch support." },
+    "image-to-svg": { "name": "Image to SVG", "description": "Turn JPG, PNG and WebP images into true SVG vectors with VTracer, right in your browser." },
+    "remove-background": { "name": "Remove Background", "description": "Remove image backgrounds with AI running in your browser. Nothing is uploaded." },
+    "api-tester": { "name": "Postboy", "description": "Send HTTP requests and test APIs right in your browser." },
+    "request-builder": { "name": "Request Builder", "description": "Build JSON/Form payloads and generate HMAC signatures." }
+  }
+}

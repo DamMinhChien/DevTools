@@ -6,15 +6,16 @@ import { ProcessingModal } from "../../../components/media/ProcessingModal";
 import { ComparePreview } from "../../../components/media/ComparePreview";
 import { GradientText, RingSpinner, SweepImage, checkerStyle } from "../../../components/media/SweepImage";
 import { zipSync } from "fflate";
+import { i18next, useTranslation } from "../../../i18n/react";
 
 type Format = "png" | "jpeg" | "webp" | "bmp" | "ico";
 
-const FORMATS: { id: Format; label: string; mime: string; ext: string; lossy: boolean; icon: string; hint: string }[] = [
-  { id: "png", label: "PNG", mime: "image/png", ext: "png", lossy: false, icon: "image", hint: "Lossless, nền trong suốt" },
-  { id: "jpeg", label: "JPG", mime: "image/jpeg", ext: "jpg", lossy: true, icon: "photo", hint: "Kích thước tối ưu" },
-  { id: "webp", label: "WebP", mime: "image/webp", ext: "webp", lossy: true, icon: "web_asset", hint: "Thế hệ mới, nén cao" },
-  { id: "bmp", label: "BMP", mime: "image/bmp", ext: "bmp", lossy: false, icon: "grid_on", hint: "Không nén" },
-  { id: "ico", label: "ICO", mime: "image/x-icon", ext: "ico", lossy: false, icon: "insert_drive_file", hint: "Favicon" },
+const FORMATS: { id: Format; label: string; mime: string; ext: string; lossy: boolean; icon: string }[] = [
+  { id: "png", label: "PNG", mime: "image/png", ext: "png", lossy: false, icon: "image" },
+  { id: "jpeg", label: "JPG", mime: "image/jpeg", ext: "jpg", lossy: true, icon: "photo" },
+  { id: "webp", label: "WebP", mime: "image/webp", ext: "webp", lossy: true, icon: "web_asset" },
+  { id: "bmp", label: "BMP", mime: "image/bmp", ext: "bmp", lossy: false, icon: "grid_on" },
+  { id: "ico", label: "ICO", mime: "image/x-icon", ext: "ico", lossy: false, icon: "insert_drive_file" },
 ];
 
 type Status = "pending" | "processing" | "done" | "error";
@@ -59,7 +60,7 @@ function loadImage(url: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const img = new Image();
     img.onload = () => resolve(img);
-    img.onerror = () => reject(new Error("Không đọc được ảnh (định dạng không được hỗ trợ?)"));
+    img.onerror = () => reject(new Error(i18next.t("image-converter:errors.load")));
     img.src = url;
   });
 }
@@ -67,7 +68,7 @@ function loadImage(url: string): Promise<HTMLImageElement> {
 function canvasToBlob(canvas: HTMLCanvasElement, mime: string, quality?: number): Promise<Blob> {
   return new Promise((resolve, reject) => {
     canvas.toBlob(
-      (b) => (b && b.type === mime ? resolve(b) : reject(new Error(`Trình duyệt không hỗ trợ xuất ${mime}`))),
+      (b) => (b && b.type === mime ? resolve(b) : reject(new Error(i18next.t("image-converter:errors.export", { mime })))),
       mime,
       quality,
     );
@@ -171,6 +172,7 @@ function Spinner() {
 }
 
 export default function ImageConverter() {
+  const { t } = useTranslation("image-converter");
   const [items, setItems] = useState<Item[]>([]);
   const [format, setFormat] = useState<Format>("png");
   const [quality, setQuality] = useState(0.92);
@@ -239,7 +241,7 @@ export default function ImageConverter() {
       } catch (e) {
         const wait = MIN_SPINNER_MS - (Date.now() - started);
         if (wait > 0) await sleep(wait);
-        patch(it.id, { status: "error", error: e instanceof Error ? e.message : "Lỗi không xác định" });
+        patch(it.id, { status: "error", error: e instanceof Error ? e.message : t("errors.unknown") });
       }
       // Dừng một chút để người dùng kịp thấy ảnh kết quả trước khi sang ảnh kế
       if (idx < queue.length - 1) await sleep(HOLD_RESULT_MS);
@@ -311,17 +313,17 @@ export default function ImageConverter() {
           <h2 className="text-2xl font-bold text-primary">Image Converter</h2>
         </div>
         <p className="text-xs text-muted-foreground hidden sm:block">
-          Xử lý 100% trên trình duyệt, ảnh không được upload đi đâu.
+          {t("privacy")}
         </p>
       </header>
 
       {/* Options */}
       <div className="bg-card border border-border rounded-xl p-4 shadow-sm flex flex-wrap items-center gap-x-6 gap-y-3">
-        <OptionPicker variant="card" label="Chuyển sang" value={format} onChange={setFormat} options={FORMATS.map((f) => ({ value: f.id, label: f.label, icon: f.icon, hint: f.hint }))} />
+        <OptionPicker variant="card" label={t("convertTo")} value={format} onChange={setFormat} options={FORMATS.map((f) => ({ value: f.id, label: f.label, icon: f.icon, hint: t(`formats.${f.id}`) }))} />
 
         {fmt.lossy && (
           <label className="flex items-center gap-2 text-sm">
-            <span className="font-semibold">Chất lượng</span>
+            <span className="font-semibold">{t("quality")}</span>
             <input
               type="range"
               min={0.1}
@@ -337,7 +339,7 @@ export default function ImageConverter() {
 
         {format === "jpeg" && (
           <label className="flex items-center gap-2 text-sm">
-            <span className="font-semibold">Màu nền (cho ảnh trong suốt)</span>
+            <span className="font-semibold">{t("bgColor")}</span>
             <input
               type="color"
               value={bg}
@@ -348,7 +350,7 @@ export default function ImageConverter() {
         )}
 
         {format === "ico" && (
-          <span className="text-xs text-muted-foreground">ICO tự thu nhỏ về tối đa 256×256.</span>
+          <span className="text-xs text-muted-foreground">{t("icoNote")}</span>
         )}
       </div>
 
@@ -365,7 +367,7 @@ export default function ImageConverter() {
             ) : (
               <span className="material-symbols-outlined text-[18px]">autorenew</span>
             )}
-            {busy ? "Đang chuyển đổi..." : `Chuyển ${items.length} ảnh sang ${fmt.label}`}
+            {busy ? t("converting") : t("convertN", { count: items.length, format: fmt.label })}
           </button>
           {doneCount > 1 && (
             <button
@@ -374,7 +376,7 @@ export default function ImageConverter() {
               className="px-4 py-2 rounded-lg border border-border text-sm font-semibold flex items-center gap-2 hover:bg-muted transition-colors disabled:opacity-60"
             >
               {zipping ? <Spinner /> : <span className="material-symbols-outlined text-[18px]">folder_zip</span>}
-              {zipping ? "Đang nén zip..." : `Tải tất cả (.zip, ${doneCount} ảnh)`}
+              {zipping ? t("zipping") : t("downloadAllCount", { count: doneCount })}
             </button>
           )}
           <button
@@ -383,7 +385,7 @@ export default function ImageConverter() {
             className="ml-auto px-2 py-1 text-xs font-medium text-muted-foreground hover:text-destructive transition-colors flex items-center gap-1 disabled:opacity-50"
           >
             <span className="material-symbols-outlined text-[16px]">delete_sweep</span>
-            Xóa tất cả
+            {t("clearAll")}
           </button>
         </div>
       )}
@@ -404,7 +406,7 @@ export default function ImageConverter() {
             originalUrl={it.previewUrl}
             resultUrl={it.resultUrl}
             status={it.status}
-            processingLabel={`Đang chuyển sang ${fmt.label}...`}
+            processingLabel={t("convertingTo", { format: fmt.label })}
             info={
               it.status === "done" && it.resultBlob ? (
                 <>
@@ -416,7 +418,7 @@ export default function ImageConverter() {
               )
             }
             error={it.error}
-            downloadLabel={it.resultName?.split(".").pop()?.toUpperCase() ?? "Tải"}
+            downloadLabel={it.resultName?.split(".").pop()?.toUpperCase() ?? t("get")}
             onDownload={() => download(it)}
             onRemove={() => remove(it.id)}
             removeDisabled={it.status === "processing"}
@@ -427,14 +429,14 @@ export default function ImageConverter() {
 
       <ProcessingModal
         open={modalOpen && !!modalItem}
-        title={`Chuyển sang ${fmt.label}`}
+        title={t("convertToFormat", { format: fmt.label })}
         onClose={() => setModalOpen(false)}
         footer={
           !modalItem ? null : busy ? (
             <div className="flex items-center gap-3">
               <RingSpinner />
               <GradientText>
-                Đang chuyển sang {fmt.label}... ({progress.index}/{progress.total})
+                {t("convertingProgress", { format: fmt.label, index: progress.index, total: progress.total })}
               </GradientText>
             </div>
           ) : (
@@ -450,7 +452,7 @@ export default function ImageConverter() {
                   className="px-6 py-2.5 rounded-xl text-white text-sm font-semibold flex items-center gap-1.5 shadow-lg shadow-violet-500/30 bg-gradient-to-r from-violet-500 to-indigo-500 hover:opacity-95"
                 >
                   <span className="material-symbols-outlined text-[18px]">download</span>
-                  Tải xuống {modalItem.resultName?.split(".").pop()?.toUpperCase()}
+                  {t("downloadExt", { ext: modalItem.resultName?.split(".").pop()?.toUpperCase() ?? "" })}
                 </button>
               )}
               {doneCount > 1 && (
@@ -460,14 +462,14 @@ export default function ImageConverter() {
                   className="px-4 py-2.5 rounded-xl border border-border bg-card text-sm font-semibold flex items-center gap-1.5 hover:bg-muted disabled:opacity-60"
                 >
                   {zipping ? <RingSpinner size={18} /> : <span className="material-symbols-outlined text-[18px]">folder_zip</span>}
-                  {zipping ? "Đang nén zip..." : `Tải tất cả (.zip, ${doneCount})`}
+                  {zipping ? t("zipping") : t("downloadAllShort", { count: doneCount })}
                 </button>
               )}
               <button
                 onClick={() => setModalOpen(false)}
                 className="px-4 py-2.5 rounded-xl border border-border bg-card text-sm font-semibold hover:bg-muted"
               >
-                Đóng
+                {t("close")}
               </button>
             </div>
           )
@@ -536,7 +538,7 @@ export default function ImageConverter() {
         resultUrl={previewItem?.resultUrl}
         name={previewItem?.file.name}
         onDownload={previewItem ? () => download(previewItem) : undefined}
-        downloadLabel={`Tải xuống ${previewItem?.resultName?.split(".").pop()?.toUpperCase() ?? ""}`}
+        downloadLabel={t("downloadExt", { ext: previewItem?.resultName?.split(".").pop()?.toUpperCase() ?? "" })}
       />
     </div>
   );

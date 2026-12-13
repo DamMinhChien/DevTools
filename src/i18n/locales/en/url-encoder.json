@@ -1,0 +1,12 @@
+{
+  "category": "Encode & Crypto",
+  "title": "URL Encoder / Decoder",
+  "inputPlain": "Input (plain text)",
+  "inputEncoded": "Input (URL encoded)",
+  "sample": "https://example.com/search?q=hello world&lang=en",
+  "placeholderEncode": "Enter text to encode into a URL-safe string...",
+  "placeholderDecode": "Enter a URL (or encoded text) to decode...",
+  "result": "Result",
+  "resultPlaceholder": "The result will appear here...",
+  "invalid": "Invalid input data!"
+}

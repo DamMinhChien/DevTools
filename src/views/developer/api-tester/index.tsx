@@ -4,6 +4,7 @@ import axios from "axios";
 import type { AxiosRequestConfig, AxiosResponse } from "axios";
 import CodeEditor from "../../../components/CodeEditor";
 import "@aejkatappaja/phantom-ui";
+import { useTranslation } from "../../../i18n/react";
 
 type HttpMethod = "GET" | "POST" | "PUT" | "DELETE" | "PATCH";
 type BodyType = "none" | "raw" | "form-data";
@@ -17,6 +18,7 @@ interface KeyValuePair {
 }
 
 function ApiTesterPane({ onSummary, paneId }: { onSummary: (s: { method: string; url: string }) => void; paneId: string }) {
+  const { t } = useTranslation("api-tester");
   const [method, setMethod] = useState<HttpMethod>("GET");
   const [url, setUrl] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -190,7 +192,7 @@ function ApiTesterPane({ onSummary, paneId }: { onSummary: (s: { method: string;
           className="mt-2 px-3 py-1 bg-primary/10 text-primary hover:bg-primary/20 text-xs font-semibold rounded transition-colors flex items-center gap-1"
         >
           <span className="material-symbols-outlined text-[14px]">add</span>
-          Thêm
+          {t("add")}
         </button>
       </div>
     );
@@ -237,7 +239,7 @@ function ApiTesterPane({ onSummary, paneId }: { onSummary: (s: { method: string;
               type="text" 
               value={url}
               onChange={e => setUrl(e.target.value)}
-              placeholder="Nhập URL (vd: https://jsonplaceholder.typicode.com/todos/1)"
+              placeholder={t("urlPlaceholder")}
               className="flex-1 bg-transparent px-4 font-mono text-sm outline-none text-foreground placeholder:text-muted-foreground/50"
               onKeyDown={e => { if (e.key === 'Enter') handleSend(); }}
             />
@@ -247,7 +249,7 @@ function ApiTesterPane({ onSummary, paneId }: { onSummary: (s: { method: string;
               className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold px-8 flex items-center gap-2 transition-colors disabled:opacity-50"
             >
               <span className="material-symbols-outlined text-sm">send</span>
-              Gửi
+              {t("send")}
             </button>
           </div>
 
@@ -295,7 +297,7 @@ function ApiTesterPane({ onSummary, paneId }: { onSummary: (s: { method: string;
                         type="text" 
                         value={bearerToken}
                         onChange={e => setBearerToken(e.target.value)}
-                        placeholder="Nhập Token..."
+                        placeholder={t("tokenPlaceholder")}
                         className="w-full bg-muted/50 border border-border rounded-lg px-3 py-2 text-sm text-foreground outline-none focus:border-primary/50 font-mono"
                       />
                     </div>
@@ -307,7 +309,7 @@ function ApiTesterPane({ onSummary, paneId }: { onSummary: (s: { method: string;
                 <div className="h-full flex flex-col">
                   {method === "GET" && (
                     <div className="text-muted-foreground text-sm italic mb-2">
-                      Lưu ý: GET request thường không gửi Body.
+                      {t("getBodyNote")}
                     </div>
                   )}
                   <div className="flex gap-4 items-center mb-3">
@@ -384,19 +386,19 @@ function ApiTesterPane({ onSummary, paneId }: { onSummary: (s: { method: string;
             {!response && !responseError ? (
               <div className="absolute inset-0 flex items-center justify-center text-muted-foreground flex-col gap-2">
                 <span className="material-symbols-outlined text-4xl opacity-50">send</span>
-                <span className="text-sm font-medium">Nhập URL và bấm Gửi để xem Response</span>
+                <span className="text-sm font-medium">{t("emptyResponse")}</span>
               </div>
             ) : responseError ? (
               <div className="p-6 text-destructive flex flex-col gap-2">
                 <div className="font-bold flex items-center gap-2">
                   <span className="material-symbols-outlined">error</span>
-                  Lỗi Gửi Request
+                  {t("requestError")}
                 </div>
                 <div className="font-mono text-sm bg-destructive/10 p-4 rounded-lg">
                   {responseError}
                 </div>
                 <div className="text-sm text-muted-foreground mt-2 italic">
-                  * Nếu API không bị chết, có thể do lỗi CORS (Trình duyệt chặn request đến domain không cho phép).
+                  {t("corsHint")}
                 </div>
               </div>
             ) : (
@@ -459,6 +461,7 @@ function tabTitle(t: PostTab, index: number) {
 }
 
 export default function ApiTester() {
+  const { t } = useTranslation("api-tester");
   const [tabs, setTabs] = useState<PostTab[]>(() => [newTab()]);
   const [activeId, setActiveId] = useState(() => tabs[0].id);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -554,7 +557,7 @@ export default function ApiTester() {
         <button
           onClick={addTab}
           className="ml-1 p-1.5 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors shrink-0"
-          title="Thêm request mới"
+          title={t("addRequest")}
         >
           <span className="material-symbols-outlined text-[18px]">add</span>
         </button>

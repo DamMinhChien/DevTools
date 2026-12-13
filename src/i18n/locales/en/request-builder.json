@@ -1,0 +1,15 @@
+{
+  "hmacError": "Error generating HMAC",
+  "dataTitle": "Data (Params / Body)",
+  "formMode": "Table (Form)",
+  "add": "Add",
+  "rawPlaceholder": "Paste JSON here...",
+  "hmacConfig": "HMAC Signature Settings",
+  "secretPlaceholder": "Enter secret key...",
+  "algorithm": "Algorithm",
+  "algoNote": "* Note: Current algorithm: sort keys alphabetically, skip empty values, join with \"&\" and hash with the secret key.",
+  "payloadResult": "Payload Result",
+  "copyPayload": "Copy payload",
+  "copySignature": "Copy signature",
+  "enterSecret": "Enter a secret key to generate the signature..."
+}

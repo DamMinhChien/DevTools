@@ -1,0 +1,14 @@
+{
+  "category": "Encode & Crypto",
+  "title": "Hash Generator",
+  "description": "Generate hashes from text: MD5, SHA, HMAC, bcrypt and Argon2.",
+  "emptyResult": "Enter text to see the result",
+  "inputTitle": "Input text",
+  "clear": "Clear",
+  "placeholder": "Type the text to hash here...",
+  "chars": "{{count}} characters",
+  "secretKey": "Secret key...",
+  "calculating": "Calculating...",
+  "generate": "Generate hash",
+  "note": "bcrypt and Argon2 generate a random salt, so every click gives a different result. Higher cost/memory means slower."
+}

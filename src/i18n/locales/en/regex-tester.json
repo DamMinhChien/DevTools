@@ -1,0 +1,15 @@
+{
+  "clearAll": "Clear all",
+  "regexTitle": "Regular Expression",
+  "patternPlaceholder": "Enter pattern here... (e.g. \\d+)",
+  "testStringTitle": "Test String",
+  "testStringPlaceholder": "Enter the text to test...",
+  "resultsTitle": "Match Results",
+  "matchCount": "{{count}} matches",
+  "enterValidRegex": "Please enter a valid regular expression.",
+  "noMatches": "No matches found.",
+  "matchN": "Match {{n}}",
+  "index": "Index: {{index}}",
+  "captureGroups": "Capture Groups:",
+  "groupN": "Group {{n}}:"
+}

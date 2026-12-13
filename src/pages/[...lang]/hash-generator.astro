@@ -1,7 +1,10 @@
 ---
-import ToolLayout from "../layouts/ToolLayout.astro";
-import ToolSkeleton from "../components/ToolSkeleton.astro";
-import Tool from "../views/encoders/hash-generator";
+import ToolLayout from "../../layouts/ToolLayout.astro";
+import ToolSkeleton from "../../components/ToolSkeleton.astro";
+import Tool from "../../views/encoders/hash-generator";
+import { localeStaticPaths } from "../../i18n/config";
+
+export const getStaticPaths = localeStaticPaths;
 ---
 
 <ToolLayout id="hash-generator">

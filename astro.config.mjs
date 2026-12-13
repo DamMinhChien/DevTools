@@ -13,7 +13,13 @@ export default defineConfig({
   // /base64 -> base64.html (Vercel `cleanUrls` phục vụ đúng /base64)
   build: { format: "file" },
   trailingSlash: "never",
-  integrations: [react(), sitemap()],
+  integrations: [
+    react(),
+    sitemap({
+      // Sinh <xhtml:link hreflang> cho từng cặp trang vi/en
+      i18n: { defaultLocale: "vi", locales: { vi: "vi-VN", en: "en-US" } },
+    }),
+  ],
   vite: {
     resolve: {
       alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },

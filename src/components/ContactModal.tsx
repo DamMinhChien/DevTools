@@ -1,13 +1,15 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useAppStore } from "../store/useAppStore";
 import { useHotkeys } from "react-hotkeys-hook";
+import { useTranslation } from "../i18n/react";
 
 export default function ContactModal() {
   const { isContactOpen, setContactOpen } = useAppStore();
+  const { t } = useTranslation("common");
 
   const email = import.meta.env.PUBLIC_CONTACT_EMAIL || "damminhchien220204@gmail.com";
-  const subject = encodeURIComponent("[DevTools] Góp ý tính năng / Báo lỗi");
-  const body = encodeURIComponent("Xin chào Admin,\n\nTôi muốn báo lỗi hoặc góp ý về tính năng...\n\n[Vui lòng nhập mô tả chi tiết tại đây]");
+  const subject = encodeURIComponent(t("contact.mailSubject"));
+  const body = encodeURIComponent(t("contact.mailBody"));
 
   const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${subject}&body=${body}`;
   const outlookUrl = `https://outlook.live.com/mail/0/deeplink/compose?to=${email}&subject=${subject}&body=${body}`;
@@ -45,14 +47,15 @@ export default function ContactModal() {
                   </div>
                   <button 
                     onClick={() => setContactOpen(false)}
+                    aria-label={t("contact.close")}
                     className="p-2 text-muted-foreground hover:bg-muted hover:text-foreground rounded-full transition-colors"
                   >
                     <span className="material-symbols-outlined text-xl">close</span>
                   </button>
                 </div>
-                <h2 className="text-xl font-bold text-foreground">Gửi Góp ý / Báo lỗi</h2>
+                <h2 className="text-xl font-bold text-foreground">{t("contact.title")}</h2>
                 <p className="text-sm text-muted-foreground mt-1">
-                  Chọn ứng dụng Email mà bạn muốn sử dụng để gửi phản hồi. Biểu mẫu sẽ được điền sẵn nội dung.
+                  {t("contact.desc")}
                 </p>
               </div>
 
@@ -69,8 +72,8 @@ export default function ContactModal() {
                     <img src="https://img.icons8.com/color/48/gmail-new.png" alt="Gmail" className="w-6 h-6" />
                   </div>
                   <div className="flex-1 text-left">
-                    <h3 className="font-semibold text-foreground">Gmail (Trình duyệt)</h3>
-                    <p className="text-xs text-muted-foreground">Mở trực tiếp tab soạn mail của Google</p>
+                    <h3 className="font-semibold text-foreground">{t("contact.gmail.title")}</h3>
+                    <p className="text-xs text-muted-foreground">{t("contact.gmail.desc")}</p>
                   </div>
                   <span className="material-symbols-outlined text-muted-foreground group-hover:text-red-500">chevron_right</span>
                 </a>
@@ -86,8 +89,8 @@ export default function ContactModal() {
                     <img src="https://img.icons8.com/color/48/microsoft-outlook-2019--v2.png" alt="Outlook" className="w-6 h-6" />
                   </div>
                   <div className="flex-1 text-left">
-                    <h3 className="font-semibold text-foreground">Outlook (Trình duyệt)</h3>
-                    <p className="text-xs text-muted-foreground">Mở trực tiếp tab soạn mail của Microsoft</p>
+                    <h3 className="font-semibold text-foreground">{t("contact.outlook.title")}</h3>
+                    <p className="text-xs text-muted-foreground">{t("contact.outlook.desc")}</p>
                   </div>
                   <span className="material-symbols-outlined text-muted-foreground group-hover:text-blue-500">chevron_right</span>
                 </a>
@@ -101,8 +104,8 @@ export default function ContactModal() {
                     <span className="material-symbols-outlined text-foreground">desktop_windows</span>
                   </div>
                   <div className="flex-1 text-left">
-                    <h3 className="font-semibold text-foreground">Ứng dụng Mặc định</h3>
-                    <p className="text-xs text-muted-foreground">Mở Apple Mail, Mail (Windows), v.v...</p>
+                    <h3 className="font-semibold text-foreground">{t("contact.default.title")}</h3>
+                    <p className="text-xs text-muted-foreground">{t("contact.default.desc")}</p>
                   </div>
                   <span className="material-symbols-outlined text-muted-foreground">chevron_right</span>
                 </a>

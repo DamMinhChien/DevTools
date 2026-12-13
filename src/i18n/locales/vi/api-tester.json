@@ -1,0 +1,11 @@
+{
+  "add": "Thêm",
+  "urlPlaceholder": "Nhập URL (vd: https://jsonplaceholder.typicode.com/todos/1)",
+  "send": "Gửi",
+  "tokenPlaceholder": "Nhập Token...",
+  "getBodyNote": "Lưu ý: GET request thường không gửi Body.",
+  "emptyResponse": "Nhập URL và bấm Gửi để xem Response",
+  "requestError": "Lỗi Gửi Request",
+  "corsHint": "* Nếu API không bị chết, có thể do lỗi CORS (Trình duyệt chặn request đến domain không cho phép).",
+  "addRequest": "Thêm request mới"
+}

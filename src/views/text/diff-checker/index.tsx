@@ -2,6 +2,7 @@ import { useState, useMemo, useRef, useEffect, useCallback } from "react";
 import { OptionPicker } from "../../../components/OptionPicker";
 import { usePersistentState } from "../../../hooks/usePersistentState";
 import { diffChars, diffWordsWithSpace, diffLines } from "diff";
+import { useTranslation, i18next } from "../../../i18n/react";
 import "@aejkatappaja/phantom-ui";
 
 interface DiffTab {
@@ -13,7 +14,7 @@ interface DiffTab {
 
 type DiffMode = "chars" | "words" | "lines";
 
-function createTab(label = "So sánh 1"): DiffTab {
+function createTab(label = i18next.t("diff-checker:tabLabel", { n: 1 })): DiffTab {
   return {
     id: crypto.randomUUID(),
     label,
@@ -59,6 +60,7 @@ function AutoTextarea({ value, onChange, placeholder, className }: AutoTextareaP
 }
 
 export default function DiffChecker() {
+  const { t } = useTranslation("diff-checker");
   const [tabs, setTabs] = usePersistentState<DiffTab[]>("diff.tabs", DEFAULT_TABS);
   const [activeTabId, setActiveTabId] = useState<string>(() => tabs[0].id);
   const [mode, setMode] = useState<DiffMode>("words");
@@ -78,7 +80,7 @@ export default function DiffChecker() {
 
   const addTab = () => {
     const maxN = tabs.reduce((m, t) => Math.max(m, Number(/(\d+)$/.exec(t.label)?.[1] ?? 0)), 0);
-    const newTab = createTab(`So sánh ${maxN + 1}`);
+    const newTab = createTab(t("tabLabel", { n: maxN + 1 }));
     setTabs((prev) => [...prev, newTab]);
     setActiveTabId(newTab.id);
   };
@@ -135,7 +137,7 @@ export default function DiffChecker() {
           </div>
 
           {/* Mode selector */}
-          <OptionPicker size="sm" value={mode} onChange={setMode} options={[{ value: "chars", label: "Ký tự" }, { value: "words", label: "Từ" }, { value: "lines", label: "Dòng" }]} />
+          <OptionPicker size="sm" value={mode} onChange={setMode} options={[{ value: "chars", label: t("modeChars") }, { value: "words", label: t("modeWords") }, { value: "lines", label: t("modeLines") }]} />
         </header>
 
         {/* Tab Bar */}
@@ -192,7 +194,7 @@ export default function DiffChecker() {
           <button
             onClick={addTab}
             className="ml-1 p-1.5 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors shrink-0"
-            title="Thêm tab so sánh mới"
+            title={t("addTab")}
           >
             <span className="material-symbols-outlined text-[18px]">add</span>
           </button>
@@ -207,19 +209,19 @@ export default function DiffChecker() {
               <button
                 onClick={() => updateActiveTab({ original: "" })}
                 className="text-muted-foreground hover:text-destructive transition-colors"
-                title="Xóa"
+                title={t("clear")}
               >
                 <span className="material-symbols-outlined text-sm">delete</span>
               </button>
             </div>
             <AutoTextarea
               className="w-full p-4 font-mono text-sm bg-transparent border-none focus:ring-0 outline-none text-foreground"
-              placeholder="Dán văn bản gốc (Original) vào đây..."
+              placeholder={t("originalPlaceholder")}
               value={activeTab.original}
               onChange={(v) => updateActiveTab({ original: v })}
             />
             <div className="px-4 py-1.5 border-t border-border bg-muted/10 rounded-b-xl">
-              <span className="text-xs text-muted-foreground">{activeTab.original.length} ký tự</span>
+              <span className="text-xs text-muted-foreground">{t("chars", { count: activeTab.original.length })}</span>
             </div>
           </div>
 
@@ -230,19 +232,19 @@ export default function DiffChecker() {
               <button
                 onClick={() => updateActiveTab({ modified: "" })}
                 className="text-muted-foreground hover:text-destructive transition-colors"
-                title="Xóa"
+                title={t("clear")}
               >
                 <span className="material-symbols-outlined text-sm">delete</span>
               </button>
             </div>
             <AutoTextarea
               className="w-full p-4 font-mono text-sm bg-transparent border-none focus:ring-0 outline-none text-foreground"
-              placeholder="Dán văn bản đã sửa (Modified) vào đây..."
+              placeholder={t("modifiedPlaceholder")}
               value={activeTab.modified}
               onChange={(v) => updateActiveTab({ modified: v })}
             />
             <div className="px-4 py-1.5 border-t border-border bg-muted/10 rounded-b-xl">
-              <span className="text-xs text-muted-foreground">{activeTab.modified.length} ký tự</span>
+              <span className="text-xs text-muted-foreground">{t("chars", { count: activeTab.modified.length })}</span>
             </div>
           </div>
         </div>
@@ -254,11 +256,11 @@ export default function DiffChecker() {
               <div className="flex gap-4 text-xs font-mono">
                 <span className="text-destructive font-semibold">
                   <span className="material-symbols-outlined text-[14px] align-middle mr-1">remove</span>
-                  {removedCount} đã xóa
+                  {t("removed", { count: removedCount })}
                 </span>
                 <span className="text-emerald-500 font-semibold">
                   <span className="material-symbols-outlined text-[14px] align-middle mr-1">add</span>
-                  {addedCount} đã thêm
+                  {t("added", { count: addedCount })}
                 </span>
               </div>
               <button
@@ -266,7 +268,7 @@ export default function DiffChecker() {
                 className="text-xs text-muted-foreground hover:text-primary flex items-center gap-1 transition-colors"
               >
                 <span className="material-symbols-outlined text-[15px]">content_copy</span>
-                Copy kết quả
+                {t("copyResult")}
               </button>
             </div>
 

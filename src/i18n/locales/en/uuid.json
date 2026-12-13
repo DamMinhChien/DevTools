@@ -1,0 +1,14 @@
+{
+  "title": "UUID Generator",
+  "description": "Automatically generate UUID version 4 (Random) and version 7 (Time-based).",
+  "version": "Version",
+  "quantity": "Quantity",
+  "generate": "Generate",
+  "result": "Result",
+  "formats": {
+    "standard": "Standard (hyphenated)",
+    "upper": "Uppercase (UPPERCASE)",
+    "noDash": "No hyphens",
+    "braces": "In braces"
+  }
+}

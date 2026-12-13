@@ -1,0 +1,37 @@
+{
+  "category": "Encode & Crypto",
+  "title": "RSA Key Pair",
+  "description": "Generate RSA key pair (PEM), encrypt/decrypt (OAEP SHA-256), sign và verify signature. Chạy hoàn toàn trên trình duyệt.",
+  "keyLength": "Độ dài key",
+  "bit": "{{count}} bit",
+  "generating": "Đang tạo...",
+  "generate": "Generate key pair",
+  "pasteHint": "Hoặc dán PEM của bạn vào (public: SPKI, private: PKCS#8).",
+  "publicKey": "Public key",
+  "privateKey": "Private key",
+  "copied": "Đã copy!",
+  "copy": "Copy",
+  "ops": {
+    "encrypt": "Encrypt (public key)",
+    "decrypt": "Decrypt (private key)",
+    "sign": "Sign (private key)",
+    "verify": "Verify (public key)"
+  },
+  "opButton": {
+    "encrypt": "Encrypt",
+    "decrypt": "Decrypt",
+    "sign": "Sign",
+    "verify": "Verify"
+  },
+  "signingAlgorithm": "Signing algorithm",
+  "ciphertextPlaceholder": "Ciphertext (Base64)...",
+  "messagePlaceholder": "Văn bản / thông điệp...",
+  "signaturePlaceholder": "Signature (Base64)...",
+  "signatureValid": "✓ Signature hợp lệ",
+  "signatureInvalid": "✗ Signature KHÔNG hợp lệ",
+  "result": "Kết quả",
+  "errors": {
+    "noKey": "Chưa có key — hãy tạo hoặc dán PEM vào ô key",
+    "operationFailed": "Thao tác thất bại: key không hợp lệ, dữ liệu sai hoặc quá dài (RSA-OAEP 2048 bit tối đa ~190 byte)"
+  }
+}

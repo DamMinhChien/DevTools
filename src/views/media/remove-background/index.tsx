@@ -8,17 +8,14 @@ import { ProcessingModal } from "../../../components/media/ProcessingModal";
 import { DemoCompare } from "../../../components/media/DemoCompare";
 import { ComparePreview } from "../../../components/media/ComparePreview";
 import { installModelCache } from "../../../lib/model-cache";
+import { i18next, useTranslation } from "../../../i18n/react";
 import { GradientText, RingSpinner, SweepImage, checkerStyle } from "../../../components/media/SweepImage";
 
 type Model = "isnet_quint8" | "isnet_fp16" | "isnet";
 type Status = "pending" | "processing" | "done" | "error";
 type Bg = "transparent" | "white" | "black" | "custom";
 
-const MODELS: { id: Model; label: string; hint: string }[] = [
-  { id: "isnet_quint8", label: "Nhanh", hint: "Model nhỏ nhất (~40MB), hợp ảnh đơn giản" },
-  { id: "isnet_fp16", label: "Cân bằng", hint: "~80MB, chất lượng tốt (khuyên dùng)" },
-  { id: "isnet", label: "Chất lượng cao", hint: "~160MB, chi tiết tóc/viền tốt nhất, chậm hơn" },
-];
+const MODELS: Model[] = ["isnet_quint8", "isnet_fp16", "isnet"];
 
 interface Item {
   id: string;
@@ -57,10 +54,12 @@ async function applyBackground(cutout: Blob, color: string | null): Promise<Blob
   ctx.fillRect(0, 0, c.width, c.height);
   ctx.drawImage(bmp, 0, 0);
   bmp.close();
-  return new Promise((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error("Không xuất được ảnh"))), "image/png"));
+  return new Promise((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error(i18next.t("remove-background:errors.export")))), "image/png"));
 }
 
 export default function RemoveBackground() {
+  const { t } = useTranslation("remove-background");
+  const modelOptions = MODELS.map((m) => ({ value: m, label: t(`models.${m}.label`), title: t(`models.${m}.hint`) }));
   const [items, setItems] = useState<Item[]>([]);
   const [modalOpen, setModalOpen] = useState(false);
   const [modalId, setModalId] = useState<string | null>(null);
@@ -140,7 +139,7 @@ export default function RemoveBackground() {
       ({ removeBackground } = await import("@imgly/background-removal"));
     } catch {
       for (const it of itemsRef.current)
-        if (it.status === "pending") patch(it.id, { status: "error", error: "Không tải được thư viện AI" });
+        if (it.status === "pending") patch(it.id, { status: "error", error: t("errors.loadLib") });
       runningRef.current = false;
       setBusy(false);
       setPhase("idle");
@@ -161,10 +160,10 @@ export default function RemoveBackground() {
             if (key.startsWith("fetch")) {
               fetchState.current[key] = { c: current, t: total };
               const all = Object.values(fetchState.current);
-              const t = all.reduce((s, x) => s + x.t, 0);
+              const tot = all.reduce((s, x) => s + x.t, 0);
               const c = all.reduce((s, x) => s + x.c, 0);
               setPhase("download");
-              setDlProgress(t ? Math.min(100, Math.round((c / t) * 100)) : 0);
+              setDlProgress(tot ? Math.min(100, Math.round((c / tot) * 100)) : 0);
             } else {
               setPhase("compute");
             }
@@ -184,7 +183,7 @@ export default function RemoveBackground() {
       } catch (e) {
         patch(it.id, {
           status: "error",
-          error: e instanceof Error ? e.message : "Xử lý thất bại (kiểm tra kết nối để tải model)",
+          error: e instanceof Error ? e.message : t("errors.failed"),
         });
       }
       // Dừng một chút để kịp thấy kết quả trước khi sang ảnh kế
@@ -193,7 +192,7 @@ export default function RemoveBackground() {
     runningRef.current = false;
     setPhase("idle");
     setBusy(false);
-  }, [model, bgColor]);
+  }, [model, bgColor, t]);
 
   // Tự chạy ngay khi có ảnh mới, không cần bấm nút
   useEffect(() => {
@@ -265,7 +264,7 @@ export default function RemoveBackground() {
           <h2 className="text-2xl font-bold text-primary">Remove Background</h2>
         </div>
         <p className="text-xs text-muted-foreground hidden sm:block">
-          AI chạy ngay trên trình duyệt, ảnh không được upload đi đâu.
+          {t("privacy")}
         </p>
       </header>
       )}
@@ -273,8 +272,8 @@ export default function RemoveBackground() {
       {items.length > 0 && (
       <div className="bg-card border border-border rounded-xl px-4 py-3 shadow-sm flex flex-wrap items-center gap-x-6 gap-y-2 shrink-0">
         <div className="flex items-center gap-2">
-          <span className="text-sm font-semibold">Model</span>
-          <OptionPicker value={model} onChange={setModel} disabled={busy} options={MODELS.map((m) => ({ value: m.id, label: m.label, title: m.hint }))} />
+          <span className="text-sm font-semibold">{t("model")}</span>
+          <OptionPicker value={model} onChange={setModel} disabled={busy} options={modelOptions} />
         </div>
         {items.length > 0 && (
           <div className="ml-auto flex items-center gap-2">
@@ -285,7 +284,7 @@ export default function RemoveBackground() {
                 className="px-3 py-1.5 rounded-lg border border-border text-sm font-semibold flex items-center gap-1.5 hover:bg-muted disabled:opacity-60"
               >
                 {zipping ? <RingSpinner size={16} /> : <span className="material-symbols-outlined text-[18px]">folder_zip</span>}
-                {zipping ? "Đang nén zip..." : `Tải tất cả (.zip, ${doneCount})`}
+                {zipping ? t("zipping") : t("downloadAll", { count: doneCount })}
               </button>
             )}
             <button
@@ -294,7 +293,7 @@ export default function RemoveBackground() {
               className="px-2 py-1 text-xs font-medium text-muted-foreground hover:text-destructive transition-colors flex items-center gap-1 disabled:opacity-50"
             >
               <span className="material-symbols-outlined text-[16px]">delete_sweep</span>
-              Xóa tất cả
+              {t("clearAll")}
             </button>
           </div>
         )}
@@ -313,13 +312,13 @@ export default function RemoveBackground() {
           <div className="rounded-3xl bg-gradient-to-b from-violet-500/15 via-sky-500/5 to-transparent px-4 py-10 sm:py-14">
             <div className="text-center max-w-3xl mx-auto">
               <h2 className="text-4xl sm:text-5xl font-bold tracking-tight text-foreground">
-                Xóa nền ảnh{" "}
+                {t("hero.title")}{" "}
                 <span className="bg-gradient-to-r from-violet-500 to-cyan-500 bg-clip-text text-transparent">
-                  trong vài giây
+                  {t("hero.titleAccent")}
                 </span>
               </h2>
               <p className="mt-4 text-base sm:text-lg text-muted-foreground">
-                AI tách chủ thể khỏi nền ngay trên trình duyệt. Ảnh không được upload đi đâu, dùng miễn phí, không cần đăng nhập.
+                {t("hero.subtitle")}
               </p>
             </div>
 
@@ -337,7 +336,7 @@ export default function RemoveBackground() {
                 }`}
               >
                 <p className="text-base text-foreground">
-                  {isDragReject ? "File này không được hỗ trợ" : isDragActive ? "Thả ảnh vào đây" : "Kéo thả ảnh vào đây hoặc"}
+                  {isDragReject ? t("hero.rejected") : isDragActive ? t("hero.dropActive") : t("hero.dropOr")}
                 </p>
                 <motion.button
                   type="button"
@@ -347,14 +346,14 @@ export default function RemoveBackground() {
                   className="px-6 py-3 rounded-xl text-white font-semibold flex items-center gap-2 shadow-lg shadow-violet-500/30 bg-gradient-to-r from-violet-500 to-indigo-500"
                 >
                   <span className="material-symbols-outlined text-[20px]">cloud_upload</span>
-                  Tải ảnh lên
+                  {t("hero.upload")}
                 </motion.button>
                 <p className="text-xs text-muted-foreground">
-                  JPG, PNG, WebP · tối đa {MAX_SIZE_MB}MB/ảnh · tối đa {MAX_FILES} ảnh
+                  JPG, PNG, WebP · {t("hero.limits", { mb: MAX_SIZE_MB, max: MAX_FILES })}
                 </p>
                 <div className="flex items-center gap-2 text-xs">
-                  <span className="text-muted-foreground">Chất lượng</span>
-                  <OptionPicker size="sm" value={model} onChange={setModel} options={MODELS.map((m) => ({ value: m.id, label: m.label, title: m.hint }))} />
+                  <span className="text-muted-foreground">{t("hero.quality")}</span>
+                  <OptionPicker size="sm" value={model} onChange={setModel} options={modelOptions} />
                 </div>
               </motion.div>
             </div>
@@ -368,7 +367,7 @@ export default function RemoveBackground() {
             originalUrl={it.previewUrl}
             resultUrl={it.resultUrl}
             status={it.status}
-            processingLabel={phase === "download" ? (warm ? "Đang khởi động AI..." : "Đang tải model AI...") : "AI đang tách nền..."}
+            processingLabel={phase === "download" ? (warm ? t("startingAi") : t("loadingModel")) : t("removing")}
             info={
               it.status === "done" && it.resultBlob ? (
                 <>
@@ -390,7 +389,7 @@ export default function RemoveBackground() {
 
       <ProcessingModal
         open={modalOpen && !!modalItem}
-        title="Xóa nền"
+        title={t("modalTitle")}
         onClose={() => setModalOpen(false)}
         footer={
           !modalItem ? null : busy ? (
@@ -400,9 +399,9 @@ export default function RemoveBackground() {
                 <GradientText>
                   {phase === "download"
                     ? warm
-                      ? "Đang khởi động AI..."
-                      : `Đang tải model AI (chỉ lần đầu)${dlProgress ? ` ${dlProgress}%` : ""}...`
-                    : `Đang xóa nền... (${Math.min(finishedCount + 1, items.length)}/${items.length})`}
+                      ? t("startingAi")
+                      : t("downloadingModel", { progress: dlProgress ? ` ${dlProgress}%` : "" })
+                    : t("removingProgress", { index: Math.min(finishedCount + 1, items.length), total: items.length })}
                 </GradientText>
               </div>
               {phase === "download" && !warm && dlProgress > 0 && (
@@ -425,26 +424,26 @@ export default function RemoveBackground() {
                   onClick={() => retry(modalItem.id)}
                   className="px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold"
                 >
-                  Thử lại
+                  {t("retry")}
                 </button>
                 <button
                   onClick={() => setModalOpen(false)}
                   className="px-4 py-2 rounded-lg border border-border bg-card text-sm font-semibold hover:bg-muted"
                 >
-                  Đóng
+                  {t("close")}
                 </button>
               </div>
             </div>
           ) : (
             <div className="flex flex-col items-center gap-3">
               <div className="flex items-center gap-3">
-                <span className="text-sm font-semibold text-muted-foreground">Thêm nền</span>
+                <span className="text-sm font-semibold text-muted-foreground">{t("addBg")}</span>
                 <div className="flex items-center gap-2">
                   {(
                     [
-                      ["transparent", "Trong suốt"],
-                      ["white", "Trắng"],
-                      ["black", "Đen"],
+                      ["transparent", t("bg.transparent")],
+                      ["white", t("bg.white")],
+                      ["black", t("bg.black")],
                     ] as [Bg, string][]
                   ).map(([id, label]) => (
                     <motion.button
@@ -460,7 +459,7 @@ export default function RemoveBackground() {
                     />
                   ))}
                   <label
-                    title="Chọn màu"
+                    title={t("bg.pick")}
                     className={`relative w-8 h-8 rounded-full border-2 cursor-pointer overflow-hidden ${
                       bg === "custom" ? "border-primary ring-2 ring-primary/30" : "border-border"
                     }`}
@@ -486,7 +485,7 @@ export default function RemoveBackground() {
                   className="px-6 py-2.5 rounded-xl text-white text-sm font-semibold flex items-center gap-1.5 shadow-lg shadow-violet-500/30 bg-gradient-to-r from-violet-500 to-indigo-500"
                 >
                   <span className="material-symbols-outlined text-[18px]">download</span>
-                  Tải xuống PNG
+                  {t("downloadPng")}
                 </motion.button>
                 {doneCount > 1 && (
                   <button
@@ -495,14 +494,14 @@ export default function RemoveBackground() {
                     className="px-4 py-2.5 rounded-xl border border-border bg-card text-sm font-semibold flex items-center gap-1.5 hover:bg-muted disabled:opacity-60"
                   >
                     {zipping ? <RingSpinner size={18} /> : <span className="material-symbols-outlined text-[18px]">folder_zip</span>}
-                    {zipping ? "Đang nén zip..." : `Tải tất cả (.zip, ${doneCount})`}
+                    {zipping ? t("zipping") : t("downloadAll", { count: doneCount })}
                   </button>
                 )}
                 <button
                   onClick={() => setModalOpen(false)}
                   className="px-4 py-2.5 rounded-xl border border-border bg-card text-sm font-semibold hover:bg-muted"
                 >
-                  Đóng
+                  {t("close")}
                 </button>
               </div>
             </div>
@@ -566,7 +565,7 @@ export default function RemoveBackground() {
         resultUrl={previewItem?.resultUrl}
         name={previewItem?.file.name}
         onDownload={previewItem ? () => download(previewItem) : undefined}
-        downloadLabel="Tải xuống PNG"
+        downloadLabel={t("downloadPng")}
       />
     </div>
   );

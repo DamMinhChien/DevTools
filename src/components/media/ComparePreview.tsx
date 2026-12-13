@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { animate } from "framer-motion";
 import { ProcessingModal } from "./ProcessingModal";
 import { checkerStyle } from "./SweepImage";
+import { useTranslation } from "../../i18n/react";
 
 interface SliderProps {
   originalUrl: string;
@@ -11,6 +12,7 @@ interface SliderProps {
 
 /** Hai ảnh chồng nhau, kéo thanh ở giữa sang trái/phải để so sánh Gốc | Kết quả */
 export function CompareSlider({ originalUrl, resultUrl, alt = "" }: SliderProps) {
+  const { t } = useTranslation("media");
   const ref = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState(100); // % phần ảnh gốc đang hiện từ bên trái
   const dragging = useRef(false);
@@ -47,31 +49,31 @@ export function CompareSlider({ originalUrl, resultUrl, alt = "" }: SliderProps)
       {/* Kết quả nằm dưới */}
       <img
         src={resultUrl}
-        alt={`${alt} - kết quả`}
+        alt={`${alt} - ${t("result").toLowerCase()}`}
         draggable={false}
         className="absolute inset-0 w-full h-full object-contain"
       />
       {/* Ảnh gốc nằm trên, cắt theo vị trí thanh */}
       <img
         src={originalUrl}
-        alt={`${alt} - gốc`}
+        alt={`${alt} - ${t("original").toLowerCase()}`}
         draggable={false}
         className="relative block max-h-[68vh] max-w-full w-auto h-auto min-w-[240px] object-contain"
         style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
       />
 
       <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/60 text-white text-xs font-semibold backdrop-blur pointer-events-none">
-        Gốc
+        {t("original")}
       </span>
       <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/60 text-white text-xs font-semibold backdrop-blur pointer-events-none">
-        Kết quả
+        {t("result")}
       </span>
 
       {/* Thanh kéo */}
       <div
         role="slider"
         tabIndex={0}
-        aria-label="So sánh trước và sau"
+        aria-label={t("compareAria")}
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(pos)}
@@ -101,7 +103,8 @@ interface PreviewProps {
 }
 
 /** Modal xem ảnh lớn với thanh so sánh trước/sau */
-export function ComparePreview({ open, onClose, originalUrl, resultUrl, name, onDownload, downloadLabel = "Tải xuống" }: PreviewProps) {
+export function ComparePreview({ open, onClose, originalUrl, resultUrl, name, onDownload, downloadLabel }: PreviewProps) {
+  const { t } = useTranslation("media");
   // Esc chỉ đóng modal trên cùng (khi mở chồng trên modal khác)
   useEffect(() => {
     if (!open) return;
@@ -118,7 +121,7 @@ export function ComparePreview({ open, onClose, originalUrl, resultUrl, name, on
   return (
     <ProcessingModal
       open={open && !!originalUrl && !!resultUrl}
-      title={name ? `So sánh trước / sau · ${name}` : "So sánh trước / sau"}
+      title={name ? `${t("compareTitle")} · ${name}` : t("compareTitle")}
       onClose={onClose}
       widthClass="max-w-5xl"
       zClass="z-[110]"
@@ -126,7 +129,7 @@ export function ComparePreview({ open, onClose, originalUrl, resultUrl, name, on
         <div className="flex flex-wrap items-center justify-center gap-3">
           <span className="text-xs text-muted-foreground flex items-center gap-1">
             <span className="material-symbols-outlined text-[16px]">swipe</span>
-            Kéo thanh ở giữa sang trái/phải để so sánh
+            {t("compareHint")}
           </span>
           {onDownload && (
             <button
@@ -134,7 +137,7 @@ export function ComparePreview({ open, onClose, originalUrl, resultUrl, name, on
               className="px-5 py-2 rounded-xl text-white text-sm font-semibold flex items-center gap-1.5 shadow-lg shadow-violet-500/30 bg-gradient-to-r from-violet-500 to-indigo-500 hover:opacity-95"
             >
               <span className="material-symbols-outlined text-[18px]">download</span>
-              {downloadLabel}
+              {downloadLabel ?? t("download")}
             </button>
           )}
         </div>

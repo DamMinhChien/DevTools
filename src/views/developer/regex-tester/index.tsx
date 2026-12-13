@@ -2,8 +2,10 @@ import { useMemo } from "react";
 import { usePersistentState } from "../../../hooks/usePersistentState";
 import { SimpleTooltip } from "../../../components/ui/tooltip";
 import "@aejkatappaja/phantom-ui";
+import { useTranslation } from "../../../i18n/react";
 
 export default function RegexTester() {
+  const { t } = useTranslation("regex-tester");
   const [pattern, setPattern] = usePersistentState("regex.pattern", "");
   const [flags, setFlags] = usePersistentState("regex.flags", { g: true, i: false, m: false });
   const [testString, setTestString] = usePersistentState("regex.test", "");
@@ -76,14 +78,14 @@ export default function RegexTester() {
             className="px-4 py-2 text-sm font-semibold rounded-md transition-all text-muted-foreground hover:text-destructive hover:bg-destructive/10 flex items-center gap-2"
           >
             <span className="material-symbols-outlined text-[18px]">delete_sweep</span>
-            Xóa tất cả
+            {t("clearAll")}
           </button>
         </header>
 
         {/* Regular Expression Input */}
         <div className="bg-card border border-border rounded-xl shadow-sm overflow-hidden flex flex-col focus-within:border-primary/50 transition-colors">
           <div className="px-4 py-3 border-b border-border bg-muted/30 flex items-center gap-2">
-            <span className="font-semibold text-sm text-foreground">Biểu thức chính quy (Regular Expression)</span>
+            <span className="font-semibold text-sm text-foreground">{t("regexTitle")}</span>
           </div>
           <div className="flex flex-col md:flex-row items-stretch p-4 gap-4">
             <div className="flex-1 flex items-center bg-muted/50 rounded-lg px-3 py-2 border border-border font-mono">
@@ -91,7 +93,7 @@ export default function RegexTester() {
               <input
                 type="text"
                 className="w-full bg-transparent border-none outline-none text-foreground placeholder:text-muted-foreground/50"
-                placeholder="Nhập pattern ở đây... (vd: \d+)"
+                placeholder={t("patternPlaceholder")}
                 value={pattern}
                 onChange={e => setPattern(e.target.value)}
                 autoFocus
@@ -138,11 +140,11 @@ export default function RegexTester() {
           {/* Test String */}
           <div className="bg-card border border-border rounded-xl shadow-sm flex flex-col h-[400px]">
             <div className="px-4 py-3 border-b border-border bg-muted/30 flex items-center justify-between">
-              <span className="font-semibold text-sm text-foreground">Chuỗi cần test (Test String)</span>
+              <span className="font-semibold text-sm text-foreground">{t("testStringTitle")}</span>
             </div>
             <textarea
               className="w-full flex-1 p-4 font-mono text-sm bg-transparent border-none outline-none resize-none text-foreground"
-              placeholder="Nhập chuỗi văn bản cần kiểm tra..."
+              placeholder={t("testStringPlaceholder")}
               value={testString}
               onChange={e => setTestString(e.target.value)}
             />
@@ -151,37 +153,37 @@ export default function RegexTester() {
           {/* Results */}
           <div className="bg-card border border-border rounded-xl shadow-sm flex flex-col h-[400px]">
             <div className="px-4 py-3 border-b border-border bg-muted/30 flex items-center justify-between">
-              <span className="font-semibold text-sm text-foreground">Kết quả Match</span>
+              <span className="font-semibold text-sm text-foreground">{t("resultsTitle")}</span>
               <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-primary/20 text-primary">
-                {matches.length} matches
+                {t("matchCount", { count: matches.length })}
               </span>
             </div>
             <div className="flex-1 overflow-y-auto p-4 space-y-3">
               {!regex && (
                 <div className="text-muted-foreground text-sm text-center mt-10">
-                  Vui lòng nhập Biểu thức Regex hợp lệ.
+                  {t("enterValidRegex")}
                 </div>
               )}
               {regex && matches.length === 0 && (
                 <div className="text-muted-foreground text-sm text-center mt-10">
-                  Không tìm thấy kết quả nào phù hợp (No matches found).
+                  {t("noMatches")}
                 </div>
               )}
               {matches.map((m, idx) => (
                 <div key={idx} className="bg-muted/30 border border-border rounded-lg overflow-hidden">
                   <div className="bg-muted/50 px-3 py-1.5 border-b border-border text-xs font-semibold text-muted-foreground flex justify-between">
-                    <span>Match {idx + 1}</span>
-                    <span>Index: {m.index}</span>
+                    <span>{t("matchN", { n: idx + 1 })}</span>
+                    <span>{t("index", { index: m.index })}</span>
                   </div>
                   <div className="p-3 font-mono text-sm text-foreground break-all">
                     {m.match}
                   </div>
                   {m.groups.length > 0 && (
                     <div className="px-3 pb-3 space-y-1">
-                      <div className="text-xs font-semibold text-muted-foreground mb-1">Capture Groups:</div>
+                      <div className="text-xs font-semibold text-muted-foreground mb-1">{t("captureGroups")}</div>
                       {m.groups.map((g, gIdx) => (
                         <div key={gIdx} className="flex gap-2 text-xs font-mono">
-                          <span className="text-primary/70 shrink-0">Group {gIdx + 1}:</span>
+                          <span className="text-primary/70 shrink-0">{t("groupN", { n: gIdx + 1 })}</span>
                           <span className="text-foreground">{g !== undefined ? g : <span className="text-muted-foreground italic">undefined</span>}</span>
                         </div>
                       ))}

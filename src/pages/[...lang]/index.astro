@@ -1,8 +1,14 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import { ContactButton, HomeSearchButton } from "../components/HomeActions";
-import { toolCategories } from "../config/tools";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { ContactButton, HomeSearchButton } from "../../components/HomeActions";
+import { getToolCategories } from "../../config/tools";
+import { getT } from "../../i18n/server";
+import { localeFromPath, localePath, localeTags } from "../../i18n/config";
 
+const locale = localeFromPath(Astro.url.pathname);
+const t = getT(locale, "home");
+const tc = getT(locale, "common");
+const toolCategories = getToolCategories(getT(locale, "tools"));
 const toolCount = toolCategories.reduce((n, c) => n + c.tools.filter((t) => !t.disabled).length, 0);
 
 const jsonLd = [
@@ -11,24 +17,27 @@ const jsonLd = [
     "@type": "WebSite",
     name: "DevTools",
     url: Astro.site?.href,
-    inLanguage: "vi",
-    description: "Bộ công cụ dành cho Developer chạy ngay trên trình duyệt.",
-    author: { "@type": "Person", name: "Đàm Minh Chiến" },
+    inLanguage: localeTags[locale].bcp47,
+    description: tc("site.tagline"),
+    author: { "@type": "Person", name: tc("site.author") },
   },
   {
     "@context": "https://schema.org",
     "@type": "ItemList",
     itemListElement: toolCategories
       .flatMap((c) => c.tools)
-      .filter((t) => !t.disabled)
-      .map((t, i) => ({
+      .filter((x) => !x.disabled)
+      .map((tool, i) => ({
         "@type": "ListItem",
         position: i + 1,
-        name: t.name,
-        url: new URL(`/${t.id}`, Astro.site).href,
+        name: tool.name,
+        url: new URL(localePath(locale, `/${tool.id}`), Astro.site).href,
       })),
   },
 ];
+import { localeStaticPaths } from "../../i18n/config";
+
+export const getStaticPaths = localeStaticPaths;
 ---
 
 <BaseLayout jsonLd={jsonLd}>
@@ -39,18 +48,18 @@ const jsonLd = [
         class="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary"
       >
         <span class="material-symbols-outlined text-[14px]">bolt</span>
-        {toolCount} công cụ · chạy ngay trên trình duyệt
+        {t("badge", { count: toolCount })}
       </span>
 
       <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-foreground leading-[1.1]">
-        Công cụ cho dev,{" "}
+        {t("title1")}{" "}
         <span class="bg-gradient-to-r from-violet-500 via-indigo-500 to-cyan-500 bg-clip-text text-transparent">
-          gọn và nhanh
+          {t("title2")}
         </span>
       </h1>
 
       <p class="text-lg md:text-xl text-muted-foreground">
-        Format code, mã hóa, xóa nền ảnh, test API và nhiều hơn nữa. Không cần đăng nhập, dữ liệu không gửi đi đâu.
+        {t("desc")}
       </p>
 
       <HomeSearchButton client:only="react" />
@@ -81,12 +90,12 @@ const jsonLd = [
                       <h3 class="font-semibold text-lg text-foreground mb-1">{tool.name}</h3>
                       <p class="text-sm text-muted-foreground line-clamp-2">{tool.description}</p>
                       <span class="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-muted text-muted-foreground text-[10px] font-bold uppercase tracking-wider">
-                        Sắp có
+                        {t("comingSoon")}
                       </span>
                     </div>
                   ) : (
                     <a
-                      href={`/${tool.id}`}
+                      href={localePath(locale, `/${tool.id}`)}
                       class="group relative block h-full overflow-hidden rounded-2xl border border-border/70 bg-card p-5 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-2xl hover:shadow-primary/10"
                     >
                       <span
@@ -114,7 +123,7 @@ const jsonLd = [
       class="flex flex-col sm:flex-row items-center justify-between gap-4 rounded-3xl border border-border/70 bg-card px-6 py-6 text-sm text-muted-foreground"
     >
       <p>
-        <strong class="text-foreground">DevTools</strong> do Đàm Minh Chiến xây dựng. Có góp ý hay lỗi, cứ báo mình nhé.
+        <strong class="text-foreground">DevTools</strong> {t("footerBefore")}
       </p>
       <div class="flex flex-wrap items-center gap-2">
         <ContactButton client:only="react" />

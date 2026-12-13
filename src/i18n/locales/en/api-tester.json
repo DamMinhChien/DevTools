@@ -1,0 +1,11 @@
+{
+  "add": "Add",
+  "urlPlaceholder": "Enter URL (e.g. https://jsonplaceholder.typicode.com/todos/1)",
+  "send": "Send",
+  "tokenPlaceholder": "Enter token...",
+  "getBodyNote": "Note: GET requests usually don't send a body.",
+  "emptyResponse": "Enter a URL and click Send to see the response",
+  "requestError": "Request Failed",
+  "corsHint": "* If the API is up, this may be a CORS error (the browser blocks requests to domains that don't allow it).",
+  "addRequest": "Add new request"
+}
