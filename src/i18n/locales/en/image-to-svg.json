@@ -1,0 +1,44 @@
+{
+  "privacy": "Vectorized with VTracer right in your browser. Images are never uploaded.",
+  "imageType": "Image type",
+  "curveMode": "Curve mode",
+  "speckle": "Filter speckle",
+  "speckleHint": "Discard specks smaller than this value (px)",
+  "colors": "Colors",
+  "colorsHint": "Maximum number of colors in the SVG",
+  "simplify": "Smoothing",
+  "simplifyHint": "Reduce points for a lighter SVG and smoother curves",
+  "downloadAll": "Download all (.zip, {{count}})",
+  "clearAll": "Clear all",
+  "vectorizing": "Vectorizing...",
+  "downloadSvg": "Download SVG",
+  "presets": {
+    "poster": {
+      "label": "Logo / Icon",
+      "hint": "Few colors, flat areas, compact SVG"
+    },
+    "photo": {
+      "label": "Multicolor image",
+      "hint": "Keeps more detail and color, larger SVG file"
+    },
+    "bw": {
+      "label": "Black & white",
+      "hint": "Text, signatures, single-color line art"
+    }
+  },
+  "modes": {
+    "spline": "Smooth curves",
+    "polygon": "Polygon",
+    "pixel": "Pixel"
+  },
+  "errors": {
+    "failed": "Could not convert this image"
+  },
+  "detail": "Detail",
+  "detailHint": "Higher detail keeps finer strokes but makes the SVG larger",
+  "levels": {
+    "low": "Low",
+    "medium": "Medium",
+    "high": "High"
+  }
+}

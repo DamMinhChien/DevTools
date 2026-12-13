@@ -4,6 +4,7 @@ import { zipSync } from "fflate";
 import { ImagePicker } from "../../../components/media/ImagePicker";
 import { ImageCard } from "../../../components/media/ImageCard";
 import { ComparePreview } from "../../../components/media/ComparePreview";
+import { useTranslation } from "../../../i18n/react";
 import type { TraceRequest, TraceResponse } from "../../../lib/vtracer/worker";
 
 type Status = "pending" | "processing" | "done" | "error";
@@ -21,17 +22,17 @@ interface Item {
   error?: string;
 }
 
-const PRESETS: { id: Preset; label: string; hint: string }[] = [
-  { id: "poster", label: "Logo / Icon", hint: "Ít màu, mảng màu phẳng, SVG gọn nhẹ" },
-  { id: "photo", label: "Ảnh nhiều màu", hint: "Giữ nhiều chi tiết và màu, file SVG nặng hơn" },
-  { id: "bw", label: "Đen trắng", hint: "Chữ, chữ ký, line art một màu" },
-];
+const PRESETS: Preset[] = ["poster", "photo", "bw"];
 
-const MODES: { id: Mode; label: string }[] = [
-  { id: "spline", label: "Cong mượt" },
-  { id: "polygon", label: "Đa giác" },
-  { id: "pixel", label: "Pixel" },
-];
+const MODES: Mode[] = ["spline", "polygon", "pixel"];
+type Detail = "low" | "medium" | "high";
+const DETAILS: Detail[] = ["low", "medium", "high"];
+/** Độ chính xác màu và ngưỡng tách lớp màu của VTracer: càng chính xác thì càng giữ được nét nhỏ */
+const DETAIL_PARAMS: Record<Detail, { colorPrecision: number; layerDifference: number }> = {
+  low: { colorPrecision: 5, layerDifference: 24 },
+  medium: { colorPrecision: 6, layerDifference: 16 },
+  high: { colorPrecision: 8, layerDifference: 6 },
+};
 
 const MAX_SIZE_MB = 15;
 const MAX_FILES = 20;
@@ -62,10 +63,12 @@ async function toPixels(file: File) {
 }
 
 export default function ImageToSvg() {
+  const { t } = useTranslation("image-to-svg");
   const [items, setItems] = useState<Item[]>([]);
   const [preset, setPreset] = useState<Preset>("poster");
   const [mode, setMode] = useState<Mode>("spline");
-  const [speckle, setSpeckle] = useState(4);
+  const [detail, setDetail] = useState<Detail>("high");
+  const [speckle, setSpeckle] = useState(2);
   const [colors, setColors] = useState(16);
   const [simplify, setSimplify] = useState(0);
   const [previewId, setPreviewId] = useState<string | null>(null);
@@ -110,8 +113,9 @@ export default function ImageToSvg() {
     (it: Item) =>
       new Promise<string>(async (resolve, reject) => {
         const { rgba, width, height } = await toPixels(it.file);
-        const options: Record<string, unknown> = { preset, mode, filterSpeckle: speckle };
-        if (preset !== "bw") options.maxColors = colors;
+        const options: Record<string, unknown> = { preset, mode, filterSpeckle: speckle, ...DETAIL_PARAMS[detail] };
+        // Chi tiết cao giữ nguyên màu gốc, chỉ giới hạn số màu ở mức thấp/vừa
+        if (preset !== "bw" && detail !== "high") options.maxColors = colors;
         if (simplify > 0) options.simplify = simplify;
         const worker = getWorker();
         const onMsg = (e: MessageEvent<TraceResponse>) => {
@@ -123,7 +127,7 @@ export default function ImageToSvg() {
         const req: TraceRequest = { id: it.id, rgba, width, height, options };
         worker.postMessage(req, [rgba.buffer]);
       }),
-    [preset, mode, speckle, colors, simplify],
+    [preset, mode, detail, speckle, colors, simplify],
   );
 
   // Xử lý lần lượt các ảnh đang chờ
@@ -143,7 +147,7 @@ export default function ImageToSvg() {
           if (it.resultUrl) URL.revokeObjectURL(it.resultUrl);
           patch(it.id, { status: "done", svg, resultUrl: URL.createObjectURL(blob), resultSize: blob.size });
         } catch (e) {
-          patch(it.id, { status: "error", error: e instanceof Error ? e.message : "Không chuyển được ảnh này" });
+          patch(it.id, { status: "error", error: e instanceof Error ? e.message : t("errors.failed") });
         }
       }
       runningRef.current = false;
@@ -158,11 +162,11 @@ export default function ImageToSvg() {
       firstRun.current = false;
       return;
     }
-    const t = setTimeout(() => {
+    const timer = setTimeout(() => {
       setItems((prev) => prev.map((i) => (i.status === "done" || i.status === "error" ? { ...i, status: "pending" } : i)));
     }, 450);
-    return () => clearTimeout(t);
-  }, [preset, mode, speckle, colors, simplify]);
+    return () => clearTimeout(timer);
+  }, [preset, mode, detail, speckle, colors, simplify]);
 
   const outName = (it: Item) => `${it.file.name.replace(/\.[^.]+$/, "")}.svg`;
 
@@ -222,33 +226,40 @@ export default function ImageToSvg() {
           <h2 className="text-2xl font-bold text-primary">Image to SVG</h2>
         </div>
         <p className="text-xs text-muted-foreground hidden sm:block">
-          Vector hóa bằng VTracer ngay trên trình duyệt, ảnh không được upload đi đâu.
+          {t("privacy")}
         </p>
       </header>
 
       <div className="bg-card border border-border rounded-xl px-4 py-3 shadow-sm flex flex-wrap items-center gap-x-6 gap-y-3 shrink-0">
         <div className="flex items-center gap-2">
-          <span className="text-sm font-semibold">Loại ảnh</span>
-          <OptionPicker value={preset} onChange={setPreset} options={PRESETS.map((p) => ({ value: p.id, label: p.label, title: p.hint }))} />
+          <span className="text-sm font-semibold">{t("imageType")}</span>
+          <OptionPicker value={preset} onChange={setPreset} options={PRESETS.map((p) => ({ value: p, label: t(`presets.${p}.label`), title: t(`presets.${p}.hint`) }))} />
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-sm font-semibold">Đường nét</span>
-          <OptionPicker value={mode} onChange={setMode} options={MODES.map((m) => ({ value: m.id, label: m.label }))} />
+          <span className="text-sm font-semibold">{t("curveMode")}</span>
+          <OptionPicker value={mode} onChange={setMode} options={MODES.map((m) => ({ value: m, label: t(`modes.${m}`) }))} />
         </div>
-        <label className="flex items-center gap-2 text-sm" title="Bỏ các đốm nhỏ hơn giá trị này (px)">
-          <span className="font-semibold">Lọc nhiễu</span>
+        <OptionPicker
+          label={t("detail")}
+          value={detail}
+          onChange={setDetail}
+          ariaLabel={t("detailHint")}
+          options={DETAILS.map((d) => ({ value: d, label: t(`levels.${d}`) }))}
+        />
+        <label className="flex items-center gap-2 text-sm" title={t("speckleHint")}>
+          <span className="font-semibold">{t("speckle")}</span>
           <input type="range" min={0} max={20} value={speckle} onChange={(e) => setSpeckle(+e.target.value)} className="w-24" />
           <span className="w-6 tabular-nums text-muted-foreground">{speckle}</span>
         </label>
-        {preset !== "bw" && (
-          <label className="flex items-center gap-2 text-sm" title="Số màu tối đa trong SVG">
-            <span className="font-semibold">Số màu</span>
+        {preset !== "bw" && detail !== "high" && (
+          <label className="flex items-center gap-2 text-sm" title={t("colorsHint")}>
+            <span className="font-semibold">{t("colors")}</span>
             <input type="range" min={2} max={64} value={colors} onChange={(e) => setColors(+e.target.value)} className="w-24" />
             <span className="w-6 tabular-nums text-muted-foreground">{colors}</span>
           </label>
         )}
-        <label className="flex items-center gap-2 text-sm" title="Giảm số điểm để SVG nhẹ hơn, đường mượt hơn">
-          <span className="font-semibold">Làm mượt</span>
+        <label className="flex items-center gap-2 text-sm" title={t("simplifyHint")}>
+          <span className="font-semibold">{t("simplify")}</span>
           <input type="range" min={0} max={3} step={0.5} value={simplify} onChange={(e) => setSimplify(+e.target.value)} className="w-24" />
           <span className="w-6 tabular-nums text-muted-foreground">{simplify}</span>
         </label>
@@ -261,7 +272,7 @@ export default function ImageToSvg() {
                 className="px-3 py-1.5 rounded-lg border border-border text-sm font-semibold flex items-center gap-1.5 hover:bg-muted disabled:opacity-60"
               >
                 <span className="material-symbols-outlined text-[18px]">folder_zip</span>
-                Tải tất cả (.zip, {doneItems.length})
+                {t("downloadAll", { count: doneItems.length })}
               </button>
             )}
             <button
@@ -270,7 +281,7 @@ export default function ImageToSvg() {
               className="px-2 py-1 text-xs font-medium text-muted-foreground hover:text-destructive flex items-center gap-1 disabled:opacity-50"
             >
               <span className="material-symbols-outlined text-[16px]">delete_sweep</span>
-              Xóa tất cả
+              {t("clearAll")}
             </button>
           </div>
         )}
@@ -292,7 +303,7 @@ export default function ImageToSvg() {
             originalUrl={it.previewUrl}
             resultUrl={it.resultUrl}
             status={it.status}
-            processingLabel="Đang vector hóa..."
+            processingLabel={t("vectorizing")}
             info={
               it.status === "done" && it.resultSize != null ? (
                 <>
@@ -319,7 +330,7 @@ export default function ImageToSvg() {
         resultUrl={previewItem?.resultUrl}
         name={previewItem?.file.name}
         onDownload={previewItem ? () => download(previewItem) : undefined}
-        downloadLabel="Tải xuống SVG"
+        downloadLabel={t("downloadSvg")}
       />
     </div>
   );

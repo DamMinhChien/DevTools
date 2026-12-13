@@ -1,0 +1,44 @@
+{
+  "privacy": "Vector hóa bằng VTracer ngay trên trình duyệt, ảnh không được upload đi đâu.",
+  "imageType": "Loại ảnh",
+  "curveMode": "Đường nét",
+  "speckle": "Lọc nhiễu",
+  "speckleHint": "Bỏ các đốm nhỏ hơn giá trị này (px)",
+  "colors": "Số màu",
+  "colorsHint": "Số màu tối đa trong SVG",
+  "simplify": "Làm mượt",
+  "simplifyHint": "Giảm số điểm để SVG nhẹ hơn, đường mượt hơn",
+  "downloadAll": "Tải tất cả (.zip, {{count}})",
+  "clearAll": "Xóa tất cả",
+  "vectorizing": "Đang vector hóa...",
+  "downloadSvg": "Tải xuống SVG",
+  "presets": {
+    "poster": {
+      "label": "Logo / Icon",
+      "hint": "Ít màu, mảng màu phẳng, SVG gọn nhẹ"
+    },
+    "photo": {
+      "label": "Ảnh nhiều màu",
+      "hint": "Giữ nhiều chi tiết và màu, file SVG nặng hơn"
+    },
+    "bw": {
+      "label": "Đen trắng",
+      "hint": "Chữ, chữ ký, line art một màu"
+    }
+  },
+  "modes": {
+    "spline": "Cong mượt",
+    "polygon": "Đa giác",
+    "pixel": "Pixel"
+  },
+  "errors": {
+    "failed": "Không chuyển được ảnh này"
+  },
+  "detail": "Chi tiết",
+  "detailHint": "Chi tiết càng cao thì càng giữ được nét nhỏ nhưng file SVG càng nặng",
+  "levels": {
+    "low": "Thấp",
+    "medium": "Vừa",
+    "high": "Cao"
+  }
+}
