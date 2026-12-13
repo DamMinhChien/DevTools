@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { OptionPicker } from "../../../components/OptionPicker";
 import { ImagePicker } from "../../../components/media/ImagePicker";
 import { ImageCard } from "../../../components/media/ImageCard";
 import { ProcessingModal } from "../../../components/media/ProcessingModal";
@@ -8,12 +9,12 @@ import { zipSync } from "fflate";
 
 type Format = "png" | "jpeg" | "webp" | "bmp" | "ico";
 
-const FORMATS: { id: Format; label: string; mime: string; ext: string; lossy: boolean }[] = [
-  { id: "png", label: "PNG", mime: "image/png", ext: "png", lossy: false },
-  { id: "jpeg", label: "JPG", mime: "image/jpeg", ext: "jpg", lossy: true },
-  { id: "webp", label: "WebP", mime: "image/webp", ext: "webp", lossy: true },
-  { id: "bmp", label: "BMP", mime: "image/bmp", ext: "bmp", lossy: false },
-  { id: "ico", label: "ICO", mime: "image/x-icon", ext: "ico", lossy: false },
+const FORMATS: { id: Format; label: string; mime: string; ext: string; lossy: boolean; icon: string; hint: string }[] = [
+  { id: "png", label: "PNG", mime: "image/png", ext: "png", lossy: false, icon: "image", hint: "Lossless, nền trong suốt" },
+  { id: "jpeg", label: "JPG", mime: "image/jpeg", ext: "jpg", lossy: true, icon: "photo", hint: "Kích thước tối ưu" },
+  { id: "webp", label: "WebP", mime: "image/webp", ext: "webp", lossy: true, icon: "web_asset", hint: "Thế hệ mới, nén cao" },
+  { id: "bmp", label: "BMP", mime: "image/bmp", ext: "bmp", lossy: false, icon: "grid_on", hint: "Không nén" },
+  { id: "ico", label: "ICO", mime: "image/x-icon", ext: "ico", lossy: false, icon: "insert_drive_file", hint: "Favicon" },
 ];
 
 type Status = "pending" | "processing" | "done" | "error";
@@ -316,24 +317,7 @@ export default function ImageConverter() {
 
       {/* Options */}
       <div className="bg-card border border-border rounded-xl p-4 shadow-sm flex flex-wrap items-center gap-x-6 gap-y-3">
-        <div className="flex items-center gap-2">
-          <span className="text-sm font-semibold">Chuyển sang</span>
-          <div className="flex bg-muted rounded-lg p-1">
-            {FORMATS.map((f) => (
-              <button
-                key={f.id}
-                onClick={() => setFormat(f.id)}
-                className={`px-3 py-1.5 text-sm font-semibold rounded-md transition-all ${
-                  format === f.id
-                    ? "bg-background text-foreground shadow-sm"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                {f.label}
-              </button>
-            ))}
-          </div>
-        </div>
+        <OptionPicker variant="card" label="Chuyển sang" value={format} onChange={setFormat} options={FORMATS.map((f) => ({ value: f.id, label: f.label, icon: f.icon, hint: f.hint }))} />
 
         {fmt.lossy && (
           <label className="flex items-center gap-2 text-sm">

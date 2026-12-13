@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { OptionPicker } from "../../../components/OptionPicker";
 import { usePersistentState } from "../../../hooks/usePersistentState";
 import { TextareaWithStats } from "@/components/TextareaWithStats";
 import "@aejkatappaja/phantom-ui";
@@ -50,28 +51,7 @@ export default function UrlEncoder() {
             </div>
             <h2 className="text-2xl font-bold text-primary">URL Encoder / Decoder</h2>
           </div>
-          <div className="flex bg-muted rounded-lg p-1">
-            <button
-              onClick={() => setMode("encode")}
-              className={`px-4 py-1.5 text-sm font-semibold rounded-md transition-all ${
-                mode === "encode"
-                  ? "bg-background text-foreground shadow-sm"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              Encode
-            </button>
-            <button
-              onClick={() => setMode("decode")}
-              className={`px-4 py-1.5 text-sm font-semibold rounded-md transition-all ${
-                mode === "decode"
-                  ? "bg-background text-foreground shadow-sm"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              Decode
-            </button>
-          </div>
+          <OptionPicker value={mode} onChange={setMode} options={[{ value: "encode", label: "Encode" }, { value: "decode", label: "Decode" }]} />
         </header>
 
         {/* Layout 2 Cột */}

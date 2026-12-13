@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { OptionPicker } from "../../../components/OptionPicker";
 import { usePersistentState } from "../../../hooks/usePersistentState";
 import ReactJson from "react-json-view";
 import CryptoJS from "crypto-js";
@@ -85,28 +86,7 @@ export default function JwtDecoder() {
             </div>
             <h2 className="text-2xl font-bold text-primary">JWT Encoder/Decoder</h2>
           </div>
-          <div className="flex bg-muted rounded-lg p-1">
-            <button
-              onClick={() => setMode("decode")}
-              className={`px-4 py-1.5 text-sm font-semibold rounded-md transition-all ${
-                mode === "decode"
-                  ? "bg-background text-foreground shadow-sm"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              Decode
-            </button>
-            <button
-              onClick={() => setMode("encode")}
-              className={`px-4 py-1.5 text-sm font-semibold rounded-md transition-all ${
-                mode === "encode"
-                  ? "bg-background text-foreground shadow-sm"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              Tạo mã (Encode)
-            </button>
-          </div>
+          <OptionPicker value={mode} onChange={setMode} options={[{ value: "decode", label: "Decode" }, { value: "encode", label: "Encode" }]} />
         </header>
 
         {/* Bố cục 2 cột */}

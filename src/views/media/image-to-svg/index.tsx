@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { OptionPicker } from "../../../components/OptionPicker";
 import { zipSync } from "fflate";
 import { ImagePicker } from "../../../components/media/ImagePicker";
 import { ImageCard } from "../../../components/media/ImageCard";
@@ -209,11 +210,6 @@ export default function ImageToSvg() {
   };
 
   const previewItem = items.find((i) => i.id === previewId);
-  const seg = "flex bg-muted rounded-lg p-1";
-  const segBtn = (on: boolean) =>
-    `px-3 py-1.5 text-sm font-semibold rounded-md transition-all ${
-      on ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
-    }`;
 
   return (
     <div className="max-w-7xl mx-auto h-full flex flex-col space-y-4">
@@ -233,23 +229,11 @@ export default function ImageToSvg() {
       <div className="bg-card border border-border rounded-xl px-4 py-3 shadow-sm flex flex-wrap items-center gap-x-6 gap-y-3 shrink-0">
         <div className="flex items-center gap-2">
           <span className="text-sm font-semibold">Loại ảnh</span>
-          <div className={seg}>
-            {PRESETS.map((p) => (
-              <button key={p.id} title={p.hint} onClick={() => setPreset(p.id)} className={segBtn(preset === p.id)}>
-                {p.label}
-              </button>
-            ))}
-          </div>
+          <OptionPicker value={preset} onChange={setPreset} options={PRESETS.map((p) => ({ value: p.id, label: p.label, title: p.hint }))} />
         </div>
         <div className="flex items-center gap-2">
           <span className="text-sm font-semibold">Đường nét</span>
-          <div className={seg}>
-            {MODES.map((m) => (
-              <button key={m.id} onClick={() => setMode(m.id)} className={segBtn(mode === m.id)}>
-                {m.label}
-              </button>
-            ))}
-          </div>
+          <OptionPicker value={mode} onChange={setMode} options={MODES.map((m) => ({ value: m.id, label: m.label }))} />
         </div>
         <label className="flex items-center gap-2 text-sm" title="Bỏ các đốm nhỏ hơn giá trị này (px)">
           <span className="font-semibold">Lọc nhiễu</span>

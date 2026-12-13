@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { OptionPicker } from "../../../components/OptionPicker";
 import { motion } from "framer-motion";
 import { zipSync } from "fflate";
 import { ImagePicker } from "../../../components/media/ImagePicker";
@@ -273,21 +274,7 @@ export default function RemoveBackground() {
       <div className="bg-card border border-border rounded-xl px-4 py-3 shadow-sm flex flex-wrap items-center gap-x-6 gap-y-2 shrink-0">
         <div className="flex items-center gap-2">
           <span className="text-sm font-semibold">Model</span>
-          <div className="flex bg-muted rounded-lg p-1">
-            {MODELS.map((m) => (
-              <button
-                key={m.id}
-                title={m.hint}
-                disabled={busy}
-                onClick={() => setModel(m.id)}
-                className={`px-3 py-1.5 text-sm font-semibold rounded-md transition-all disabled:opacity-60 ${
-                  model === m.id ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                {m.label}
-              </button>
-            ))}
-          </div>
+          <OptionPicker value={model} onChange={setModel} disabled={busy} options={MODELS.map((m) => ({ value: m.id, label: m.label, title: m.hint }))} />
         </div>
         {items.length > 0 && (
           <div className="ml-auto flex items-center gap-2">
@@ -367,20 +354,7 @@ export default function RemoveBackground() {
                 </p>
                 <div className="flex items-center gap-2 text-xs">
                   <span className="text-muted-foreground">Chất lượng</span>
-                  <div className="flex bg-muted rounded-lg p-0.5">
-                    {MODELS.map((m) => (
-                      <button
-                        key={m.id}
-                        title={m.hint}
-                        onClick={() => setModel(m.id)}
-                        className={`px-2.5 py-1 font-semibold rounded-md transition-all ${
-                          model === m.id ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
-                        }`}
-                      >
-                        {m.label}
-                      </button>
-                    ))}
-                  </div>
+                  <OptionPicker size="sm" value={model} onChange={setModel} options={MODELS.map((m) => ({ value: m.id, label: m.label, title: m.hint }))} />
                 </div>
               </motion.div>
             </div>

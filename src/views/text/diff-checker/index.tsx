@@ -1,4 +1,5 @@
 import { useState, useMemo, useRef, useEffect, useCallback } from "react";
+import { OptionPicker } from "../../../components/OptionPicker";
 import { usePersistentState } from "../../../hooks/usePersistentState";
 import { diffChars, diffWordsWithSpace, diffLines } from "diff";
 import "@aejkatappaja/phantom-ui";
@@ -134,21 +135,7 @@ export default function DiffChecker() {
           </div>
 
           {/* Mode selector */}
-          <div className="flex bg-muted rounded-lg p-1">
-            {(["chars", "words", "lines"] as DiffMode[]).map((m) => (
-              <button
-                key={m}
-                onClick={() => setMode(m)}
-                className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-all ${
-                  mode === m
-                    ? "bg-background text-foreground shadow-sm"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                {m === "chars" ? "Ký tự" : m === "words" ? "Từ" : "Dòng"}
-              </button>
-            ))}
-          </div>
+          <OptionPicker size="sm" value={mode} onChange={setMode} options={[{ value: "chars", label: "Ký tự" }, { value: "words", label: "Từ" }, { value: "lines", label: "Dòng" }]} />
         </header>
 
         {/* Tab Bar */}
